@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://personagens/capivara/capivara.gd" id="1_capi"]
+[ext_resource type="Script" path="res://personagens/capivara/barra_folego.gd" id="2_barra"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_capi"]
 radius = 26.0
@@ -11,7 +12,7 @@ size = Vector2(72, 8)
 
 [node name="Capivara" type="CharacterBody2D"]
 collision_layer = 4
-collision_mask = 1041
+collision_mask = 1105
 floor_snap_length = 8.0
 script = ExtResource("1_capi")
 prefixo = &"p2"
@@ -51,3 +52,8 @@ polygon = PackedVector2Array(22, -50, 26, -57, 31, -49)
 [node name="Olho" type="Polygon2D" parent="Visual"]
 color = Color(0.1, 0.07, 0.05, 1)
 polygon = PackedVector2Array(34, -43, 38, -43, 38, -39, 34, -39)
+
+[node name="BarraFolego" type="Node2D" parent="."]
+position = Vector2(0, -78)
+z_index = 10
+script = ExtResource("2_barra")

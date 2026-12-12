@@ -10,6 +10,7 @@ extends Node
 ## Ordem das fases. O level designer adiciona as fases dele aqui.
 var fases: Array[String] = [
 	"res://fases/teste_01.tscn",
+	"res://fases/teste_02.tscn",
 ]
 
 ## Tela mostrada depois da última fase (placeholder até a equipe decidir o final).
@@ -47,6 +48,7 @@ func _unhandled_input(evento: InputEvent) -> void:
 
 func carregar_fase(indice: int) -> void:
 	if indice >= fases.size():
+		indice_atual = 0  # na tela de fim, R recomeça da primeira fase
 		_trocar_cena(cena_fim)
 		return
 	indice_atual = indice

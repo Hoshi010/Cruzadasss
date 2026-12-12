@@ -1,0 +1,177 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://fases/fase.gd" id="1_fase"]
+[ext_resource type="PackedScene" path="res://pecas/bloco_terreno.tscn" id="2_bloco"]
+[ext_resource type="PackedScene" path="res://personagens/caboclo/caboclo.tscn" id="3_cab"]
+[ext_resource type="PackedScene" path="res://personagens/capivara/capivara.tscn" id="4_capi"]
+[ext_resource type="Script" path="res://camera/camera_dupla.gd" id="5_cam"]
+[ext_resource type="PackedScene" path="res://pecas/inicio.tscn" id="6_ini"]
+[ext_resource type="PackedScene" path="res://pecas/chegada.tscn" id="7_che"]
+[ext_resource type="PackedScene" path="res://pecas/lama.tscn" id="8_lama"]
+[ext_resource type="PackedScene" path="res://pecas/porteira.tscn" id="9_port"]
+[ext_resource type="PackedScene" path="res://pecas/botao.tscn" id="10_bot"]
+[ext_resource type="PackedScene" path="res://pecas/tunel.tscn" id="11_tun"]
+[ext_resource type="PackedScene" path="res://pecas/agua_funda.tscn" id="12_agua"]
+[ext_resource type="PackedScene" path="res://pecas/tronco.tscn" id="13_tronco"]
+[ext_resource type="PackedScene" path="res://pecas/pedra_leve.tscn" id="14_pedra"]
+[ext_resource type="PackedScene" path="res://pecas/mato.tscn" id="15_mato"]
+[ext_resource type="PackedScene" path="res://pecas/plataforma_corda.tscn" id="16_corda"]
+[ext_resource type="PackedScene" path="res://pecas/caixa.tscn" id="17_caixa"]
+
+[node name="Teste02" type="Node2D"]
+script = ExtResource("1_fase")
+limite_queda_y = 1300.0
+
+[node name="Fundo" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Ceu" type="ColorRect" parent="Fundo"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.78, 0.9, 0.96, 1)
+
+[node name="Terreno" type="Node2D" parent="."]
+
+[node name="ParedeEsquerda" parent="Terreno" instance=ExtResource("2_bloco")]
+position = Vector2(-64, 0)
+tamanho_tiles = Vector2i(1, 17)
+
+[node name="ChaoInicio" parent="Terreno" instance=ExtResource("2_bloco")]
+position = Vector2(0, 896)
+tamanho_tiles = Vector2i(10, 3)
+
+[node name="FundoLama" parent="Terreno" instance=ExtResource("2_bloco")]
+position = Vector2(640, 1024)
+tamanho_tiles = Vector2i(6, 1)
+
+[node name="ChaoDepoisLama" parent="Terreno" instance=ExtResource("2_bloco")]
+position = Vector2(1024, 896)
+tamanho_tiles = Vector2i(12, 3)
+
+[node name="ParedePortao" parent="Terreno" instance=ExtResource("2_bloco")]
+position = Vector2(1792, 0)
+tamanho_tiles = Vector2i(2, 10)
+
+[node name="ChaoPortaoTunel" parent="Terreno" instance=ExtResource("2_bloco")]
+position = Vector2(1792, 896)
+tamanho_tiles = Vector2i(16, 3)
+
+[node name="FundoPoco" parent="Terreno" instance=ExtResource("2_bloco")]
+position = Vector2(2816, 1088)
+tamanho_tiles = Vector2i(8, 1)
+
+[node name="ChaoDepoisPoco" parent="Terreno" instance=ExtResource("2_bloco")]
+position = Vector2(3328, 896)
+tamanho_tiles = Vector2i(20, 3)
+
+[node name="BeiradaAlta" parent="Terreno" instance=ExtResource("2_bloco")]
+position = Vector2(3712, 608)
+tamanho_tiles = Vector2i(3, 1)
+cor = Color(0.5, 0.38, 0.26, 1)
+
+[node name="ChaoDepoisPonte" parent="Terreno" instance=ExtResource("2_bloco")]
+position = Vector2(5056, 896)
+tamanho_tiles = Vector2i(4, 3)
+
+[node name="FundoBuraco" parent="Terreno" instance=ExtResource("2_bloco")]
+position = Vector2(5312, 1024)
+tamanho_tiles = Vector2i(4, 1)
+
+[node name="ChaoFinal" parent="Terreno" instance=ExtResource("2_bloco")]
+position = Vector2(5568, 896)
+tamanho_tiles = Vector2i(8, 3)
+
+[node name="ParedeDireita" parent="Terreno" instance=ExtResource("2_bloco")]
+position = Vector2(6080, 0)
+tamanho_tiles = Vector2i(1, 17)
+
+[node name="Pecas" type="Node2D" parent="."]
+
+[node name="Inicio" parent="Pecas" instance=ExtResource("6_ini")]
+position = Vector2(160, 896)
+
+[node name="Lama" parent="Pecas" instance=ExtResource("8_lama")]
+position = Vector2(640, 896)
+tamanho_tiles = Vector2i(6, 2)
+
+[node name="PortaoFresta" parent="Pecas" instance=ExtResource("9_port")]
+position = Vector2(1792, 640)
+id = &"portao_fresta"
+tamanho_tiles = Vector2i(2, 3)
+
+[node name="BotaoFresta" parent="Pecas" instance=ExtResource("10_bot")]
+position = Vector2(2016, 896)
+id = &"portao_fresta"
+
+[node name="MorroTunel" parent="Pecas" instance=ExtResource("11_tun")]
+position = Vector2(2304, 704)
+comprimento_tiles = 6
+espessura_tiles = 2
+
+[node name="Tronco" parent="Pecas" instance=ExtResource("13_tronco")]
+position = Vector2(2736, 878)
+
+[node name="Poco" parent="Pecas" instance=ExtResource("12_agua")]
+position = Vector2(2816, 896)
+tamanho_tiles = Vector2i(8, 3)
+
+[node name="Caixa" parent="Pecas" instance=ExtResource("17_caixa")]
+position = Vector2(3392, 864)
+
+[node name="Pedra" parent="Pecas" instance=ExtResource("14_pedra")]
+position = Vector2(3600, 880)
+
+[node name="BotaoAlto" parent="Pecas" instance=ExtResource("10_bot")]
+position = Vector2(3808, 608)
+id = &"portao_alto"
+fica_apertado = true
+
+[node name="PortaoAlto" parent="Pecas" instance=ExtResource("9_port")]
+position = Vector2(4096, 448)
+id = &"portao_alto"
+tamanho_tiles = Vector2i(1, 7)
+
+[node name="Mato" parent="Pecas" instance=ExtResource("15_mato")]
+position = Vector2(4352, 768)
+
+[node name="PonteLevadica" parent="Pecas" instance=ExtResource("16_corda")]
+position = Vector2(4608, 896)
+modo = 1
+comprimento_tiles = 7
+
+[node name="PlataformaQueCai" parent="Pecas" instance=ExtResource("16_corda")]
+position = Vector2(5248, 800)
+modo = 0
+comprimento_tiles = 3
+posicao_plataforma = Vector2(192, -60)
+
+[node name="Chegada" parent="Pecas" instance=ExtResource("7_che")]
+position = Vector2(5760, 704)
+
+[node name="Caboclo" parent="." instance=ExtResource("3_cab")]
+position = Vector2(160, 896)
+
+[node name="Capivara" parent="." instance=ExtResource("4_capi")]
+position = Vector2(288, 896)
+
+[node name="CameraDupla" type="Camera2D" parent="."]
+position = Vector2(960, 540)
+limit_left = 0
+limit_top = 0
+limit_right = 6080
+limit_bottom = 1088
+script = ExtResource("5_cam")
+
+[node name="Ajuda" type="CanvasLayer" parent="."]
+
+[node name="Texto" type="Label" parent="Ajuda"]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 1800.0
+offset_bottom = 120.0
+theme_override_colors/font_color = Color(0.12, 0.16, 0.2, 1)
+theme_override_font_sizes/font_size = 24
+text = "TESTE 02 (peças)   Caboclo: F pega/arremessa, G facão   Capivara: ↓ mergulha na água\nLama: caboclo só nas costas   Porteira: capivara passa pela fresta e segura o botão   Túnel   Poço: empurre o tronco\nPedra no botão alto   Mato + ponte levadiça (corte a corda)   Plataforma que cai no buraco   Chegada: os dois"

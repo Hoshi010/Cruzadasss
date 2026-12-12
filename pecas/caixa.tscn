@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://pecas/objeto_fisico.gd" id="1_obj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_caixa"]
+size = Vector2(62, 64)
+
+[node name="Caixa" type="CharacterBody2D"]
+collision_layer = 16
+collision_mask = 81
+script = ExtResource("1_obj")
+empurravel = true
+flutua = true
+altura = 64.0
+
+[node name="Colisao" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_caixa")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.62, 0.42, 0.2, 1)
+polygon = PackedVector2Array(-31, -32, 31, -32, 31, 32, -31, 32)
+
+[node name="Ripa1" type="Line2D" parent="Visual"]
+points = PackedVector2Array(-26, -27, 26, 27)
+width = 6.0
+default_color = Color(0.45, 0.29, 0.13, 1)
+
+[node name="Ripa2" type="Line2D" parent="Visual"]
+points = PackedVector2Array(26, -27, -26, 27)
+width = 6.0
+default_color = Color(0.45, 0.29, 0.13, 1)

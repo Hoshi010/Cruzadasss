@@ -1,10 +1,11 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://fases/fase.gd" id="1_fase"]
 [ext_resource type="PackedScene" path="res://pecas/bloco_terreno.tscn" id="2_bloco"]
 [ext_resource type="PackedScene" path="res://personagens/caboclo/caboclo.tscn" id="3_cab"]
 [ext_resource type="PackedScene" path="res://personagens/capivara/capivara.tscn" id="4_capi"]
 [ext_resource type="Script" path="res://camera/camera_dupla.gd" id="5_cam"]
+[ext_resource type="PackedScene" path="res://pecas/chegada.tscn" id="6_che"]
 
 [node name="Teste01" type="Node2D"]
 script = ExtResource("1_fase")
@@ -51,6 +52,9 @@ tamanho_tiles = Vector2i(18, 3)
 [node name="ParedeDireita" parent="Terreno" instance=ExtResource("2_bloco")]
 position = Vector2(3840, 0)
 tamanho_tiles = Vector2i(1, 17)
+
+[node name="Chegada" parent="." instance=ExtResource("6_che")]
+position = Vector2(3584, 704)
 
 [node name="Caboclo" parent="." instance=ExtResource("3_cab")]
 position = Vector2(192, 896)

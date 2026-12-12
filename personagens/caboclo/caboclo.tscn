@@ -1,10 +1,16 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://personagens/caboclo/caboclo.gd" id="1_cab"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cab"]
 radius = 20.0
 height = 124.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pegar"]
+size = Vector2(72, 170)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_facao"]
+size = Vector2(84, 72)
 
 [node name="Caboclo" type="CharacterBody2D"]
 collision_layer = 2
@@ -45,3 +51,27 @@ polygon = PackedVector2Array(-32, -126, 32, -126, 26, -119, -26, -119)
 [node name="ChapeuCopa" type="Polygon2D" parent="Visual"]
 color = Color(0.4, 0.23, 0.1, 1)
 polygon = PackedVector2Array(-15, -140, 15, -140, 13, -126, -13, -126)
+
+[node name="Lamina" type="Polygon2D" parent="Visual"]
+color = Color(0.85, 0.88, 0.92, 1)
+polygon = PackedVector2Array(20, -84, 30, -90, 92, -76, 30, -70)
+
+[node name="AlcancePegar" type="Area2D" parent="."]
+position = Vector2(34, 0)
+collision_layer = 0
+collision_mask = 20
+monitorable = false
+
+[node name="Colisao" type="CollisionShape2D" parent="AlcancePegar"]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_pegar")
+
+[node name="Facao" type="Area2D" parent="."]
+position = Vector2(50, 0)
+collision_layer = 0
+collision_mask = 9
+monitorable = false
+
+[node name="Colisao" type="CollisionShape2D" parent="Facao"]
+position = Vector2(0, -72)
+shape = SubResource("RectangleShape2D_facao")

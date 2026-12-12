@@ -31,6 +31,7 @@ const ALTURA_BORDA := 20000.0
 
 var _jogadores: Array[BaseJogador] = []
 var _centro: Vector2
+var _iniciada: bool = false
 var _borda_esquerda: AnimatableBody2D
 var _borda_direita: AnimatableBody2D
 
@@ -40,24 +41,32 @@ func _ready() -> void:
 	position_smoothing_enabled = false  # a suavização é feita aqui, para as bordas baterem
 	_borda_esquerda = _criar_borda()
 	_borda_direita = _criar_borda()
-	# Espera a fase terminar de montar para achar os jogadores.
-	await get_tree().process_frame
-	for no in get_tree().get_nodes_in_group(&"jogadores"):
-		if no is BaseJogador:
-			_jogadores.append(no)
-	_centro = _alvo()
-	global_position = _centro
-	reset_physics_interpolation()
 
 
 func _physics_process(delta: float) -> void:
-	if _jogadores.is_empty():
-		return
+	_jogadores = _jogadores.filter(func(j: BaseJogador) -> bool: return is_instance_valid(j))
+	if not _iniciada:
+		_iniciar()
+		if not _iniciada:
+			return
 	var alvo := _alvo()
 	_centro = _centro.lerp(alvo, 1.0 - exp(-velocidade_seguir * delta))
 	global_position = _centro
 	_posicionar_bordas(alvo)
 	_aplicar_puxo()
+
+
+## Primeiro tick de física: a fase já montou e o Inicio já posicionou os jogadores.
+func _iniciar() -> void:
+	for no in get_tree().get_nodes_in_group(&"jogadores"):
+		if no is BaseJogador:
+			_jogadores.append(no)
+	if _jogadores.is_empty():
+		return
+	_iniciada = true
+	_centro = _alvo()
+	global_position = _centro
+	reset_physics_interpolation()
 
 
 ## Ponto médio dos jogadores, preso aos limites da fase.

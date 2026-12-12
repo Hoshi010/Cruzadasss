@@ -16,4 +16,5 @@ signal fase_concluida
 signal fase_iniciada(indice: int)
 
 ## Um botão de pressão mudou de estado. Porteiras com o mesmo id escutam este sinal.
-signal botao_mudou(id: StringName, ativo: bool)
+## `botao` é quem avisou: assim dois botões com o mesmo id não se atrapalham.
+signal botao_mudou(id: StringName, ativo: bool, botao: Node)

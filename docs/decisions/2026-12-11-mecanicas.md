@@ -33,3 +33,20 @@ Registro das respostas da equipe aos itens [PERGUNTAR] do `docs/PLANO.md`.
 ## Open / deferred
 - Final do jogo: decidir depois que o level designer fizer as fases.
 - Prazo exato da jam (UTC e local) e regra de assets de terceiros: confirmar com a organização → `JAM.md`.
+
+## Parte B (terrenos, costas, arremesso e peças)
+
+| Decisão | Escolha | Por quê | Rever quando |
+|---|---|---|---|
+| Facão / escalar | Facão entra agora. Escalar e cipó ficam para depois | Escolha da equipe | — |
+| Capivara com o caboclo nas costas | Anda a 70% e **não pula** | Escolha da equipe | playtest |
+| Caboclo montado | Pode usar o facão e pegar coisas. Se estiver segurando algo, a capivara **não anda** | Escolha da equipe | — |
+| Caboclo segurando algo | Anda e pula normal | Escolha da equipe | — |
+| Alcance do arremesso | 6 tiles no chão; ~8 tiles arremessando no topo do pulo (medidos: 6,0 e 7,8) | Escolha da equipe | playtest |
+| Capivara arremessada | Voa sem controle até cair no chão (mínimo 0,5 s) ou entrar na água | Interpretação técnica de "projétil por ~0,5 s": soltar o controle no ar no meio do arco ficava estranho | equipe quiser controle no ar depois de 0,5 s |
+| Fôlego da capivara | 30 s embaixo d'água; barrinha pequena acima dela; acaba = morre | Escolha da equipe | — |
+| Caixa na água | Boia (como o tronco) | Escolha da equipe | — |
+| Pedra na água | Volta para onde estava | Escolha da equipe | — |
+| Objetos | `CharacterBody2D` empurrado por código, não `RigidBody2D` | Decisão técnica: comportamento previsível para puzzle, sem caixa girando ou quicando | — |
+| Botão ↔ porteira | Ligados pelo `id` via barramento `Eventos` | Decisão técnica: o level designer só escreve o mesmo `id` nos dois | — |
+| Valores padrão (ajustáveis no Inspector) | Empurrar 192 px/s (50%); nado 75%; fôlego recarrega 10 s por segundo fora d'água; facão funciona segurando algo | Decisão técnica sem pergunta | playtest |

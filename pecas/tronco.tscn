@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://pecas/objeto_fisico.gd" id="1_obj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tronco"]
+size = Vector2(160, 36)
+
+[node name="Tronco" type="CharacterBody2D"]
+collision_layer = 16
+collision_mask = 81
+script = ExtResource("1_obj")
+empurravel = true
+flutua = true
+altura = 36.0
+fracao_submersa = 0.45
+
+[node name="Colisao" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_tronco")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.47, 0.32, 0.18, 1)
+polygon = PackedVector2Array(-72, -18, 72, -18, 80, -10, 80, 10, 72, 18, -72, 18, -80, 10, -80, -10)
+
+[node name="Ponta" type="Polygon2D" parent="Visual"]
+color = Color(0.72, 0.56, 0.34, 1)
+polygon = PackedVector2Array(68, -14, 78, -8, 78, 8, 68, 14, 62, 0)

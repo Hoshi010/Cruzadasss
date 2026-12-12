@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://pecas/objeto_fisico.gd" id="1_obj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pedra"]
+size = Vector2(38, 32)
+
+[node name="PedraLeve" type="CharacterBody2D"]
+collision_layer = 16
+collision_mask = 81
+script = ExtResource("1_obj")
+carregavel = true
+volta_ao_inicio_na_agua = true
+altura = 32.0
+
+[node name="Colisao" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_pedra")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.55, 0.55, 0.58, 1)
+polygon = PackedVector2Array(-14, -16, 10, -16, 19, -6, 19, 16, -19, 16, -19, -4)

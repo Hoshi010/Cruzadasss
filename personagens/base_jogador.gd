@@ -11,9 +11,10 @@ extends CharacterBody2D
 ##   capivara 2 tiles (128 px) em 0,32 s -> velocidade_pulo -800,     gravidade_subida 2500
 ## Com a integração meio-passo abaixo, a altura real bate com h em qualquer taxa de ticks.
 ##
-## Para as subclasses (habilidades da parte B do plano), há ganchos:
+## Para as subclasses há ganchos:
+##   _movimento_especial(delta)  (retorne true para assumir o movimento do tick: nadar, ser carregado...)
 ##   _antes_do_movimento(delta)  _depois_do_movimento(delta)
-##   _pode_pular()  _ao_pular()  _gravidade_extra()
+##   _pode_pular()  _ao_pular()  _gravidade_extra()  _fator_velocidade()
 ## Estados são StringName para as subclasses poderem criar os seus (&"escalando"...).
 
 signal estado_mudou(anterior: StringName, novo: StringName)
@@ -72,6 +73,8 @@ var puxo_x: float = 0.0
 var controle_ativo: bool = true
 
 var _tick: int = 0
+## Velocidade horizontal logo antes do move_and_slide (sem o puxo). Útil para quem empurra.
+var _vx_antes_da_colisao: float = 0.0
 var _ultimo_tick_chao: int = NUNCA
 var _ultimo_tick_aperto: int = NUNCA
 var _ticks_coyote: int
@@ -107,6 +110,8 @@ func _physics_process(delta: float) -> void:
 	if estado == ESTADO_MORTO:
 		return
 	_tick += 1
+	if _movimento_especial(delta):
+		return
 
 	var direcao := _ler_direcao()
 	if is_on_floor() and velocity.y >= 0.0:
@@ -124,10 +129,10 @@ func _physics_process(delta: float) -> void:
 	var meia_gravidade := _gravidade_atual(segurando_pulo) * delta * 0.5
 	velocity.y = minf(velocity.y + meia_gravidade, queda_maxima)
 
-	var vx_sem_puxo := velocity.x
+	_vx_antes_da_colisao = velocity.x
 	velocity.x += puxo_x
 	move_and_slide()
-	velocity.x = 0.0 if is_on_wall() else vx_sem_puxo
+	velocity.x = 0.0 if is_on_wall() else _vx_antes_da_colisao
 	if is_on_ceiling() and velocity.y < 0.0:
 		velocity.y = 0.0  # bateu a cabeça: acaba a subida
 
@@ -145,7 +150,7 @@ func _ler_direcao() -> float:
 
 
 func _mover_horizontal(direcao: float, delta: float) -> void:
-	var alvo := direcao * velocidade_max
+	var alvo := direcao * velocidade_max * _fator_velocidade()
 	var taxa: float
 	if direcao != 0.0:
 		taxa = velocidade_max / tempo_ate_velocidade_max
@@ -193,8 +198,8 @@ func _atualizar_estado(direcao: float) -> void:
 
 
 func mudar_estado(novo: StringName) -> void:
-	if novo == estado:
-		return
+	if novo == estado or estado == ESTADO_MORTO:
+		return  # morto não muda mais de estado (a fase vai reiniciar)
 	var anterior := estado
 	estado = novo
 	estado_mudou.emit(anterior, novo)
@@ -204,7 +209,9 @@ func mudar_estado(novo: StringName) -> void:
 func morrer() -> void:
 	if estado == ESTADO_MORTO:
 		return
-	mudar_estado(ESTADO_MORTO)
+	var anterior := estado
+	estado = ESTADO_MORTO
+	estado_mudou.emit(anterior, estado)
 	velocity = Vector2.ZERO
 	visual.modulate = Color(1.0, 0.35, 0.35)
 	morreu.emit()
@@ -216,6 +223,17 @@ func esta_vivo() -> bool:
 
 
 # --- Ganchos para as subclasses -------------------------------------------
+
+## Retorne true quando a subclasse cuidou sozinha do movimento neste tick
+## (nadando, sendo carregada, arremessada, afundando na lama...).
+func _movimento_especial(_delta: float) -> bool:
+	return false
+
+
+## Multiplicador da velocidade de andar (ex.: 0.7 levando alguém nas costas, 0 travada).
+func _fator_velocidade() -> float:
+	return 1.0
+
 
 ## Antes de calcular o movimento (ex.: ler botão de ação, entrar em água).
 func _antes_do_movimento(_delta: float) -> void:
