@@ -18,6 +18,18 @@ Registro das respostas da equipe aos itens [PERGUNTAR] do `docs/PLANO.md`.
 | Renderer | Compatibility (OpenGL) | Decisão técnica: roda em PCs fracos dos jurados; 2D não precisa de Forward+ | — |
 | Resolução | 1920×1080, stretch `canvas_items`, aspect `expand` | Arte vetorial escala bem | — |
 
+## Parte A (movimento e câmera)
+
+| Decisão | Escolha | Por quê | Rever quando |
+|---|---|---|---|
+| Feel | Estilo Fireboy & Watergirl: subida em 0,45 s (caboclo), queda 1,3× a subida, embalo de 0,12 s para acelerar | Escolha da equipe | playtest |
+| Tile | 64 px. Caboclo 2 tiles de altura, capivara 1×1,5, túnel 1 tile | Recomendado, aceito | — |
+| Pulos | Caboclo 4 tiles, capivara 2 tiles (medidos no teste: 4,00 e 2,00) | Recomendado, aceito | — |
+| Velocidade | Iguais: 384 px/s (6 tiles/s) | Recomendado, aceito | — |
+| Colisão entre os dois | Atravessam de lado; costas da capivara = plataforma só por cima (camada 12 "costas") | Recomendado, aceito | — |
+| Puxo da câmera | Puxa quem está **mais à esquerda** (sentido da fase), 60 px/s, a partir de 70% da tela; paredes em 95% | Decisão técnica a partir de "A + B" | equipe quiser puxar sempre em direção ao parceiro |
+| Camadas novas | 11 "bordas_camera", 12 "costas" | Necessário para as paredes da câmera e para montar | — |
+
 ## Open / deferred
 - Final do jogo: decidir depois que o level designer fizer as fases.
 - Prazo exato da jam (UTC e local) e regra de assets de terceiros: confirmar com a organização → `JAM.md`.

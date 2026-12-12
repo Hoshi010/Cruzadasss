@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://personagens/caboclo/caboclo.gd" id="1_cab"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cab"]
+radius = 20.0
+height = 124.0
+
+[node name="Caboclo" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 3601
+floor_snap_length = 8.0
+script = ExtResource("1_cab")
+prefixo = &"p1"
+velocidade_pulo = -1137.78
+gravidade_subida = 2528.4
+gravidade_queda = 3286.91
+
+[node name="Colisao" type="CollisionShape2D" parent="."]
+position = Vector2(0, -62)
+shape = SubResource("CapsuleShape2D_cab")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Calca" type="Polygon2D" parent="Visual"]
+color = Color(0.36, 0.33, 0.26, 1)
+polygon = PackedVector2Array(-16, -52, 16, -52, 16, 0, -16, 0)
+
+[node name="Camisa" type="Polygon2D" parent="Visual"]
+color = Color(0.86, 0.83, 0.72, 1)
+polygon = PackedVector2Array(-20, -100, 20, -100, 18, -50, -18, -50)
+
+[node name="Cabeca" type="Polygon2D" parent="Visual"]
+color = Color(0.55, 0.36, 0.22, 1)
+polygon = PackedVector2Array(-12, -122, 12, -122, 12, -100, -12, -100)
+
+[node name="Olho" type="Polygon2D" parent="Visual"]
+color = Color(0.1, 0.07, 0.05, 1)
+polygon = PackedVector2Array(5, -115, 10, -115, 10, -110, 5, -110)
+
+[node name="ChapeuAba" type="Polygon2D" parent="Visual"]
+color = Color(0.45, 0.27, 0.12, 1)
+polygon = PackedVector2Array(-32, -126, 32, -126, 26, -119, -26, -119)
+
+[node name="ChapeuCopa" type="Polygon2D" parent="Visual"]
+color = Color(0.4, 0.23, 0.1, 1)
+polygon = PackedVector2Array(-15, -140, 15, -140, 13, -126, -13, -126)
