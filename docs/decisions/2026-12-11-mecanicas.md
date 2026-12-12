@@ -86,3 +86,11 @@ Registro das respostas da equipe aos itens [PERGUNTAR] do `docs/PLANO.md`.
 | Luz da fase | `CanvasModulate` tinge terreno e personagens com a luz do horário; o fundo compensa a tinta para sair na cor certa | Decisão técnica: sem isso a noite ficava com terreno de dia | playtest achar escuro demais |
 | Texto de ajuda das fases | Claro com contorno escuro | Decisão técnica: o texto escuro sumia no céu da noite | — |
 
+## Melhorias sem decisão de design (2026-12-12, madrugada)
+
+Feitas na branch `melhorias` para a equipe revisar. Tudo segue o plano ou corrige problema técnico; o que for gosto pode ser trocado sem mexer no resto.
+
+| Decisão | Escolha | Por quê | Rever quando |
+|---|---|---|---|
+| Controle (gamepad) | Controle 1 = caboclo, controle 2 = capivara. Direcional ou alavanca esquerda andam, A pula, B pega/arremessa (P1) ou ação (P2), X facão, Start pausa, Back reinicia | Plano 2.9 ("suporte opcional a 2 controles"); botões no padrão de plataforma | playtest com controle |
+
