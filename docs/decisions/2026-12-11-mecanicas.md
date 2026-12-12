@@ -75,3 +75,14 @@ Registro das respostas da equipe aos itens [PERGUNTAR] do `docs/PLANO.md`.
 | Carcará | Atravessa a tela uma vez no sentido de `direcao`; em cima de alguém para, avisa 0,4 s (sobe e pisca) e mergulha; acertando ou errando sobe quase na vertical e segue até sair da tela, sem atacar de novo | Escolha da equipe: parado parecia bugado e o mergulho sem aviso era injusto | playtest |
 | Animações | Encaixe pronto: `AnimatedSprite2D` "Animacao" dentro do Visual, animações com o nome do estado. Arte da artista; pacotes CC0 só como opção | Escolha da equipe | — |
 
+## Cenário parallax (2026-12-12)
+
+| Decisão | Escolha | Por quê | Rever quando |
+|---|---|---|---|
+| Horário por fase | Fase 1 manhã com nuvens (sertão), fase 2 pôr do sol alaranjado, fase 3 noite estrelada | Pedido da equipe | level designer montar as fases finais |
+| Desenho | Silhuetas desenhadas em código (`cenario/`), cores por horário | Escolha da equipe: sem download, combina com o estilo atual, trocável por imagem depois | artista entregar os fundos |
+| Camadas | 7: céu, nuvens, serra longe, bichos, morros, vegetação e uma na frente do jogo (só abaixo da linha do chão, para não tapar quem joga) | Escolha da equipe: 5 ou mais | playtest achar a frente confusa |
+| Elementos vivos | Bichos no céu (asa-branca, urubu, morcego), catavento girando e casinha com fumaça, vegetação ao vento com poeira, céu animado (nuvens, sol descendo, estrelas, estrela cadente, vaga-lumes) | Escolha da equipe | — |
+| Luz da fase | `CanvasModulate` tinge terreno e personagens com a luz do horário; o fundo compensa a tinta para sair na cor certa | Decisão técnica: sem isso a noite ficava com terreno de dia | playtest achar escuro demais |
+| Texto de ajuda das fases | Claro com contorno escuro | Decisão técnica: o texto escuro sumia no céu da noite | — |
+

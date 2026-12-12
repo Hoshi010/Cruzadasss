@@ -76,6 +76,20 @@ Uma porteira pode ter vários botões com o mesmo `id`: ela abre se qualquer um 
 - **Botão alto**: o caboclo arremessa a pedra (ou a capivara) num botão que nenhum dos dois alcança.
 - **Montado com pedra**: a capivara trava se o caboclo estiver segurando algo — obriga a soltar antes de andar.
 
+## Cenário (fundo parallax)
+
+Arraste `cenario/cenario.tscn` para dentro da fase (um por fase) e escolha no Inspector:
+
+| Propriedade | O que faz |
+|---|---|
+| `tema` | `MANHA` (céu azul, nuvens, asa-branca), `POR_DO_SOL` (sol laranja descendo, urubus) ou `NOITE` (lua, estrelas piscando, estrela cadente, morcegos, vaga-lumes) |
+| `tingir_fase` | Tinge a fase inteira com a luz do horário (noite azulada, pôr do sol alaranjado). No editor não tinge |
+| `semente` | Muda o sorteio das serras, plantas e bichos |
+
+Camadas, de trás para frente: céu, nuvens, serra longe, bichos, morros (casinha com fumaça e catavento), vegetação (mandacaru, xique-xique, mato e arbustos balançando, poeira ou vaga-lumes) e uma camada **na frente** do jogo com mato escuro, sempre abaixo da linha do chão (y 900). O desenho repete a cada 2560 px: serve para fase de qualquer tamanho. O chão das fases fica em y 900; buracos mostram a vegetação do fundo.
+
+Para trocar pela arte da artista: em cada camada (um `Parallax2D`), troque o desenho por um `Sprite2D` com a imagem de 2560 px de largura e mantenha a escala da camada.
+
 ## Arte animada
 
 Enquanto a arte final não chega, personagens e inimigos usam desenhos provisórios. Para trocar:

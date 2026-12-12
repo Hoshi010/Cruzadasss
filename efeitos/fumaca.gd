@@ -31,7 +31,7 @@ func _ready() -> void:
 	damping_max = 100.0
 	scale_amount_min = 0.6
 	scale_amount_max = 1.2
-	texture = _textura_bolinha()
+	texture = textura_bolinha()
 	var curva := Curve.new()
 	curva.add_point(Vector2(0.0, 0.6))
 	curva.add_point(Vector2(0.3, 1.0))
@@ -45,7 +45,7 @@ func _ready() -> void:
 	emitting = true
 
 
-static func _textura_bolinha() -> Texture2D:
+static func textura_bolinha() -> Texture2D:
 	var g := Gradient.new()
 	g.set_color(0, Color.WHITE)
 	g.set_color(1, Color(1, 1, 1, 0))
