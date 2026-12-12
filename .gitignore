@@ -14,3 +14,16 @@ export_credentials.cfg
 .mono/
 data_*/
 mono_crash.*.json
+
+# Builds exportados (CapyQuest)
+export/
+*.exe
+*.pck
+*.zip
+*.tmp
+
+# IDE / SO
+.vscode/settings.json
+.idea/
+Thumbs.db
+.DS_Store
