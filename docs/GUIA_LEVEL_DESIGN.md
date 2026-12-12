@@ -127,6 +127,7 @@ O jogo abre no menu inicial (`ui/menu_principal.tscn`): Jogar, Controles, Crédi
 ## Testar
 
 - Abra a fase e aperte F6. R reinicia.
+- Todos os testes automáticos de uma vez (PowerShell, na pasta do projeto): `powershell -ExecutionPolicy Bypass -File testes\rodar_testes.ps1`. Acha o Godot na Área de Trabalho sozinho; se não achar, passe `-Godot "caminho\Godot_v4.7.2-stable_win64_console.exe"`.
 - Teste automático das peças: `Godot_v4.7.2-stable_win64_console.exe --headless --path . res://testes/teste_parte_b.tscn` (sai com 0 se tudo passou).
 - Inimigos: `res://testes/teste_parte_c.tscn`.
 - Toda fase da lista do GameManager abre, começa com os dois no chão e ninguém morre parado: `res://testes/teste_fases.tscn`. Rode depois de criar ou mexer numa fase.
