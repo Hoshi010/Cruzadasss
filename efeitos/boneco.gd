@@ -9,14 +9,27 @@ extends Node2D
 ## trás para a frente, e camada() para separar o que fica atrás do que fica na frente.
 ## Cada camada ganha um contorno só em volta dela (as partes de uma camada se fundem).
 ##
+## Estilo a lápis: o material "lapis" troca as cores por grafite e hachura (vermelho
+## continua vermelho). O contorno é tremido e ganha traços soltos por cima; tudo
+## "ferve" (muda um pouco) `fervura_fps` vezes por segundo, mesmo parado.
+##
 ## Molejo: estica no pulo, achata na aterrissagem e inclina correndo. Ele continua
 ## valendo quando a arte do artista chegar: com "Visual/Animacao" presente o desenho
 ## some e o molejo passa para o sprite (Animacao.preparar chama usar_sprite()).
 
-const COR_CONTORNO := Color(0.16, 0.08, 0.03)
+const COR_CONTORNO := Color(0.1, 0.09, 0.09)
+const MATERIAL_LAPIS := preload("res://efeitos/lapis_personagem.tres")
 
 ## Grossura do contorno (px).
-@export var contorno: float = 3.0
+@export var contorno: float = 2.6
+
+@export_group("Lápis")
+## Quantas vezes por segundo o traço é "redesenhado" (tremido).
+@export var fervura_fps: float = 10.0
+## Quanto o contorno treme (px).
+@export var tremor_traco: float = 0.9
+## Traços soltos por cima do contorno (0 = nenhum).
+@export_range(0.0, 1.0) var rabiscos: float = 0.6
 
 @export_group("Molejo")
 @export var molejo_ligado: bool = true
@@ -64,10 +77,14 @@ var _acao: StringName = &""
 var _tempo_acao: float = 0.0
 var _duracao_acao: float = 1.0
 var _semente: float = 0.0
+var _fervura: int = 0
+var _sorteios: int = 0
 
 
 func _ready() -> void:
 	_alvo_molejo = self
+	if material == null:
+		material = MATERIAL_LAPIS
 	_semente = randf() * 100.0
 	_proxima_piscada = randf_range(1.0, 4.0)
 	if Engine.is_editor_hint():
@@ -275,22 +292,25 @@ func degrade(pontos: PackedVector2Array, cores: PackedColorArray) -> void:
 	_formas.append([4, Color.WHITE, false, pontos, cores])
 
 
-## Fecha a camada atual: desenha o contorno dela e depois o preenchimento.
+## Fecha a camada atual: desenha o contorno tremido dela, o preenchimento e os
+## traços soltos de lápis por cima.
 func camada() -> void:
 	for f: Array in _formas:
 		if not f[2]:
 			continue
 		match f[0]:
 			0:
-				draw_circle(f[3], f[4] + contorno, COR_CONTORNO)
+				draw_circle(f[3] + _tremido(), f[4] + contorno + _sorteio() * 0.6, COR_CONTORNO)
 			1:
-				_capsula(f[3], f[4], f[5] + contorno, COR_CONTORNO)
+				_capsula(f[3] + _tremido(), f[4] + _tremido(), f[5] + contorno, COR_CONTORNO)
 			2:
 				var p: PackedVector2Array = f[3]
-				var fechado := p.duplicate()
-				fechado.append(p[0])
-				draw_polyline(fechado, COR_CONTORNO, contorno * 2.0, true)
+				var fechado := PackedVector2Array()
 				for ponto in p:
+					fechado.append(ponto + _tremido())
+				fechado.append(fechado[0])
+				draw_polyline(fechado, COR_CONTORNO, contorno * 2.0)
+				for ponto in fechado:
 					draw_circle(ponto, contorno, COR_CONTORNO)
 	for f: Array in _formas:
 		match f[0]:
@@ -301,10 +321,61 @@ func camada() -> void:
 			2:
 				draw_colored_polygon(f[3], f[1])
 			3:
-				draw_line(f[3], f[4], f[1], f[5], true)
+				var a: Vector2 = f[3] + _tremido() * 0.5
+				var b: Vector2 = f[4] + _tremido() * 0.5
+				draw_line(a, b, f[1], f[5], true)
 			4:
 				draw_polygon(f[3], f[4])
+	if rabiscos > 0.0:
+		for f: Array in _formas:
+			if f[2]:
+				_rabiscar(f)
 	_formas.clear()
+
+
+## Traço solto de lápis sobre a borda da forma: começa e termina fora do lugar,
+## não fecha a volta toda e sai um pouco do contorno.
+func _rabiscar(f: Array) -> void:
+	var cor := Color(COR_CONTORNO, 0.55 * rabiscos)
+	match f[0]:
+		0:
+			var centro: Vector2 = f[3] + _tremido()
+			var raio: float = f[4] + _sorteio() * 1.2
+			var inicio := _sorteio() * PI
+			var volta := TAU * (0.55 + 0.25 * absf(_sorteio()))
+			draw_arc(centro, raio, inicio, inicio + volta, 14, cor, 1.1)
+		1:
+			var a: Vector2 = f[3]
+			var b: Vector2 = f[4]
+			var raio: float = f[5]
+			if a.distance_squared_to(b) < 1.0:
+				return
+			var d := (b - a).normalized()
+			var n := d.orthogonal() * raio
+			var sobra := d * (2.0 + absf(_sorteio()) * 3.0)
+			draw_line(a + n - sobra * 0.5 + _tremido(), b + n + sobra + _tremido(), cor, 1.1)
+			if _sorteio() > -0.3:
+				draw_line(a - n + _tremido(), b - n + sobra * 0.7 + _tremido(), cor, 1.0)
+		2:
+			var p: PackedVector2Array = f[3]
+			if p.size() < 3:
+				return
+			var comeco := int(absf(_sorteio()) * p.size()) % p.size()
+			var quantos := int(p.size() * (0.5 + 0.3 * absf(_sorteio())))
+			var traco := PackedVector2Array()
+			for k in quantos + 1:
+				traco.append(p[(comeco + k) % p.size()] + _tremido() * 1.3)
+			draw_polyline(traco, cor, 1.1)
+
+
+## Número entre -1 e 1 que só muda quando o traço "ferve" (fervura_fps).
+func _sorteio() -> float:
+	_sorteios += 1
+	return fposmod(sin(float(_sorteios) * 12.9898 + float(_fervura) * 78.233 + _semente) * 43758.5453, 1.0) * 2.0 - 1.0
+
+
+func _tremido() -> Vector2:
+	return Vector2(_sorteio(), _sorteio()) * tremor_traco
 
 
 func _capsula(a: Vector2, b: Vector2, raio: float, cor: Color) -> void:
@@ -317,6 +388,8 @@ func _capsula(a: Vector2, b: Vector2, raio: float, cor: Color) -> void:
 func _draw() -> void:
 	if not _desenhar:
 		return
+	_fervura = floori(t * fervura_fps)
+	_sorteios = 0
 	draw_set_transform_matrix(_transformacao_extra())
 	_montar()
 	camada()

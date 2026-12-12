@@ -7,7 +7,7 @@ static var arquivo: String = "user://preferencias.cfg"
 static var musica: float = 0.7
 static var efeitos: float = 0.8
 static var tela_cheia: bool = false
-## Tremor de tela, ondulação de calor, grão e aberração nos golpes.
+## Tremor de tela, grão, moldura que treme e aberração nos golpes.
 static var efeitos_tela: bool = true
 
 

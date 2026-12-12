@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://personagens/capivara/capivara.gd" id="1_capi"]
 [ext_resource type="Script" path="res://personagens/capivara/barra_folego.gd" id="2_barra"]
 [ext_resource type="Script" path="res://personagens/capivara/boneco_capivara.gd" id="3_boneco"]
+[ext_resource type="SpriteFrames" path="res://personagens/capivara/capivara_quadros.tres" id="9_quadros"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_capi"]
 radius = 26.0
@@ -40,6 +41,14 @@ one_way_collision = true
 
 [node name="Boneco" type="Node2D" parent="Visual"]
 script = ExtResource("3_boneco")
+
+[node name="Animacao" type="AnimatedSprite2D" parent="Visual"]
+scale = Vector2(0.5000, 0.5000)
+sprite_frames = ExtResource("9_quadros")
+animation = &"parado"
+autoplay = "parado"
+offset = Vector2(4.0, -50.3)
+metadata/sem_lapis = true
 
 [node name="BarraFolego" type="Node2D" parent="."]
 position = Vector2(0, -78)

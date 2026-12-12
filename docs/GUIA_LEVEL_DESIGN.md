@@ -11,6 +11,7 @@ Como montar uma fase com as peças prontas. Tudo é arrastar a cena de `res://pe
 | | Matuto | Capivara |
 |---|---|---|
 | Altura | 2 tiles | 1 tile (cabe em túnel) |
+| Abaixado (segurando ↓ / S no chão) | ~1,2 tile; não anda nem pula | ~0,7 tile |
 | Pulo | 4 tiles | 2 tiles |
 | Pulo com o matuto nas costas | — | **não pula** |
 | Velocidade | 6 tiles/s | 6 tiles/s (4,2 com o matuto nas costas) |
@@ -95,7 +96,14 @@ Para trocar pela arte da artista: em cada camada (um `Parallax2D`), troque o des
 
 ## Arte animada
 
-Personagens e inimigos são desenhados e animados por código: o nó **`Visual/Boneco`** de cada cena (`boneco_matuto.gd`, `boneco_capivara.gd`, `boneco_cobra.gd`, `boneco_escorpiao.gd`, `boneco_carcara.gd`, todos herdando de `efeitos/boneco.gd`). Eles aparecem no editor também. A pose sai do estado e da velocidade de cada um: passadas que acompanham o chão, braços balançando, golpe de facão com rastro, capivara nadando e girando no ar, cobra armando o bote, carcará batendo asa e mergulhando.
+**Matuto e capivara** usam quadros desenhados a lápis, gerados por `arte/blender/personagens.py` (modelos, esqueleto e poses feitos em código no Blender) e empacotados por `arte/blender/empacotar.py` em `personagens/<nome>/quadros/` e `<nome>_quadros.tres`. Para mudar uma pose, edite `pose_matuto`/`pose_capivara` e rode:
+
+```
+blender -b --factory-startup -P arte/blender/personagens.py -- arte/blender/saida
+python arte/blender/empacotar.py
+```
+
+Os inimigos ainda são desenhados e animados por código: o nó **`Visual/Boneco`** de cada cena (`boneco_matuto.gd`, `boneco_capivara.gd`, `boneco_cobra.gd`, `boneco_escorpiao.gd`, `boneco_carcara.gd`, todos herdando de `efeitos/boneco.gd`). Eles aparecem no editor também. A pose sai do estado e da velocidade de cada um: passadas que acompanham o chão, braços balançando, golpe de facão com rastro, capivara nadando e girando no ar, cobra armando o bote, carcará batendo asa e mergulhando.
 
 Por cima vem o **molejo**: estica no pulo, achata na aterrissagem e inclina correndo. Os números ficam no Inspector do `Boneco` (grupo Molejo).
 
@@ -109,9 +117,9 @@ Para trocar pela arte do artista:
 
 | Quem | Animações (nome exato) |
 |---|---|
-| Matuto e capivara | `parado`, `andando`, `pulando`, `caindo`, `morto` |
-| Só o matuto | `afundando` (lama); `facao` e `arremesso` (curtas, **sem loop**: tocam por cima e voltam para a do estado) |
-| Só a capivara | `nadando`, `carregada`, `arremessada` |
+| Matuto e capivara | `parado`, `andando`, `pulando`, `caindo`, `abaixado`, `morto` |
+| Só o matuto | `afundando` (lama), `segurando` e `andando_segurando` (algo nos braços), `montado` (nas costas da capivara); `facao` e `arremesso` (curtas, **sem loop**: tocam por cima e voltam para a do estado) |
+| Só a capivara | `empurrando`, `nadando`, `carregada`, `arremessada` |
 | Escorpião | `andando` |
 | Cobra | `andando`, `preparando` (os 2 s antes do bote), `bote`, `parado` |
 | Carcará | `voando`, `aviso`, `mergulho` |
@@ -122,8 +130,8 @@ Ao morrer, o personagem pisca e some numa fumaça (`efeitos/fumaca.gd`); a fase 
 
 - **Partículas** (`efeitos/particulas.gd`): poeira nos passos, no pulo e nas quedas fortes; respingo ao entrar e sair da água e da lama; bolhas da capivara mergulhada; pedaços dos inimigos, penas do carcará, folhas do mato e fiapos da corda cortados; faíscas quando o facão acerta. Funcionam sozinhas, nada para configurar na fase.
 - **Impacto** (autoload `Impacto`): tremor de tela, congelada rápida e clarão quando um inimigo morre, quando alguém morre e (mais fraco) ao cortar mato e corda. Use `Impacto.golpe(0.5)` em peças novas.
-- **Pós-processamento** (`efeitos/pos_processo.gd` + `.gdshader`): cor quente do sertão, vinheta, ondulação de calor perto do chão e grão de filme, em toda fase. Para ver a fase sem ele, desmarque `pos_processamento` na raiz da fase. Os números (força da vinheta, cor, saturação) ficam no shader.
-- Nas Configurações, **Tremor e distorção** desliga o tremor, o calor, o grão e o clarão (para quem enjoa); a cor e a vinheta ficam.
+- **Pós-processamento** (`efeitos/pos_processo.gd` + `.gdshader`): cor e vinheta do horário, textura de papel, moldura de lápis e grão, em toda fase. Só mexe na cor: não deforma os bonecos. Para ver a fase sem ele, desmarque `pos_processamento` na raiz da fase. Os valores de cada horário ficam em `cenario/cenario.gd` (`POS_TEMA`). Os raios de luz saindo do sol ou da lua são desenhados no céu, atrás das montanhas e das casas (`cenario/raios.gdshader`; força e cor por horário em `RAIOS_TEMA`).
+- Nas Configurações, **Tremor e distorção** desliga o tremor, o grão, a moldura que treme e o clarão (para quem enjoa); a cor, a vinheta, o papel e os raios de luz ficam.
 
 ## Fases de teste
 
@@ -139,11 +147,14 @@ O jogo abre no menu inicial (`ui/menu_principal.tscn`): Jogar, Configurações, 
 
 A tabela de controles sai do Input Map: trocou uma tecla em Projeto > Configurações > Mapa de Entrada, a tabela já mostra a nova. O texto dos créditos fica no nó `PainelCreditos/Placa/Coluna/Texto` do menu inicial.
 
-Visual dos menus:
-- Botões são tábuas de madeira; a escolhida fica dourada. Fonte dos botões e títulos: Lacquer (`arte/terceiros/fontes/lacquer/`). Tudo isso está em `ui/tema.tres`.
-- Os painéis são placas penduradas por corda que balançam (`ui/placa_pendurada.gd`; o balanço e o tamanho da corda são ajustáveis no Inspetor). Para um painel novo, copie um `Painel...` existente: faixa com o título por cima e a placa com o conteúdo.
-- Desenhos (tábuas, placa, faixa, mandacaru, chapéu de couro, ícones) são SVG em `ui/arte/`. A artista pode trocar qualquer um mantendo o nome do arquivo.
-- O nome "CapyQuest" e o "Fase N" usam os estilos `ui/logo.tres` e `ui/titulo_grande.tres` (cor, contorno, sombra).
+Visual dos menus (só no estilo do jogo: nada de papel, caderno ou lápis desenhado na tela):
+- Texto a grafite na letra manuscrita Gochi Hand (`arte/terceiros/fontes/gochi_hand/`), com um contorno claro para ler em cima do cenário. Botões são só a palavra, sem caixa. Tudo isso está em `ui/tema.tres`.
+- As letras tremem a 12 quadros por segundo, como o contorno dos personagens (`ui/texto_lapis.gdshader`), e o item escolhido ganha um risco de grafite embaixo (`ui/risco_foco.gd`). Quem liga os dois é `EfeitosUI.ligar()` (`ui/efeitos_ui.gd`); chame no `_ready` de uma tela nova.
+- Na pausa e nos submenus, um véu claro apaga um pouco o jogo ou o cenário atrás.
+- Para um painel novo, copie um `Painel...` existente: título por cima e a coluna com o conteúdo.
+- O nome "CapyQuest" e o "Fase N" usam os estilos `ui/logo.tres` e `ui/titulo_grande.tres`, e se escrevem letra a letra ao aparecer.
+- A troca de tela (entrar numa fase, reiniciar, voltar ao menu) são riscos de grafite cruzados que fecham a tela e abrem na tela nova (`efeitos/transicao.gdshader`).
+- Os efeitos (poeira, gotas, cacos, penas, riscos do facão, fumaça) são desenhos a traço em `efeitos/tracos/` e andam a 12 quadros por segundo. O miolo branco de cada desenho pega a cor do efeito; o contorno fica a grafite.
 
 ## Sons
 

@@ -372,13 +372,13 @@ func _testar_animacao_morte() -> void:
 func _testar_encaixe_animacao() -> void:
 	await _nova_fase(FASE_PECAS)
 	var capi := (load("res://personagens/capivara/capivara.tscn") as PackedScene).instantiate() as Capivara
-	var anim := AnimatedSprite2D.new()
-	anim.name = "Animacao"
+	# Troca os quadros da cena por um SpriteFrames só com "parado" e "andando".
+	var anim := capi.get_node("Visual/Animacao") as AnimatedSprite2D
 	anim.sprite_frames = SpriteFrames.new()
 	for nome in [&"parado", &"andando"]:
 		anim.sprite_frames.add_animation(nome)
 		anim.sprite_frames.add_frame(nome, PlaceholderTexture2D.new())
-	capi.get_node("Visual").add_child(anim)
+	var escala_base := anim.scale.y
 	capi.position = Vector2(600, 890)
 	_fase.add_child(capi)
 	await _ticks(10)
@@ -392,7 +392,7 @@ func _testar_encaixe_animacao() -> void:
 	boneco.impulso(0.3)
 	await get_tree().process_frame  # o sinal vem antes do _process: espera dois
 	await get_tree().process_frame
-	_checar(not boneco.visible and not is_equal_approx(anim.scale.y, 1.0),
+	_checar(not boneco.visible and not is_equal_approx(anim.scale.y, escala_base),
 		"o desenho por código some e o molejo passa para o sprite")
 	capi.mudar_estado(&"andando")
 	_checar(anim.animation == &"andando", "trocar de estado troca a animação")
@@ -412,6 +412,13 @@ func _testar_facao() -> void:
 	await _nova_fase(FASE_PECAS)
 	var mato := _fase.get_node("Pecas/Mato")
 	_colocar(_cab, Vector2(4300, 896))
+	await _ticks(10)
+	_cab.segurando = _capi  # com algo na mão o facão não sai
+	await _apertar(&"p1_ataque")
+	await _ticks(20)
+	_checar(is_instance_valid(mato), "segurando algo, o facão não corta")
+	_cab.segurando = null
+	_colocar(_capi, Vector2(3000, 896))
 	await _ticks(10)
 	await _apertar(&"p1_ataque")
 	await _ticks(20)

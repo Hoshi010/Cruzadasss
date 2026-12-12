@@ -1,11 +1,13 @@
 @tool
 class_name NuvensCenario
 extends Node2D
-## Nuvens fofas espalhadas na largura do padrão. Quem as faz andar é o
-## autoscroll da camada (Parallax2D).
+## Nuvens fofas espalhadas na largura do padrão. Andam empurrando a camada
+## (Parallax2D) em degraus, no ritmo do lápis.
 
 const BOLAS := [Vector3(-62, 2, 32), Vector3(-26, -16, 42), Vector3(18, -22, 48), Vector3(58, -2, 34), Vector3(0, 6, 40)]
 
+## Velocidade das nuvens (px/s).
+@export var velocidade: float = 10.0
 var cor: Color = Color.WHITE
 var cor_sombra: Color = Color.WHITE
 var _nuvens: Array = []  # [posição, escala]
@@ -29,3 +31,13 @@ func _draw() -> void:
 			draw_circle(pos + Vector2(b.x, b.y + 8.0) * esc, b.z * esc, cor_sombra)
 		for b in BOLAS:
 			draw_circle(pos + Vector2(b.x, b.y) * esc, b.z * esc, cor)
+
+
+## Anda a camada das nuvens em degraus (FPS baixo do lápis), 10 px/s.
+func _process(_delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
+	var delta := Lapis.passo(self)
+	var camada := get_parent() as Parallax2D
+	if delta > 0.0 and camada:
+		camada.scroll_offset.x += velocidade * delta

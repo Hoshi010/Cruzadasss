@@ -35,7 +35,10 @@ func configurar(novo_tipo: Tipo, nova_cor: Color, nova_largura: float, semente: 
 				_aves.append([Vector2(rng.randf_range(0.0, largura), rng.randf_range(230.0, 520.0)), rng.randf() * TAU])
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
+	var delta := Lapis.passo(self)  # anima a 12 quadros/s, como o lápis
+	if delta <= 0.0:
+		return
 	_t += delta
 	queue_redraw()
 

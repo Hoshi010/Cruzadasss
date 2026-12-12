@@ -25,9 +25,11 @@ var cena_menu: String = "res://ui/menu_principal.tscn"
 ## Tempo entre a morte e o reinício, para o jogador ver o que aconteceu.
 var espera_apos_morte: float = 1.0
 
-## Duração de cada metade do fade (escurecer / clarear).
-var duracao_fade: float = 0.25
+## Duração de cada metade da troca de tela (cobrir / descobrir). Os riscos andam em
+## degraus de 1/12 s, então 0,33 s são 4 quadros do lápis.
+var duracao_fade: float = 0.33
 
+const TRANSICAO := preload("res://efeitos/transicao.gdshader")
 const CENA_PAUSA := preload("res://ui/menu_pausa.tscn")
 const CENA_TITULO := preload("res://ui/titulo_fase.tscn")
 
@@ -170,16 +172,30 @@ func _camada(nivel: int) -> CanvasLayer:
 	return camada
 
 
+## Cortina da troca de tela: riscos de grafite que fecham em papel (efeitos/transicao.gdshader).
 func _criar_fade() -> void:
 	_fade = ColorRect.new()
-	_fade.color = Color.BLACK
-	_fade.modulate.a = 0.0
+	var material := ShaderMaterial.new()
+	material.shader = TRANSICAO
+	_fade.material = material
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_camada(100).add_child(_fade)  # acima de tudo
+	_definir_cobertura(0.0)
 
 
 func _animar_fade(alvo: float) -> void:
-	var tween := create_tween()
-	tween.tween_property(_fade, "modulate:a", alvo, duracao_fade)
-	await tween.finished
+	var inicio := _cobertura()
+	var quadros := maxi(1, roundi(duracao_fade * Lapis.FPS))
+	for i in quadros:
+		await get_tree().create_timer(1.0 / Lapis.FPS, true, false, true).timeout
+		_definir_cobertura(lerpf(inicio, alvo, float(i + 1) / quadros))
+
+
+func _cobertura() -> float:
+	return (_fade.material as ShaderMaterial).get_shader_parameter(&"cobertura")
+
+
+func _definir_cobertura(valor: float) -> void:
+	(_fade.material as ShaderMaterial).set_shader_parameter(&"cobertura", valor)
+	_fade.visible = valor > 0.0

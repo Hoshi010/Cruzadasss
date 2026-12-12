@@ -104,8 +104,8 @@ Feitas na branch `melhorias` para a equipe revisar. Tudo segue o plano ou corrig
 
 | Decisão | Escolha | Por quê | Rever quando |
 |---|---|---|---|
-| Estilo | Madeira do sertão: tábuas como botões, placas penduradas por corda, mandacaru e chapéu de couro na logo | Inspirado nas imagens de referência da equipe, sem copiar | artista entregar arte própria |
-| Fonte | Lacquer (letra pintada que escorre), só em botões e títulos; textos longos na fonte padrão | Escolha da equipe: fonte criativa e diferente da referência; a padrão lê melhor em texto pequeno | — |
+| Estilo | Só no estilo do jogo: texto a grafite sobre o cenário, sem caixas, placas, caderno ou lápis na tela; letras tremendo a 12 quadros/s e risco embaixo do item escolhido (antes: tábuas de madeira e placas penduradas) | Pedido da equipe: o jogo é desenhado a lápis e os menus têm que combinar sem mostrar objetos de desenho | artista entregar arte própria |
+| Fonte | Gochi Hand (letra de forma manuscrita), em todos os textos dos menus (antes: Lacquer) | Escolhida pela equipe entre quatro manuscritas, vendo exemplos | — |
 | Subtítulo da logo | "Matuto & Capivara" | Nome dos dois personagens; sem decisão da equipe | equipe escolher outro |
 | Configurações | Volume da música, volume dos efeitos e tela cheia, salvos entre partidas | O básico de uma jam; sem idioma nem dificuldade | equipe pedir mais opções |
 | Nome do P1 | Matuto (antes Caboclo), em tudo: jogo, cenas, código e docs | Escolha da equipe: caboclo remete a indígena; matuto é o homem simples do interior, que se veste como o personagem | — |
@@ -120,7 +120,7 @@ A equipe deu liberdade total nesta parte (sem resposta às perguntas).
 | Molejo | Estica no pulo, achata na queda, inclina correndo; vale também para os sprites | Sensação de peso, independente da arte | ficar exagerado em playtest |
 | Visual dos personagens | Matuto com gibão e chapéu de couro com meia-lua e estrela, bigode; capivara de olhar sonolento que mastiga; cascavel com chocalho; escorpião amarelo; carcará de boné preto | Referências do sertão, sem copiar personagem existente | artista definir o visual |
 | Partículas | Poeira, respingos, bolhas, pedaços, penas, faíscas | Retorno visual de cada ação | pesar na Web |
-| Pós-processamento | Cor quente, vinheta, calor perto do chão, grão; aberração e clarão nos golpes | Clima de sertão ao meio-dia | equipe achar forte demais |
+| Pós-processamento | Cor e vinheta por horário, papel, moldura de lápis, grão a 12 quadros/s; aberração e clarão nos golpes. Sem ondulação de calor (deformava os bonecos e não combina com a noite). Raios de luz a traço ficam no céu, atrás do cenário, e não no pós-processamento (por cima de tudo eles atravessavam montanhas e casas) | Mais detalhe na fase sem estragar o desenho | equipe achar forte demais |
 | Impacto | Tremor, congelada curta e clarão ao matar ou morrer | Golpe com peso | atrapalhar a leitura do jogo |
 | Acessibilidade | Opção "Tremor e distorção" nas Configurações | Quem enjoa com tremor e ondulação desliga | — |
 

@@ -240,3 +240,13 @@ func _voar(delta: float) -> void:
 	if is_on_floor() and _tick >= _tick_controle_volta:
 		_arremessada = false
 		velocity.x = 0.0
+
+
+func _pode_abaixar() -> bool:
+	return cavaleiro == null
+
+
+func _nome_animacao() -> StringName:
+	if estado == ESTADO_ANDANDO and empurrando:
+		return &"empurrando"
+	return estado

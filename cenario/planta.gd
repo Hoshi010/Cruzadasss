@@ -39,7 +39,10 @@ func configurar(novo_tipo: Tipo, nova_altura: float, nova_cor: Color, rng: Rando
 	queue_redraw()
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
+	var delta := Lapis.passo(self)  # anima a 12 quadros/s, como o lápis
+	if delta <= 0.0:
+		return
 	_t += delta
 	var onda := sin(_t * 1.6 + _fase) + 0.3 * sin(_t * 3.7 + _fase * 2.0)
 	match tipo:

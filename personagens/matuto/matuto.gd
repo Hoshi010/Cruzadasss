@@ -6,6 +6,7 @@ extends BaseJogador
 ## - F (p1_acao): pega a capivara ou a pedra que estiver na frente; F de novo arremessa.
 ##   Segurando, anda e pula normal. Arremesso: ~6 tiles no chão; pulando, sai mais longe (~8).
 ## - G (p1_ataque): facão. Corta mato e corda; mata inimigos (quem tiver receber_facao()).
+##   Não dá para usar o facão segurando alguma coisa: arremesse primeiro.
 ## - Monta na capivara pulando em cima dela. Montado, não anda (ela dirige), mas usa
 ##   facão e pega coisas. Desce pulando. Montado segurando algo: a capivara fica travada.
 ## - Morre na água funda. Afunda e morre na lama. Não cabe no túnel.
@@ -75,8 +76,8 @@ func _antes_do_movimento(_delta: float) -> void:
 				_arremessar()
 			else:
 				_tentar_pegar()
-		if Input.is_action_just_pressed(acao(&"ataque")):
-			_golpear()
+		if Input.is_action_just_pressed(acao(&"ataque")) and segurando == null:
+			_golpear()  # com algo na mão, o facão fica na bainha
 	if _tick <= _tick_fim_golpe:
 		_aplicar_golpe()
 
@@ -219,3 +220,20 @@ func entrar_lama(_lama: Lama) -> void:
 	velocity = Vector2.ZERO
 	_tick_fim_afundar = _tick + roundi(tempo_afundar_lama * Engine.physics_ticks_per_second)
 	mudar_estado(&"afundando")
+
+
+func _pode_abaixar() -> bool:
+	return segurando == null and montado_em == null
+
+
+func _nome_animacao() -> StringName:
+	if estado == ESTADO_MORTO or estado == &"afundando":
+		return estado
+	if montado_em != null:
+		return &"montado"
+	if segurando != null:
+		if estado == ESTADO_ANDANDO:
+			return &"andando_segurando"
+		if estado == ESTADO_PARADO:
+			return &"segurando"
+	return estado

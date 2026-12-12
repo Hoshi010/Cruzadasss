@@ -88,7 +88,7 @@ static func _controle(acao: StringName) -> String:
 static func _celula(grade: GridContainer, texto: String, destaque: bool = false) -> void:
 	var rotulo := Label.new()
 	rotulo.text = texto
-	rotulo.add_theme_font_size_override(&"font_size", 28)
-	if destaque:
-		rotulo.add_theme_color_override(&"font_color", Color(1.0, 0.84, 0.4))
+	rotulo.add_theme_font_size_override(&"font_size", 36 if destaque else 30)
+	if not destaque:
+		rotulo.add_theme_color_override(&"font_color", Color(0.3, 0.28, 0.26))
 	grade.add_child(rotulo)

@@ -31,9 +31,16 @@ static func preparar(visual: Node2D) -> AnimatedSprite2D:
 
 
 ## Toca a animação `nome` se ela existir. Retorna true se tocou.
-static func tocar(anim: AnimatedSprite2D, nome: StringName) -> bool:
+## Animação sem laço que já acabou fica parada no último quadro (não recomeça), a não
+## ser com `recomecar` (ações como o facão, que podem repetir).
+static func tocar(anim: AnimatedSprite2D, nome: StringName, recomecar: bool = false) -> bool:
 	if anim == null or anim.sprite_frames == null or not anim.sprite_frames.has_animation(nome):
 		return false
-	if anim.animation != nome or not anim.is_playing():
+	if recomecar:
+		anim.stop()
+		anim.play(nome)
+	elif anim.animation != nome:
+		anim.play(nome)
+	elif not anim.is_playing() and anim.sprite_frames.get_animation_loop(nome):
 		anim.play(nome)
 	return true

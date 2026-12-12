@@ -15,6 +15,10 @@ extends CharacterBody2D
 ##   _movimento_especial(delta)  (retorne true para assumir o movimento do tick: nadar, ser carregado...)
 ##   _antes_do_movimento(delta)  _depois_do_movimento(delta)
 ##   _pode_pular()  _ao_pular()  _gravidade_extra()  _fator_velocidade()
+##   _pode_abaixar()  _nome_animacao()
+##
+## Abaixar: segurando baixo no chão, a colisão encolhe (fator_abaixado) e dá para
+## desviar de espinho e carcará. Abaixado não anda nem pula; só levanta se couber em pé.
 ## Estados são StringName para as subclasses poderem criar os seus (&"escalando"...).
 
 signal estado_mudou(anterior: StringName, novo: StringName)
@@ -27,6 +31,7 @@ const ESTADO_ANDANDO := &"andando"
 const ESTADO_PULANDO := &"pulando"
 const ESTADO_CAINDO := &"caindo"
 const ESTADO_MORTO := &"morto"
+const ESTADO_ABAIXADO := &"abaixado"
 
 const TAMANHO_TILE := 64.0
 const NUNCA := -1_000_000
@@ -65,6 +70,8 @@ const NUNCA := -1_000_000
 @export var tempo_coyote: float = 0.10
 ## Tempo antes de tocar o chão em que o aperto do pulo fica guardado.
 @export var tempo_buffer: float = 0.12
+## Altura da colisão abaixado, em fração da altura em pé.
+@export_range(0.3, 1.0) var fator_abaixado: float = 0.55
 
 var estado: StringName = ESTADO_PARADO
 ## 1 = olhando para a direita, -1 = esquerda.
@@ -95,6 +102,12 @@ var _acao_acao: StringName
 var animacao: AnimatedSprite2D
 ## Animação de ação curta tocando (ex.: facão); a do estado volta quando ela acabar.
 var _acao_tocando: bool = false
+## Abaixado (colisão encolhida).
+var abaixado: bool = false
+var _forma_corpo: CollisionShape2D
+var _forma_em_pe: Shape2D
+var _forma_abaixada: Shape2D
+var _y_forma_em_pe: float = 0.0
 
 
 func _ready() -> void:
@@ -111,6 +124,7 @@ func _ready() -> void:
 	if animacao:
 		animacao.animation_finished.connect(_ao_acabar_animacao)
 		Animacao.tocar(animacao, estado)
+	_preparar_abaixar()
 
 
 ## Nome completo de uma ação deste jogador. Ex.: acao(&"cima") -> &"p1_cima".
@@ -123,8 +137,12 @@ func _physics_process(delta: float) -> void:
 		return
 	_tick += 1
 	if _movimento_especial(delta):
+		if abaixado:
+			_levantar(true)
+		_atualizar_animacao()
 		return
 
+	_atualizar_abaixar()
 	var direcao := _ler_direcao()
 	if is_on_floor() and velocity.y >= 0.0:
 		_ultimo_tick_chao = _tick  # só renova parado no chão, nunca subindo
@@ -153,10 +171,11 @@ func _physics_process(delta: float) -> void:
 	_depois_do_movimento(delta)
 	_atualizar_olhar(direcao)
 	_atualizar_estado(direcao)
+	_atualizar_animacao()
 
 
 func _ler_direcao() -> float:
-	if not controle_ativo:
+	if not controle_ativo or abaixado:
 		return 0.0
 	return Input.get_axis(_acao_esquerda, _acao_direita)
 
@@ -176,7 +195,7 @@ func _mover_horizontal(direcao: float, delta: float) -> void:
 func _tentar_pular(segurando_pulo: bool) -> void:
 	var apertou_recente := _tick - _ultimo_tick_aperto <= _ticks_buffer
 	var pisou_recente := _tick - _ultimo_tick_chao <= _ticks_coyote
-	if apertou_recente and pisou_recente and _pode_pular():
+	if apertou_recente and pisou_recente and _pode_pular() and not abaixado:
 		velocity.y = velocidade_pulo
 		_ultimo_tick_aperto = NUNCA  # consome os dois: sem pulo duplo pelo coyote
 		_ultimo_tick_chao = NUNCA
@@ -204,7 +223,9 @@ func _atualizar_olhar(direcao: float) -> void:
 func _atualizar_estado(direcao: float) -> void:
 	if not _estado_basico_permitido():
 		return
-	if is_on_floor():
+	if is_on_floor() and abaixado:
+		mudar_estado(ESTADO_ABAIXADO)
+	elif is_on_floor():
 		mudar_estado(ESTADO_ANDANDO if direcao != 0.0 else ESTADO_PARADO)
 	else:
 		mudar_estado(ESTADO_PULANDO if velocity.y < 0.0 else ESTADO_CAINDO)
@@ -217,20 +238,86 @@ func mudar_estado(novo: StringName) -> void:
 	estado = novo
 	estado_mudou.emit(anterior, novo)
 	if not _acao_tocando:
-		Animacao.tocar(animacao, novo)
+		Animacao.tocar(animacao, _nome_animacao())
 
 
 ## Toca uma animação curta de ação (não em loop no SpriteFrames), por cima da do estado.
 func tocar_acao(nome: StringName) -> void:
 	acao_tocada.emit(nome)
-	if Animacao.tocar(animacao, nome):
+	if Animacao.tocar(animacao, nome, true):
 		_acao_tocando = true
 
 
 func _ao_acabar_animacao() -> void:
 	if _acao_tocando:
 		_acao_tocando = false
-		Animacao.tocar(animacao, estado)
+		Animacao.tocar(animacao, _nome_animacao())
+
+
+## Toca a animação certa para o momento e acerta a velocidade da corrida (os pés não
+## escorregam: a passada acompanha a velocidade real).
+func _atualizar_animacao() -> void:
+	if animacao == null:
+		return
+	if not _acao_tocando:
+		Animacao.tocar(animacao, _nome_animacao())
+	if estado == ESTADO_ANDANDO:
+		animacao.speed_scale = clampf(absf(velocity.x) / velocidade_max, 0.35, 1.3)
+	else:
+		animacao.speed_scale = 1.0
+
+
+# --- Abaixar ----------------------------------------------------------------------
+
+func _preparar_abaixar() -> void:
+	for filho in get_children():
+		var forma := filho as CollisionShape2D
+		if forma and forma.shape and not forma.disabled:
+			_forma_corpo = forma
+			break
+	if _forma_corpo == null:
+		return
+	_forma_em_pe = _forma_corpo.shape
+	_y_forma_em_pe = _forma_corpo.position.y
+	_forma_abaixada = _forma_em_pe.duplicate()
+	if _forma_abaixada is CapsuleShape2D:
+		var capsula := _forma_abaixada as CapsuleShape2D
+		if _deitada(_forma_corpo):  # cápsula deitada: a altura é o diâmetro
+			capsula.radius *= fator_abaixado
+		else:
+			capsula.height = maxf(capsula.radius * 2.0, capsula.height * fator_abaixado)
+	elif _forma_abaixada is RectangleShape2D:
+		var retangulo := _forma_abaixada as RectangleShape2D
+		retangulo.size.y *= fator_abaixado
+
+
+func _atualizar_abaixar() -> void:
+	if _forma_corpo == null:
+		return
+	var quer := controle_ativo and is_on_floor() and _pode_abaixar() \
+		and Input.is_action_pressed(_acao_baixo)
+	if quer and not abaixado:
+		_abaixar()
+	elif not quer and abaixado:
+		_levantar(false)
+
+
+func _abaixar() -> void:
+	abaixado = true
+	var antes := _altura_forma(_forma_corpo, _forma_em_pe)
+	var depois := _altura_forma(_forma_corpo, _forma_abaixada)
+	_forma_corpo.shape = _forma_abaixada
+	_forma_corpo.position.y = _y_forma_em_pe + (antes - depois) * 0.5  # pés no mesmo lugar
+
+
+## Volta a ficar em pé. Sem `forcar`, só levanta se couber (nada em cima da cabeça).
+func _levantar(forcar: bool) -> void:
+	_forma_corpo.shape = _forma_em_pe
+	_forma_corpo.position.y = _y_forma_em_pe
+	if not forcar and test_move(global_transform, Vector2(0.0, -1.0)):
+		_abaixar()  # teto baixo: continua abaixado
+		return
+	abaixado = false
 
 
 ## Mata o personagem. O GameManager reinicia a fase inteira.
@@ -268,8 +355,18 @@ func altura_corpo() -> float:
 	for filho in get_children():
 		var forma := filho as CollisionShape2D
 		if forma and forma.shape:
-			return forma.shape.get_rect().size.y
+			return _altura_forma(forma, forma.shape)
 	return TAMANHO_TILE
+
+
+## Altura de uma forma na tela, contando a rotação do nó (a cápsula da capivara é deitada).
+static func _altura_forma(forma: CollisionShape2D, shape: Shape2D) -> float:
+	var tamanho := shape.get_rect().size
+	return tamanho.x if _deitada(forma) else tamanho.y
+
+
+static func _deitada(forma: CollisionShape2D) -> bool:
+	return absf(sin(forma.rotation)) > 0.7
 
 
 func esta_vivo() -> bool:
@@ -297,6 +394,17 @@ func _antes_do_movimento(_delta: float) -> void:
 ## Depois do move_and_slide (ex.: checar o que tocou).
 func _depois_do_movimento(_delta: float) -> void:
 	pass
+
+
+## Retorne false quando não pode abaixar (ex.: carregando alguém).
+func _pode_abaixar() -> bool:
+	return true
+
+
+## Nome da animação para o momento. Por padrão, o do estado; as subclasses trocam
+## (ex.: "segurando" com algo nos braços, "empurrando").
+func _nome_animacao() -> StringName:
+	return estado
 
 
 ## Retorne false para bloquear o pulo (ex.: carregando algo pesado).

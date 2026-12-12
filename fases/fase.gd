@@ -4,7 +4,9 @@ extends Node2D
 ## Script raiz de toda fase.
 ##
 ## - Quem cair abaixo de `limite_queda_y` morre (e a fase reinicia).
-## - Põe o pós-processamento da tela (cor, vinheta, calor, grão).
+## - Põe o pós-processamento da tela (cor do horário, raios de luz, papel, vinheta, grão).
+## - Desenha tudo a lápis: terreno, peças e partículas recebem o material de lápis
+##   (efeitos/lapis.gd), inclusive o que nascer durante o jogo.
 ## - No editor, mostra um aviso amarelo na raiz quando falta algo para a fase funcionar
 ##   (personagens, câmera, início, chegada, cenário, limite da câmera antes da chegada).
 ## O level designer: crie a fase como Node2D com este script, coloque
@@ -16,9 +18,12 @@ extends Node2D
 ## Altura (y, em px) abaixo da qual o personagem morre de queda.
 @export var limite_queda_y: float = 1600.0
 
-## Cor quente, vinheta, calor e grão na tela (efeitos/pos_processo.gd). Desligue para
+## Cor do horário, vinheta, raios de luz, papel e grão na tela (efeitos/pos_processo.gd). Desligue para
 ## ver a fase "crua".
 @export var pos_processamento: bool = true
+
+## Tudo a lápis (grafite e hachura). Desligue para ver as cores cruas.
+@export var lapis: bool = true
 
 
 func _ready() -> void:
@@ -29,6 +34,14 @@ func _ready() -> void:
 		return
 	if pos_processamento:
 		add_child(PosProcesso.new())
+	if lapis:
+		Lapis.aplicar_em(self, Lapis.PECA)
+		get_tree().node_added.connect(_ao_nascer_no)
+
+
+func _ao_nascer_no(no: Node) -> void:
+	if no is CanvasItem and is_ancestor_of(no) and not Lapis.em_camada_de_tela(no):
+		Lapis.aplicar_em(no, Lapis.PECA)
 
 
 func _physics_process(_delta: float) -> void:
