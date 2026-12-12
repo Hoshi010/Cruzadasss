@@ -33,6 +33,7 @@ Como montar uma fase com as peças prontas. Tudo é arrastar a cena de `res://pe
 6. Adicione a fase na lista `fases` de `autoload/game_manager.gd`, na ordem.
 7. (Opcional) Preencha `nome` no Inspector da raiz: aparece embaixo de "Fase X" quando a fase começa.
 8. Arraste `cenario/cenario.tscn` para dentro e escolha o horário (veja "Cenário" abaixo).
+9. Se aparecer um triângulo amarelo na raiz da fase, passe o mouse nele: ele diz o que falta (personagem, câmera, início, chegada, cenário, ou a chegada depois do limite da câmera).
 
 ## Peças
 

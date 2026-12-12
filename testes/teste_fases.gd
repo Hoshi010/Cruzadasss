@@ -12,6 +12,7 @@ func _ready() -> void:
 	Eventos.jogador_morreu.disconnect(GameManager._ao_jogador_morrer)
 	Eventos.fase_concluida.disconnect(GameManager._ao_concluir_fase)
 	Eventos.jogador_morreu.connect(func(_j: Node) -> void: _mortes += 1)
+	_testar_avisos_fase_vazia()
 	for caminho in GameManager.fases:
 		await _testar(caminho)
 	print("\n%s (%d falha(s))" % ["TUDO OK" if _falhas == 0 else "FALHOU", _falhas])
@@ -19,6 +20,14 @@ func _ready() -> void:
 	Audio.parar_tudo()
 	await get_tree().create_timer(0.1, true).timeout
 	get_tree().quit(1 if _falhas > 0 else 0)
+
+
+func _testar_avisos_fase_vazia() -> void:
+	print("fase vazia")
+	var vazia := Fase.new()
+	var avisos := vazia._get_configuration_warnings()
+	_checar(avisos.size() == 5, "fase vazia avisa o que falta (%d avisos)" % avisos.size())
+	vazia.free()
 
 
 func _testar(caminho: String) -> void:
@@ -36,6 +45,8 @@ func _testar(caminho: String) -> void:
 	_checar(cab != null and capi != null, "tem Caboclo e Capivara")
 	_checar(_achar(fase, func(n: Node) -> bool: return n is CameraDupla), "tem CameraDupla")
 	_checar(_achar(fase, func(n: Node) -> bool: return n is Chegada), "tem Chegada")
+	var avisos: PackedStringArray = (fase as Fase)._get_configuration_warnings() if fase is Fase else PackedStringArray()
+	_checar(avisos.is_empty(), "sem avisos de montagem %s" % str(avisos))
 	for i in 180:
 		await get_tree().physics_frame
 	if cab and capi:
