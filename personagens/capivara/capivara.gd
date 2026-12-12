@@ -3,17 +3,17 @@ extends BaseJogador
 ## Capivara (P2): baixa e larga.
 ##
 ## - Anda e pula baixo (2 tiles). Os números de pulo ficam no capivara.tscn.
-## - Costas (nó "Costas"): plataforma só por cima. O caboclo monta pulando em cima.
+## - Costas (nó "Costas"): plataforma só por cima. O matuto monta pulando em cima.
 ##   Com ele nas costas: anda a 70%, NÃO pula; se ele estiver segurando algo, ela não anda.
-##   Na água com o caboclo nas costas ela afunda devagar; quando ele fica todo
+##   Na água com o matuto nas costas ela afunda devagar; quando ele fica todo
 ##   submerso, os dois morrem. Dá tempo de ele pular fora antes.
 ## - Água funda: nada na superfície, mergulha segurando baixo. Fôlego de 30 s
 ##   (barrinha acima dela); acabou, morre. Pula para sair da água.
 ## - Anda normal na lama. Cabe no túnel. Empurra caixa e tronco andando contra eles.
-## - Pode ser pega e arremessada pelo caboclo: voa sem controle até cair (no mínimo 0,5 s).
+## - Pode ser pega e arremessada pelo matuto: voa sem controle até cair (no mínimo 0,5 s).
 
 @export_group("Costas")
-## Fração da velocidade com o caboclo nas costas.
+## Fração da velocidade com o matuto nas costas.
 @export_range(0.0, 1.0) var fator_com_cavaleiro: float = 0.7
 
 @export_group("Empurrar")
@@ -24,7 +24,7 @@ extends BaseJogador
 ## Fração da velocidade de andar ao nadar.
 @export_range(0.1, 1.0) var fator_nado: float = 0.75
 @export var velocidade_mergulho: float = 220.0
-## Velocidade com que afunda levando o caboclo nas costas (px/s).
+## Velocidade com que afunda levando o matuto nas costas (px/s).
 @export var velocidade_afundar_com_cavaleiro: float = 70.0
 ## Profundidade dos pés ao boiar (px abaixo da superfície).
 @export var profundidade_boia: float = 30.0
@@ -42,9 +42,11 @@ extends BaseJogador
 const ALTURA_CABECA := 52.0
 const CAMADA_COSTAS := 1 << 11
 
-## Caboclo montado nas costas, ou null.
+## Matuto montado nas costas, ou null.
 var cavaleiro: Node2D = null
 var folego: float
+## Encostada empurrando caixa ou tronco neste tick (o desenho abaixa a cabeça).
+var empurrando: bool = false
 var _na_agua: AguaFunda = null
 var _carregada_por: Node2D = null
 var _arremessada: bool = false
@@ -77,6 +79,11 @@ func esta_na_agua() -> bool:
 
 func esta_arremessada() -> bool:
 	return _arremessada
+
+
+## Cabeça embaixo da superfície da água.
+func submersa() -> bool:
+	return _na_agua != null and global_position.y - ALTURA_CABECA > _na_agua.superficie_y() + 4.0
 
 
 # --- Ganchos do BaseJogador -------------------------------------------------------
@@ -132,7 +139,7 @@ func _nadar(delta: float) -> void:
 	var altura_boia := superficie + profundidade_boia
 	var mergulhando := controle_ativo and Input.is_action_pressed(_acao_baixo)
 	if cavaleiro != null:
-		# Peso do caboclo: afunda devagar (o caboclo morre quando ficar todo submerso).
+		# Peso do matuto: afunda devagar (o matuto morre quando ficar todo submerso).
 		velocity.y = move_toward(velocity.y, velocidade_afundar_com_cavaleiro, 600.0 * delta)
 	elif controle_ativo and Input.is_action_just_pressed(_acao_cima) \
 			and global_position.y <= altura_boia + 12.0:
@@ -174,6 +181,7 @@ func _recuperar_folego(delta: float) -> void:
 # --- Empurrar ---------------------------------------------------------------------
 
 func _empurrar_objetos() -> void:
+	empurrando = false
 	var direcao := _ler_direcao()
 	if direcao == 0.0:
 		return
@@ -187,6 +195,7 @@ func _empurrar_objetos() -> void:
 		var limite := velocidade_empurrar * _fator_velocidade()
 		var velocidade := signf(direcao) * clampf(absf(_vx_antes_da_colisao), limite * 0.5, limite)
 		objeto.empurrar(velocidade)
+		empurrando = true
 		velocity.x = velocidade  # não perde o embalo encostada no objeto
 
 

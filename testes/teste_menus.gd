@@ -12,6 +12,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	get_tree().current_scene = lugar
 
+	Preferencias.arquivo = "user://teste_preferencias.cfg"  # não mexe nas preferências de quem joga
 	_checar(Controles.nome_tecla(&"p1_cima") == "W" and Controles.nome_tecla(&"p2_cima") == "seta p/ cima"
 		and Controles.nome_tecla(&"pausar") == "Esc", "nomes das teclas saem do Input Map")
 
@@ -30,6 +31,24 @@ func _ready() -> void:
 	await _esperar(0.1)
 	_checar(_foco() == "Controles" and (menu.find_child("Menu", true, false) as Control).visible,
 		"Esc volta para o menu")
+	(menu.find_child("Configuracoes", true, false) as Button).pressed.emit()
+	await _esperar(0.1)
+	_checar(_foco() == "VoltarConfiguracoes", "Configurações abre com foco no Voltar")
+	var efeitos := menu.find_child("Efeitos", true, false) as HSlider
+	efeitos.value = 30
+	var volume := db_to_linear(AudioServer.get_bus_volume_db(AudioServer.get_bus_index(Audio.BARRAMENTO_SFX)))
+	_checar(is_equal_approx(volume, 0.3) and FileAccess.file_exists(Preferencias.arquivo),
+		"volume dos efeitos muda na hora e fica salvo")
+	efeitos.value = 80
+	var efeitos_tela := menu.find_child("EfeitosTela", true, false) as Button
+	efeitos_tela.button_pressed = false
+	_checar(not Preferencias.efeitos_tela and efeitos_tela.text == "Desligados",
+		"tremor e distorção desliga e o botão mostra")
+	efeitos_tela.button_pressed = true
+	_apertar(&"ui_cancel")
+	await _esperar(0.1)
+	_checar(_foco() == "Configuracoes" and (menu.find_child("Logo", true, false) as Control).visible,
+		"Esc fecha as configurações e a logo volta")
 	_apertar(&"reiniciar")
 	await _esperar(0.8)
 	_checar(get_tree().current_scene == menu, "R no menu não abre fase")
@@ -50,12 +69,18 @@ func _ready() -> void:
 	_apertar(&"pausar")
 	await _esperar(0.1)
 	_checar(get_tree().paused and _foco() == "Controles", "Esc na tabela volta ao menu de pausa sem despausar")
+	(GameManager._pausa.find_child("Configuracoes", true, false) as Button).pressed.emit()
+	await _esperar(0.1)
+	_checar(_foco() == "VoltarConfiguracoes", "Configurações abre na pausa")
+	_apertar(&"pausar")
+	await _esperar(0.1)
+	_checar(get_tree().paused and _foco() == "Configuracoes", "Esc nas configurações volta à pausa")
 	_apertar(&"pausar")
 	await _esperar(0.1)
 	_checar(not get_tree().paused and not GameManager._pausa.visible, "Esc de novo continua o jogo")
 	_apertar(&"pausar")
 	await _esperar(0.1)
-	var cab := get_tree().current_scene.get_node(^"Caboclo") as BaseJogador
+	var cab := get_tree().current_scene.get_node(^"Matuto") as BaseJogador
 	var aperto := InputEventAction.new()
 	aperto.action = &"p1_cima"
 	aperto.pressed = true
@@ -87,6 +112,7 @@ func _ready() -> void:
 	await _esperar(0.9)
 	_checar(get_tree().current_scene.scene_file_path == GameManager.cena_menu, "Esc no fim vai para o menu")
 
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(Preferencias.arquivo))
 	print("\n%s (%d falha(s))" % ["TUDO OK" if _falhas == 0 else "FALHOU", _falhas])
 	# Som tocando na hora de fechar deixa aviso de vazamento: para tudo e espera um pouco.
 	Audio.parar_tudo()

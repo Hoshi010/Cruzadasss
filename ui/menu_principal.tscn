@@ -1,13 +1,26 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://ui/menu_principal.gd" id="1_menu"]
 [ext_resource type="PackedScene" path="res://cenario/cenario.tscn" id="2_cenario"]
 [ext_resource type="Theme" path="res://ui/tema.tres" id="3_tema"]
+[ext_resource type="Texture2D" path="res://ui/arte/cacto.svg" id="4_cacto"]
+[ext_resource type="Texture2D" path="res://ui/arte/logo_placa.svg" id="5_placa"]
+[ext_resource type="Texture2D" path="res://ui/arte/chapeu.svg" id="6_chapeu"]
+[ext_resource type="LabelSettings" path="res://ui/logo.tres" id="7_logo"]
+[ext_resource type="Texture2D" path="res://ui/arte/icones/jogar.svg" id="8_jogar"]
+[ext_resource type="Texture2D" path="res://ui/arte/icones/engrenagem.svg" id="9_engr"]
+[ext_resource type="Texture2D" path="res://ui/arte/icones/controle.svg" id="10_ctrl"]
+[ext_resource type="Texture2D" path="res://ui/arte/icones/creditos.svg" id="11_cred"]
+[ext_resource type="Texture2D" path="res://ui/arte/icones/sair.svg" id="12_sair"]
+[ext_resource type="Texture2D" path="res://ui/arte/icones/voltar.svg" id="13_voltar"]
+[ext_resource type="Script" path="res://ui/placa_pendurada.gd" id="14_pendurada"]
+[ext_resource type="PackedScene" path="res://ui/configuracoes.tscn" id="15_conf"]
 
 [node name="MenuPrincipal" type="Node2D"]
 script = ExtResource("1_menu")
 
 [node name="Cenario" parent="." instance=ExtResource("2_cenario")]
+tema = 1
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position = Vector2(960, 540)
@@ -15,6 +28,7 @@ position = Vector2(960, 540)
 [node name="Interface" type="CanvasLayer" parent="."]
 
 [node name="Tela" type="Control" parent="Interface"]
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -22,134 +36,287 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_tema")
 
-[node name="Menu" type="VBoxContainer" parent="Interface/Tela"]
+[node name="Logo" type="Control" parent="Interface/Tela"]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 120.0
-offset_bottom = -60.0
-grow_horizontal = 2
-grow_vertical = 2
+anchor_left = 0.33
+anchor_top = 0.4
+anchor_right = 0.33
+anchor_bottom = 0.4
+mouse_filter = 2
 
-[node name="Titulo" type="Label" parent="Interface/Tela/Menu"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.86, 0.52, 1)
-theme_override_colors/font_outline_color = Color(0.3, 0.14, 0.05, 1)
-theme_override_colors/font_shadow_color = Color(0.1, 0.05, 0.02, 0.6)
-theme_override_constants/shadow_offset_x = 6
-theme_override_constants/shadow_offset_y = 8
-theme_override_constants/outline_size = 24
-theme_override_font_sizes/font_size = 150
+[node name="CactoEsquerda" type="TextureRect" parent="Interface/Tela/Logo"]
+layout_mode = 0
+offset_left = -520.0
+offset_top = -250.0
+offset_right = -400.0
+offset_bottom = -30.0
+scale = Vector2(1.25, 1.25)
+rotation = -0.1
+texture = ExtResource("4_cacto")
+
+[node name="CactoDireita" type="TextureRect" parent="Interface/Tela/Logo"]
+layout_mode = 0
+offset_left = 380.0
+offset_top = -300.0
+offset_right = 500.0
+offset_bottom = -80.0
+scale = Vector2(1.45, 1.45)
+rotation = 0.08
+texture = ExtResource("4_cacto")
+flip_h = true
+
+[node name="Placa" type="TextureRect" parent="Interface/Tela/Logo"]
+layout_mode = 0
+offset_left = -470.0
+offset_top = -150.0
+offset_right = 470.0
+offset_bottom = 150.0
+texture = ExtResource("5_placa")
+
+[node name="Titulo" type="Label" parent="Interface/Tela/Logo"]
+layout_mode = 0
+offset_left = -470.0
+offset_top = -150.0
+offset_right = 470.0
+offset_bottom = 150.0
 text = "CapyQuest"
+label_settings = ExtResource("7_logo")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Chapeu" type="TextureRect" parent="Interface/Tela/Logo"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -390.0
+offset_top = -250.0
+offset_right = -130.0
+offset_bottom = -100.0
+pivot_offset = Vector2(130, 120)
+rotation = -0.22
+texture = ExtResource("6_chapeu")
+
+[node name="Faixa" type="PanelContainer" parent="Interface/Tela/Logo"]
+layout_mode = 1
+anchors_preset = -1
+offset_left = -260.0
+offset_top = 120.0
+offset_right = 260.0
+offset_bottom = 220.0
+theme_type_variation = &"Faixa"
+
+[node name="Subtitulo" type="Label" parent="Interface/Tela/Logo/Faixa"]
+layout_mode = 2
+theme_type_variation = &"TituloFaixa"
+theme_override_font_sizes/font_size = 40
+text = "Matuto & Capivara"
 horizontal_alignment = 1
 
-[node name="Espaco" type="Control" parent="Interface/Tela/Menu"]
-custom_minimum_size = Vector2(0, 40)
-layout_mode = 2
+[node name="Menu" type="VBoxContainer" parent="Interface/Tela"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 1
+anchor_left = 0.77
+anchor_top = 0.6
+anchor_right = 0.77
+anchor_bottom = 0.6
+offset_left = -250.0
+offset_top = -260.0
+offset_right = 250.0
+offset_bottom = 260.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
 
-[node name="Botoes" type="VBoxContainer" parent="Interface/Tela/Menu"]
-custom_minimum_size = Vector2(420, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-
-[node name="Jogar" type="Button" parent="Interface/Tela/Menu/Botoes"]
+[node name="Jogar" type="Button" parent="Interface/Tela/Menu"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 44
+theme_override_font_sizes/font_size = 46
 text = "Jogar"
+icon = ExtResource("8_jogar")
 
-[node name="Controles" type="Button" parent="Interface/Tela/Menu/Botoes"]
+[node name="Configuracoes" type="Button" parent="Interface/Tela/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Configurações"
+icon = ExtResource("9_engr")
+
+[node name="Controles" type="Button" parent="Interface/Tela/Menu"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Controles"
+icon = ExtResource("10_ctrl")
 
-[node name="Creditos" type="Button" parent="Interface/Tela/Menu/Botoes"]
+[node name="Creditos" type="Button" parent="Interface/Tela/Menu"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Créditos"
+icon = ExtResource("11_cred")
 
-[node name="Sair" type="Button" parent="Interface/Tela/Menu/Botoes"]
+[node name="Sair" type="Button" parent="Interface/Tela/Menu"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Sair"
+icon = ExtResource("12_sair")
+
+[node name="Rodape" type="Label" parent="Interface/Tela"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 36.0
+offset_top = -64.0
+offset_right = 600.0
+offset_bottom = -24.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "Piauí Indie Game Jam"
 
 [node name="Dica" type="Label" parent="Interface/Tela"]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 12
+anchors_preset = 3
+anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -70.0
+offset_left = -900.0
+offset_top = -64.0
+offset_right = -36.0
 offset_bottom = -24.0
-grow_horizontal = 2
+grow_horizontal = 0
 grow_vertical = 0
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 24
 text = "Setas ou direcional escolhem   ·   Enter ou A confirmam"
-horizontal_alignment = 1
+horizontal_alignment = 2
 
 [node name="Centro" type="CenterContainer" parent="Interface/Tela"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 40.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="PainelControles" type="PanelContainer" parent="Interface/Tela/Centro"]
+[node name="PainelConfiguracoes" type="VBoxContainer" parent="Interface/Tela/Centro"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+theme_override_constants/separation = -34
+script = ExtResource("14_pendurada")
 
-[node name="Coluna" type="VBoxContainer" parent="Interface/Tela/Centro/PainelControles"]
+[node name="Faixa" type="PanelContainer" parent="Interface/Tela/Centro/PainelConfiguracoes"]
+z_index = 1
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"Faixa"
+
+[node name="Titulo" type="Label" parent="Interface/Tela/Centro/PainelConfiguracoes/Faixa"]
+layout_mode = 2
+theme_type_variation = &"TituloFaixa"
+text = "Configurações"
+horizontal_alignment = 1
+
+[node name="Placa" type="PanelContainer" parent="Interface/Tela/Centro/PainelConfiguracoes"]
 layout_mode = 2
 
-[node name="Titulo" type="Label" parent="Interface/Tela/Centro/PainelControles/Coluna"]
+[node name="Coluna" type="VBoxContainer" parent="Interface/Tela/Centro/PainelConfiguracoes/Placa"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 56
+theme_override_constants/separation = 30
+
+[node name="Configuracoes" parent="Interface/Tela/Centro/PainelConfiguracoes/Placa/Coluna" instance=ExtResource("15_conf")]
+layout_mode = 2
+
+[node name="VoltarConfiguracoes" type="Button" parent="Interface/Tela/Centro/PainelConfiguracoes/Placa/Coluna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Voltar"
+icon = ExtResource("13_voltar")
+
+[node name="PainelControles" type="VBoxContainer" parent="Interface/Tela/Centro"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = -34
+script = ExtResource("14_pendurada")
+
+[node name="Faixa" type="PanelContainer" parent="Interface/Tela/Centro/PainelControles"]
+z_index = 1
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"Faixa"
+
+[node name="Titulo" type="Label" parent="Interface/Tela/Centro/PainelControles/Faixa"]
+layout_mode = 2
+theme_type_variation = &"TituloFaixa"
 text = "Controles"
 horizontal_alignment = 1
 
-[node name="GradeControles" type="GridContainer" parent="Interface/Tela/Centro/PainelControles/Coluna"]
+[node name="Placa" type="PanelContainer" parent="Interface/Tela/Centro/PainelControles"]
+layout_mode = 2
+
+[node name="Coluna" type="VBoxContainer" parent="Interface/Tela/Centro/PainelControles/Placa"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="GradeControles" type="GridContainer" parent="Interface/Tela/Centro/PainelControles/Placa/Coluna"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/v_separation = 6
 columns = 3
 
-[node name="VoltarControles" type="Button" parent="Interface/Tela/Centro/PainelControles/Coluna"]
+[node name="VoltarControles" type="Button" parent="Interface/Tela/Centro/PainelControles/Placa/Coluna"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Voltar"
+icon = ExtResource("13_voltar")
 
-[node name="PainelCreditos" type="PanelContainer" parent="Interface/Tela/Centro"]
+[node name="PainelCreditos" type="VBoxContainer" parent="Interface/Tela/Centro"]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(900, 0)
 layout_mode = 2
+theme_override_constants/separation = -34
+script = ExtResource("14_pendurada")
 
-[node name="Coluna" type="VBoxContainer" parent="Interface/Tela/Centro/PainelCreditos"]
+[node name="Faixa" type="PanelContainer" parent="Interface/Tela/Centro/PainelCreditos"]
+z_index = 1
 layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"Faixa"
 
-[node name="Titulo" type="Label" parent="Interface/Tela/Centro/PainelCreditos/Coluna"]
+[node name="Titulo" type="Label" parent="Interface/Tela/Centro/PainelCreditos/Faixa"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 56
+theme_type_variation = &"TituloFaixa"
 text = "Créditos"
 horizontal_alignment = 1
 
-[node name="Texto" type="Label" parent="Interface/Tela/Centro/PainelCreditos/Coluna"]
+[node name="Placa" type="PanelContainer" parent="Interface/Tela/Centro/PainelCreditos"]
+layout_mode = 2
+
+[node name="Coluna" type="VBoxContainer" parent="Interface/Tela/Centro/PainelCreditos/Placa"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Texto" type="Label" parent="Interface/Tela/Centro/PainelCreditos/Placa/Coluna"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
 text = "Feito para a Piauí Indie Game Jam
-
 Equipe: (a preencher)
 
-Terreno provisório: New Platformer Pack, de Kenney (kenney.nl), CC0"
+Terreno provisório: New Platformer Pack, de Kenney (kenney.nl), CC0
+Fonte dos menus: Lacquer, de The Lacquer Project Authors, SIL OFL 1.1"
 horizontal_alignment = 1
 
-[node name="VoltarCreditos" type="Button" parent="Interface/Tela/Centro/PainelCreditos/Coluna"]
+[node name="VoltarCreditos" type="Button" parent="Interface/Tela/Centro/PainelCreditos/Placa/Coluna"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Voltar"
+icon = ExtResource("13_voltar")

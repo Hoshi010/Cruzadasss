@@ -1,13 +1,13 @@
 class_name BaseJogador
 extends CharacterBody2D
-## Jogador base: andar, pular e morrer. Caboclo e capivara herdam deste script.
+## Jogador base: andar, pular e morrer. Matuto e capivara herdam deste script.
 ##
 ## Os dois usam o MESMO código; o que muda é o `prefixo` das ações (p1_/p2_)
 ## e os números no Inspector (cada .tscn guarda os seus).
 ##
 ## Pulo calculado a partir de altura (h, px) e tempo até o topo (t, s):
 ##   gravidade_subida = 2h / t²     velocidade_pulo = -2h / t     gravidade_queda = 1.3 x subida
-##   caboclo  4 tiles (256 px) em 0,45 s -> velocidade_pulo -1137.78, gravidade_subida 2528.4
+##   matuto  4 tiles (256 px) em 0,45 s -> velocidade_pulo -1137.78, gravidade_subida 2528.4
 ##   capivara 2 tiles (128 px) em 0,32 s -> velocidade_pulo -800,     gravidade_subida 2500
 ## Com a integração meio-passo abaixo, a altura real bate com h em qualquer taxa de ticks.
 ##
@@ -19,6 +19,8 @@ extends CharacterBody2D
 
 signal estado_mudou(anterior: StringName, novo: StringName)
 signal morreu
+## Uma ação curta começou ("facao", "arremesso"...). O desenho animado escuta isto.
+signal acao_tocada(nome: StringName)
 
 const ESTADO_PARADO := &"parado"
 const ESTADO_ANDANDO := &"andando"
@@ -30,7 +32,7 @@ const TAMANHO_TILE := 64.0
 const NUNCA := -1_000_000
 
 @export_group("Controles")
-## Prefixo das ações no Input Map: "p1" (caboclo) ou "p2" (capivara).
+## Prefixo das ações no Input Map: "p1" (matuto) ou "p2" (capivara).
 @export var prefixo: StringName = &"p1"
 
 @export_group("Andar")
@@ -220,6 +222,7 @@ func mudar_estado(novo: StringName) -> void:
 
 ## Toca uma animação curta de ação (não em loop no SpriteFrames), por cima da do estado.
 func tocar_acao(nome: StringName) -> void:
+	acao_tocada.emit(nome)
 	if Animacao.tocar(animacao, nome):
 		_acao_tocando = true
 
@@ -242,6 +245,7 @@ func morrer() -> void:
 	_acao_tocando = false
 	Animacao.tocar(animacao, ESTADO_MORTO)
 	Audio.tocar_sfx(&"morte", 0.0)
+	Impacto.golpe(1.0)
 	morreu.emit()
 	Eventos.jogador_morreu.emit(self)
 	_animar_morte()

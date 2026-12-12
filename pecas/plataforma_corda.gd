@@ -1,7 +1,7 @@
 @tool
 class_name PlataformaCorda
 extends Node2D
-## Plataforma presa por uma corda. O facão do caboclo corta a corda.
+## Plataforma presa por uma corda. O facão do matuto corta a corda.
 ##
 ## Dois modos:
 ## - CAIR: a plataforma fica presa por uma corda amarrada num poste. A origem do nó é o
@@ -10,7 +10,7 @@ extends Node2D
 ## - TOMBAR: uma ponte levadiça em pé na beira de um vão; a origem do nó é a dobradiça,
 ##   na beira do chão. A corda vai do topo da ponte até um poste baixo atrás.
 ##   Cortada, ela tomba e vira ponte por cima do vão (topo no nível do chão).
-## O facão alcança a corda perto do poste: deixe o poste na altura do peito do caboclo.
+## O facão alcança a corda perto do poste: deixe o poste na altura do peito do matuto.
 
 enum Modo { CAIR, TOMBAR }
 
@@ -60,6 +60,10 @@ func cortar() -> void:
 		return
 	cortada = true
 	_forma_corda.set_deferred(&"disabled", true)
+	var meio := to_global((_ancora() + _ponta_na_plataforma()) * 0.5)
+	Particulas.faiscas(get_parent(), meio, Vector2.UP)
+	Particulas.pedacos(get_parent(), meio, [Color(0.78, 0.66, 0.42), Color(0.6, 0.48, 0.28)])
+	Impacto.tremer(0.2)
 	queue_redraw()
 	if modo == Modo.CAIR:
 		_caindo = true

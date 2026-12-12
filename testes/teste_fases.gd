@@ -1,6 +1,6 @@
 extends Node
 ## Abre cada fase da lista do GameManager e confere se ela está jogável:
-## tem Caboclo, Capivara, câmera e chegada; o Inicio põe os dois no chão; ninguém
+## tem Matuto, Capivara, câmera e chegada; o Inicio põe os dois no chão; ninguém
 ## morre parado por 3 s. Sai com 0 se todas passaram.
 ##   Godot_v4.7.2-stable_win64_console.exe --headless --path . res://testes/teste_fases.tscn
 
@@ -39,10 +39,10 @@ func _testar(caminho: String) -> void:
 	var fase := cena.instantiate()
 	add_child(fase)
 	_mortes = 0
-	var cab := fase.get_node_or_null(^"Caboclo") as BaseJogador
+	var cab := fase.get_node_or_null(^"Matuto") as BaseJogador
 	var capi := fase.get_node_or_null(^"Capivara") as BaseJogador
 	_checar(fase is Fase, "raiz usa fases/fase.gd")
-	_checar(cab != null and capi != null, "tem Caboclo e Capivara")
+	_checar(cab != null and capi != null, "tem Matuto e Capivara")
 	_checar(_achar(fase, func(n: Node) -> bool: return n is CameraDupla), "tem CameraDupla")
 	_checar(_achar(fase, func(n: Node) -> bool: return n is Chegada), "tem Chegada")
 	var avisos: PackedStringArray = (fase as Fase)._get_configuration_warnings() if fase is Fase else PackedStringArray()

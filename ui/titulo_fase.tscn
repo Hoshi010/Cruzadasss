@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://ui/titulo_fase.gd" id="1_titulo"]
 [ext_resource type="Theme" path="res://ui/tema.tres" id="2_tema"]
+[ext_resource type="LabelSettings" path="res://ui/titulo_grande.tres" id="3_grande"]
 
 [node name="TituloFase" type="Control"]
 layout_mode = 3
@@ -26,9 +27,8 @@ alignment = 1
 
 [node name="Numero" type="Label" parent="Coluna"]
 layout_mode = 2
-theme_override_constants/outline_size = 14
-theme_override_font_sizes/font_size = 96
 text = "Fase 1"
+label_settings = ExtResource("3_grande")
 horizontal_alignment = 1
 
 [node name="Nome" type="Label" parent="Coluna"]

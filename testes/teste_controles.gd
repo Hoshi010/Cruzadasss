@@ -1,6 +1,6 @@
 extends Node
 ## Confere o mapa de controles: teclado e controle (gamepad) para os dois jogadores.
-## Controle 1 move só o caboclo (P1); controle 2 move só a capivara (P2).
+## Controle 1 move só o matuto (P1); controle 2 move só a capivara (P2).
 ##   Godot_v4.7.2-stable_win64_console.exe --headless --path . res://testes/teste_controles.tscn
 
 const ACOES := [&"esquerda", &"direita", &"cima", &"baixo", &"acao"]

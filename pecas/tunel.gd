@@ -2,11 +2,11 @@
 class_name Tunel
 extends StaticBody2D
 ## Túnel: teto sólido com a passagem de 1 tile de altura logo abaixo.
-## Só a capivara cabe (ela tem 52 px de altura; o caboclo, 128).
+## Só a capivara cabe (ela tem 52 px de altura; o matuto, 128).
 ##
 ## O canto superior esquerdo do TETO fica na posição do nó. Coloque o nó de forma
 ## que a parte de baixo do teto fique 1 tile acima do chão.
-## `espessura_tiles` maior vira um morro que o caboclo pode subir por cima.
+## `espessura_tiles` maior vira um morro que o matuto pode subir por cima.
 
 const TAMANHO_TILE := 64
 

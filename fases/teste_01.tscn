@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://fases/fase.gd" id="1_fase"]
 [ext_resource type="TileSet" path="res://arte/tilesets/terreno_areia.tres" id="2_21ejy"]
 [ext_resource type="PackedScene" path="res://cenario/cenario.tscn" id="2_v8yss"]
-[ext_resource type="PackedScene" path="res://personagens/caboclo/caboclo.tscn" id="3_cab"]
+[ext_resource type="PackedScene" path="res://personagens/matuto/matuto.tscn" id="3_cab"]
 [ext_resource type="PackedScene" path="res://personagens/capivara/capivara.tscn" id="4_capi"]
 [ext_resource type="Script" path="res://camera/camera_dupla.gd" id="5_cam"]
 [ext_resource type="PackedScene" path="res://pecas/chegada.tscn" id="6_che"]
@@ -26,7 +26,7 @@ position = Vector2(192, 896)
 z_index = -1
 position = Vector2(3584, 704)
 
-[node name="Caboclo" type="CharacterBody2D" parent="." unique_id=786318187 instance=ExtResource("3_cab")]
+[node name="Matuto" type="CharacterBody2D" parent="." unique_id=786318187 instance=ExtResource("3_cab")]
 position = Vector2(192, 896)
 collision_layer = 2
 collision_mask = 3601
@@ -62,5 +62,5 @@ theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
 theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.04, 1)
 theme_override_constants/outline_size = 8
 text = "TESTE 01 (sandbox de movimento)
-P1 Caboclo: A/D andar, W pular (4 tiles)   |   P2 Capivara: setas andar, seta p/ cima pula (2 tiles)
-R reinicia   |   Esc pausa   |   Plataforma escura (3 tiles de altura): só o caboclo alcança   |   O caboclo pode pousar nas costas da capivara"
+P1 Matuto: A/D andar, W pular (4 tiles)   |   P2 Capivara: setas andar, seta p/ cima pula (2 tiles)
+R reinicia   |   Esc pausa   |   Plataforma escura (3 tiles de altura): só o matuto alcança   |   O matuto pode pousar nas costas da capivara"

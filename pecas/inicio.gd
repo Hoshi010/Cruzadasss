@@ -1,8 +1,8 @@
 @tool
 class_name Inicio
 extends Node2D
-## Ponto A. Ao abrir a fase, coloca caboclo e capivara nos marcadores filhos
-## "Caboclo" e "Capivara" (arraste os marcadores para onde quiser).
+## Ponto A. Ao abrir a fase, coloca matuto e capivara nos marcadores filhos
+## "Matuto" e "Capivara" (arraste os marcadores para onde quiser).
 ## Os marcadores marcam os PÉS de cada um.
 
 
@@ -13,7 +13,7 @@ func _ready() -> void:
 
 
 func _posicionar() -> void:
-	for nome in [&"Caboclo", &"Capivara"]:
+	for nome in [&"Matuto", &"Capivara"]:
 		var marcador := get_node_or_null(NodePath(nome)) as Node2D
 		var jogador := get_tree().get_first_node_in_group(StringName(nome.to_lower())) as BaseJogador
 		if marcador and jogador:

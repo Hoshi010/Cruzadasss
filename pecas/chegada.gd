@@ -22,7 +22,7 @@ func retangulo_global() -> Rect2:
 func _physics_process(_delta: float) -> void:
 	if Engine.is_editor_hint() or _concluiu:
 		return
-	if _dentro(&"caboclo") and _dentro(&"capivara"):
+	if _dentro(&"matuto") and _dentro(&"capivara"):
 		_concluiu = true
 		Eventos.fase_concluida.emit()
 

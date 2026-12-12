@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://fases/fase.gd" id="1_fase"]
 [ext_resource type="TileSet" path="res://arte/tilesets/terreno_areia.tres" id="2_dserc"]
 [ext_resource type="PackedScene" path="res://cenario/cenario.tscn" id="2_m40c3"]
-[ext_resource type="PackedScene" path="res://personagens/caboclo/caboclo.tscn" id="3_cab"]
+[ext_resource type="PackedScene" path="res://personagens/matuto/matuto.tscn" id="3_cab"]
 [ext_resource type="PackedScene" path="res://personagens/capivara/capivara.tscn" id="4_capi"]
 [ext_resource type="Script" path="res://camera/camera_dupla.gd" id="5_cam"]
 [ext_resource type="PackedScene" path="res://pecas/inicio.tscn" id="6_ini"]
@@ -128,7 +128,7 @@ posicao_plataforma = Vector2(192, -60)
 z_index = -1
 position = Vector2(5760, 704)
 
-[node name="Caboclo" type="CharacterBody2D" parent="." unique_id=1262436761 instance=ExtResource("3_cab")]
+[node name="Matuto" type="CharacterBody2D" parent="." unique_id=1262436761 instance=ExtResource("3_cab")]
 position = Vector2(160, 896)
 collision_layer = 2
 collision_mask = 3601
@@ -163,6 +163,6 @@ theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
 theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.04, 1)
 theme_override_constants/outline_size = 8
-text = "TESTE 02 (peças)   Caboclo: F pega/arremessa, G facão   Capivara: seta p/ baixo mergulha na água
-Lama: caboclo só nas costas   Porteira: capivara passa pela fresta e segura o botão   Túnel   Poço: empurre o tronco
+text = "TESTE 02 (peças)   Matuto: F pega/arremessa, G facão   Capivara: seta p/ baixo mergulha na água
+Lama: matuto só nas costas   Porteira: capivara passa pela fresta e segura o botão   Túnel   Poço: empurre o tronco
 Pedra no botão alto   Mato + ponte levadiça (corte a corda)   Plataforma que cai no buraco   Chegada: os dois"

@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://fases/fase.gd" id="1_fase"]
 [ext_resource type="TileSet" path="res://arte/tilesets/terreno_areia.tres" id="2_3cdhe"]
 [ext_resource type="PackedScene" path="res://cenario/cenario.tscn" id="2_yvule"]
-[ext_resource type="PackedScene" path="res://personagens/caboclo/caboclo.tscn" id="3_cab"]
+[ext_resource type="PackedScene" path="res://personagens/matuto/matuto.tscn" id="3_cab"]
 [ext_resource type="PackedScene" path="res://personagens/capivara/capivara.tscn" id="4_capi"]
 [ext_resource type="Script" path="res://camera/camera_dupla.gd" id="5_cam"]
 [ext_resource type="PackedScene" path="res://pecas/inicio.tscn" id="6_ini"]
@@ -100,7 +100,7 @@ collision_mask = 0
 altura_tiles = 2
 atira_direita = false
 
-[node name="Caboclo" type="CharacterBody2D" parent="." unique_id=1370043874 instance=ExtResource("3_cab")]
+[node name="Matuto" type="CharacterBody2D" parent="." unique_id=1370043874 instance=ExtResource("3_cab")]
 position = Vector2(160, 896)
 collision_layer = 2
 collision_mask = 3601
@@ -135,5 +135,5 @@ theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
 theme_override_colors/font_outline_color = Color(0.12, 0.07, 0.04, 1)
 theme_override_constants/outline_size = 8
-text = "TESTE 03 (inimigos)   Caboclo: G facão mata   Pedra arremessada (F) também mata   Encostar = morte
+text = "TESTE 03 (inimigos)   Matuto: G facão mata   Pedra arremessada (F) também mata   Encostar = morte
 Escorpião   Escorpião no túnel   Cobra (vê, prepara 2 s, dá o bote)   Carcará (mergulha)   Cacto obstáculo (não morre)   Cacto atirador (a caixa protege)"

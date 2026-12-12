@@ -4,7 +4,7 @@ extends AreaTiles
 ## Lama (redimensionável em tiles).
 ##
 ## - Capivara: anda por cima normalmente (chão na camada 7 "lama", que só ela e os objetos enxergam).
-## - Caboclo: afunda e morre. Para atravessar, vai nas costas da capivara.
+## - Matuto: afunda e morre. Para atravessar, vai nas costas da capivara.
 ## Coloque a lama dentro de um buraco do terreno: a borda de cima é a superfície.
 
 const CAMADA_LAMA := 1 << 6
@@ -44,6 +44,9 @@ func _ao_mudar_tamanho() -> void:
 
 
 func _ao_entrar(corpo: Node2D) -> void:
+	if corpo.is_inside_tree():
+		Particulas.respingo(get_parent(), Vector2(corpo.global_position.x, superficie_y()),
+			Particulas.COR_LAMA, 0.5)
 	if corpo.has_method(&"entrar_lama"):
 		corpo.entrar_lama(self)
 

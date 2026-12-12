@@ -1,8 +1,8 @@
-class_name Caboclo
+class_name Matuto
 extends BaseJogador
-## Caboclo (P1): alto, chapéu de couro.
+## Matuto (P1): alto, chapéu de couro.
 ##
-## - Anda e pula alto (4 tiles). Os números de pulo ficam no caboclo.tscn.
+## - Anda e pula alto (4 tiles). Os números de pulo ficam no matuto.tscn.
 ## - F (p1_acao): pega a capivara ou a pedra que estiver na frente; F de novo arremessa.
 ##   Segurando, anda e pula normal. Arremesso: ~6 tiles no chão; pulando, sai mais longe (~8).
 ## - G (p1_ataque): facão. Corta mato e corda; mata inimigos (quem tiver receber_facao()).
@@ -11,7 +11,7 @@ extends BaseJogador
 ## - Morre na água funda. Afunda e morre na lama. Não cabe no túnel.
 
 @export_group("Pegar e arremessar")
-## Distância dos pés do caboclo até a base da carga (um pouco acima do chapéu).
+## Distância dos pés do matuto até a base da carga (um pouco acima do chapéu).
 @export var altura_carga: float = 142.0
 ## Velocidade do arremesso para a frente (x) e para cima (y negativo).
 @export var velocidade_arremesso: Vector2 = Vector2(430.0, -980.0)
@@ -45,13 +45,11 @@ var _ja_golpeados: Array[Node] = []
 
 @onready var alcance_pegar: Area2D = $AlcancePegar
 @onready var facao: Area2D = $Facao
-@onready var lamina: Node2D = $Visual/Lamina
 
 
 func _ready() -> void:
 	super()
-	add_to_group(&"caboclo")
-	lamina.visible = false
+	add_to_group(&"matuto")
 
 
 func _movimento_especial(delta: float) -> bool:
@@ -81,8 +79,6 @@ func _antes_do_movimento(_delta: float) -> void:
 			_golpear()
 	if _tick <= _tick_fim_golpe:
 		_aplicar_golpe()
-	else:
-		lamina.visible = false
 
 
 func _depois_do_movimento(_delta: float) -> void:
@@ -175,7 +171,6 @@ func _golpear() -> void:
 	_tick_fim_golpe = _tick + roundi(duracao_golpe * taxa)
 	_tick_proximo_golpe = _tick + roundi(recarga_golpe * taxa)
 	_ja_golpeados.clear()
-	lamina.visible = true
 
 
 func _aplicar_golpe() -> void:
@@ -194,6 +189,9 @@ func _aplicar_golpe() -> void:
 			continue
 		_ja_golpeados.append(alvo)
 		alvo.receber_facao(self)
+		var ponto := (alvo as Node2D).global_position if alvo is Node2D else facao.global_position
+		Particulas.faiscas(get_parent(), ponto.lerp(facao.global_position + Vector2(0, -60), 0.5),
+			Vector2(direcao_olhar, -0.4))
 
 
 ## As áreas de pegar e do facão ficam na frente; não usam escala negativa (a física não gosta).

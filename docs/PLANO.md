@@ -28,12 +28,12 @@ Um dev faz o **protótipo**: código base, peças de fase e algumas fases de tes
 4. Configurações:
    - Resolução base **1920×1080**, `stretch mode = canvas_items`, `aspect = expand` (arte vetorial escala bem).
    - Física 2D: gravidade 2400 px/s² (pulo "snappy", ajustável).
-   - Camadas de física nomeadas: 1 `mundo`, 2 `caboclo`, 3 `capivara`, 4 `inimigos`, 5 `objetos`, 6 `agua`, 7 `lama`, 8 `perigos`, 9 `projeteis`, 10 `tuneis`.
+   - Camadas de física nomeadas: 1 `mundo`, 2 `matuto`, 3 `capivara`, 4 `inimigos`, 5 `objetos`, 6 `agua`, 7 `lama`, 8 `perigos`, 9 `projeteis`, 10 `tuneis`.
 5. Estrutura de pastas (cada pessoa tem sua área → menos conflito no Git):
 ```
 res://
   autoload/        GameManager.gd, Eventos.gd, Audio.gd        (protótipo)
-  personagens/     base_jogador.gd, caboclo/, capivara/         (protótipo → devs)
+  personagens/     base_jogador.gd, matuto/, capivara/         (protótipo → devs)
   inimigos/        cobra/, carcara/, escorpiao/, cacto/         (protótipo → devs)
   pecas/           caixa, tronco, botao, porteira, cipo...      (protótipo; level designer USA)
   fases/           teste_01..03.tscn (protótipo) | fase_01.. (level designer)
@@ -60,7 +60,7 @@ res://
 - Tudo `@export`: velocidade, força de pulo, gravidade, aceleração.
 - Morte → `Eventos.jogador_morreu` → GameManager reinicia a fase inteira.
 
-### 2.3 Caboclo (alto, chapéu de couro) — 3 habilidades
+### 2.3 Matuto (alto, chapéu de couro) — 3 habilidades
 1. **Pular alto / escalar**: pulo ~2× o da capivara. Escala superfícies do grupo `escalavel` (cipó, escada, parede de pedra marcada) segurando cima/baixo.
 2. **Pegar e arremessar**: botão de ação perto de algo do grupo `carregavel` (a capivara ou objetos leves) → objeto vai para cima da cabeça; segurando, apertar de novo → arremesso em arco (direção do olhar + para cima; força `@export`). Capivara arremessada vira projétil por ~0.5 s e então recupera controle.
 3. **Facão**: hitbox Area2D ativa ~0.15 s na frente. Mata cobra, carcará, escorpião, **cacto atirador**; corta peças do grupo `cortavel` (mato, cipó-barreira, corda que segura plataforma). NÃO corta o cacto-obstáculo.
@@ -71,8 +71,8 @@ res://
    - Água funda: nada (flutua na superfície, mergulha segurando baixo).
    - Lama: anda normal.
    - Túnel: cabe (hitbox baixa).
-2. **Empurrar**: só ela move objetos `empurravel` (caixa pesada, tronco). Tronco flutua: ela empurra pela água e vira ponte para o caboclo.
-3. **Levar nas costas**: caboclo **pula e cai em cima dela** para montar (F ao lado dela = pegar para arremessar) → ela anda carregando (mais lenta). Uso principal: atravessar lama. **Só em terra**: ao entrar em água funda carregando, ela afunda → **os dois morrem, reinicia a fase** (decidido).
+2. **Empurrar**: só ela move objetos `empurravel` (caixa pesada, tronco). Tronco flutua: ela empurra pela água e vira ponte para o matuto.
+3. **Levar nas costas**: matuto **pula e cai em cima dela** para montar (F ao lado dela = pegar para arremessar) → ela anda carregando (mais lenta). Uso principal: atravessar lama. **Só em terra**: ao entrar em água funda carregando, ela afunda → **os dois morrem, reinicia a fase** (decidido).
 - Pulo baixo. Sem ataque.
 
 ### 2.5 Câmera única compartilhada pelos 2 (`camera_dupla.gd`, sem tela dividida) — decisão: A + B
@@ -95,9 +95,9 @@ res://
 
 ### 2.7 Kit de peças para o level designer (`res://pecas/`)
 Cada peça é uma cena arrastável com parâmetros no Inspector:
-- `caixa.tscn` — empurrável (só capivara), caboclo sobe em cima.
+- `caixa.tscn` — empurrável (só capivara), matuto sobe em cima.
 - `tronco.tscn` — empurrável, flutua na água, vira ponte.
-- `pedra_leve.tscn` — carregável/arremessável pelo caboclo (ex.: jogar em botão).
+- `pedra_leve.tscn` — carregável/arremessável pelo matuto (ex.: jogar em botão).
 - `botao.tscn` + `porteira.tscn` — botão de pressão (ativado por personagem, caixa ou pedra); `id` liga botão ↔ porteira. Opção "fica apertado" ou "só enquanto pressionado".
 - `plataforma_corda.tscn` — plataforma presa por corda; facão corta → cai/vira ponte.
 - `mato.tscn` — barreira cortável.
@@ -114,13 +114,13 @@ Cada peça é uma cena arrastável com parâmetros no Inspector:
 
 ### 2.9 Controles (padrão editável no Input Map)
 - Controles **decididos** (proposta aceita):
-  - Caboclo (P1): `A/D` andar, `W` pular/escalar, `S` descer, `F` pegar/arremessar, `G` facão.
-  - Capivara (P2): `←/→` andar, `↑` pular, `↓` mergulhar, `K` ação. Montar = caboclo pula em cima dela; desmontar = caboclo pula.
+  - Matuto (P1): `A/D` andar, `W` pular/escalar, `S` descer, `F` pegar/arremessar, `G` facão.
+  - Capivara (P2): `←/→` andar, `↑` pular, `↓` mergulhar, `K` ação. Montar = matuto pula em cima dela; desmontar = matuto pula.
   - `R` reiniciar fase, `Esc` pausa. Suporte opcional a 2 controles (gamepad).
 
 ### 2.10 Arte e som provisórios (assets grátis vetor)
 - Tiles/cenário/props: pacotes **CC0 da Kenney** em estilo vetor/cartoon (ex.: "New Platformer Pack", "Platformer Pack Redux"). Confirmar o pacote exato antes de baixar.
-- Personagens: não existem capivara/caboclo prontos → silhuetas vetoriais simples feitas no Godot (Polygon2D) com proporção certa (capivara baixa e larga; caboclo alto com chapéu), trocáveis pela arte do artista (um `Sprite2D`/`AnimatedSprite2D` por personagem, mesmo nó).
+- Personagens: não existem capivara/matuto prontos → silhuetas vetoriais simples feitas no Godot (Polygon2D) com proporção certa (capivara baixa e larga; matuto alto com chapéu), trocáveis pela arte do artista (um `Sprite2D`/`AnimatedSprite2D` por personagem, mesmo nó).
 - Sons: pacotes CC0 Kenney (impacto, pulo, interface) + música CC0 (OpenGameArt).
 - `docs/CREDITOS.md` com origem e licença de tudo.
 - **Atenção:** confirmar com a organização se a jam aceita assets de terceiros e se exige créditos (não aparecia nas fotos).
@@ -136,7 +136,7 @@ Cada peça é uma cena arrastável com parâmetros no Inspector:
 | Horas | Protótipo | Equipe |
 |---|---|---|
 | H0–H1 | Fase 1 (setup) | Artista: esboços dos 2 personagens |
-| H1–H6 | Jogador base, caboclo, capivara, câmera única compartilhada, reinício | Level designer: rascunhos no papel |
+| H1–H6 | Jogador base, matuto, capivara, câmera única compartilhada, reinício | Level designer: rascunhos no papel |
 | **H6 — Build B1** | Exportar e testar: só movimento + câmera | Todos jogam e dão feedback |
 | H6–H12 | Água, lama, túnel, costas, pegar/arremessar, peças | Artista: personagens finais |
 | H12–H20 | **DORMIR** | **DORMIR** (revezar se precisar) |

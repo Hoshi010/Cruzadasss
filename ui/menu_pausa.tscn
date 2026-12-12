@@ -1,7 +1,16 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://ui/menu_pausa.gd" id="1_pausa"]
 [ext_resource type="Theme" path="res://ui/tema.tres" id="2_tema"]
+[ext_resource type="Script" path="res://ui/placa_pendurada.gd" id="3_pendurada"]
+[ext_resource type="Texture2D" path="res://ui/arte/icones/jogar.svg" id="4_jogar"]
+[ext_resource type="Texture2D" path="res://ui/arte/icones/reiniciar.svg" id="5_reiniciar"]
+[ext_resource type="Texture2D" path="res://ui/arte/icones/engrenagem.svg" id="6_engr"]
+[ext_resource type="Texture2D" path="res://ui/arte/icones/controle.svg" id="7_ctrl"]
+[ext_resource type="Texture2D" path="res://ui/arte/icones/casa.svg" id="8_casa"]
+[ext_resource type="Texture2D" path="res://ui/arte/icones/voltar.svg" id="9_voltar"]
+[ext_resource type="Texture2D" path="res://ui/arte/cacto.svg" id="10_cacto"]
+[ext_resource type="PackedScene" path="res://ui/configuracoes.tscn" id="11_conf"]
 
 [node name="MenuPausa" type="Control"]
 process_mode = 3
@@ -21,71 +30,173 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.05, 0.03, 0.02, 0.6)
+color = Color(0.08, 0.04, 0.02, 0.62)
 
 [node name="Centro" type="CenterContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 40.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Principal" type="PanelContainer" parent="Centro"]
+[node name="Principal" type="VBoxContainer" parent="Centro"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(520, 0)
 layout_mode = 2
+theme_override_constants/separation = -34
+script = ExtResource("3_pendurada")
 
-[node name="Coluna" type="VBoxContainer" parent="Centro/Principal"]
+[node name="Faixa" type="PanelContainer" parent="Centro/Principal"]
+z_index = 1
 layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"Faixa"
 
-[node name="Titulo" type="Label" parent="Centro/Principal/Coluna"]
+[node name="Titulo" type="Label" parent="Centro/Principal/Faixa"]
 layout_mode = 2
+theme_type_variation = &"TituloFaixa"
 theme_override_font_sizes/font_size = 64
 text = "Pausado"
 horizontal_alignment = 1
 
-[node name="Continuar" type="Button" parent="Centro/Principal/Coluna"]
+[node name="Placa" type="PanelContainer" parent="Centro/Principal"]
+layout_mode = 2
+
+[node name="CactoEsquerda" type="TextureRect" parent="Centro/Principal/Placa"]
+z_index = 2
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("10_cacto")
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(60, 110)
+offset_transform_enabled = true
+offset_transform_position = Vector2(-96, 40)
+
+[node name="CactoDireita" type="TextureRect" parent="Centro/Principal/Placa"]
+z_index = 2
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+mouse_filter = 2
+texture = ExtResource("10_cacto")
+flip_h = true
+expand_mode = 1
+stretch_mode = 5
+custom_minimum_size = Vector2(80, 150)
+offset_transform_enabled = true
+offset_transform_position = Vector2(110, 40)
+
+[node name="Botoes" type="VBoxContainer" parent="Centro/Principal/Placa"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="Continuar" type="Button" parent="Centro/Principal/Placa/Botoes"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Continuar"
+icon = ExtResource("4_jogar")
 
-[node name="Reiniciar" type="Button" parent="Centro/Principal/Coluna"]
+[node name="Reiniciar" type="Button" parent="Centro/Principal/Placa/Botoes"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Reiniciar a fase"
+icon = ExtResource("5_reiniciar")
 
-[node name="Controles" type="Button" parent="Centro/Principal/Coluna"]
+[node name="Configuracoes" type="Button" parent="Centro/Principal/Placa/Botoes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Configurações"
+icon = ExtResource("6_engr")
+
+[node name="Controles" type="Button" parent="Centro/Principal/Placa/Botoes"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Controles"
+icon = ExtResource("7_ctrl")
 
-[node name="Menu" type="Button" parent="Centro/Principal/Coluna"]
+[node name="Menu" type="Button" parent="Centro/Principal/Placa/Botoes"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Menu inicial"
+icon = ExtResource("8_casa")
 
-[node name="PainelControles" type="PanelContainer" parent="Centro"]
+[node name="PainelConfiguracoes" type="VBoxContainer" parent="Centro"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
+theme_override_constants/separation = -34
+script = ExtResource("3_pendurada")
 
-[node name="Coluna" type="VBoxContainer" parent="Centro/PainelControles"]
+[node name="Faixa" type="PanelContainer" parent="Centro/PainelConfiguracoes"]
+z_index = 1
 layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"Faixa"
 
-[node name="Titulo" type="Label" parent="Centro/PainelControles/Coluna"]
+[node name="Titulo" type="Label" parent="Centro/PainelConfiguracoes/Faixa"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 56
-text = "Controles"
+theme_type_variation = &"TituloFaixa"
+text = "Configurações"
 horizontal_alignment = 1
 
-[node name="GradeControles" type="GridContainer" parent="Centro/PainelControles/Coluna"]
-unique_name_in_owner = true
+[node name="Placa" type="PanelContainer" parent="Centro/PainelConfiguracoes"]
 layout_mode = 2
-columns = 3
 
-[node name="Voltar" type="Button" parent="Centro/PainelControles/Coluna"]
+[node name="Coluna" type="VBoxContainer" parent="Centro/PainelConfiguracoes/Placa"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Configuracoes" parent="Centro/PainelConfiguracoes/Placa/Coluna" instance=ExtResource("11_conf")]
+layout_mode = 2
+
+[node name="VoltarConfiguracoes" type="Button" parent="Centro/PainelConfiguracoes/Placa/Coluna"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "Voltar"
+icon = ExtResource("9_voltar")
+
+[node name="PainelControles" type="VBoxContainer" parent="Centro"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = -34
+script = ExtResource("3_pendurada")
+
+[node name="Faixa" type="PanelContainer" parent="Centro/PainelControles"]
+z_index = 1
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"Faixa"
+
+[node name="Titulo" type="Label" parent="Centro/PainelControles/Faixa"]
+layout_mode = 2
+theme_type_variation = &"TituloFaixa"
+text = "Controles"
+horizontal_alignment = 1
+
+[node name="Placa" type="PanelContainer" parent="Centro/PainelControles"]
+layout_mode = 2
+
+[node name="Coluna" type="VBoxContainer" parent="Centro/PainelControles/Placa"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="GradeControles" type="GridContainer" parent="Centro/PainelControles/Placa/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/v_separation = 6
+columns = 3
+
+[node name="Voltar" type="Button" parent="Centro/PainelControles/Placa/Coluna"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Voltar"
+icon = ExtResource("9_voltar")

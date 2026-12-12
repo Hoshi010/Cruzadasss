@@ -20,7 +20,7 @@ func _ready() -> void:
 	Eventos.jogador_morreu.connect(func(j: Node) -> void: _mortos.append(j))
 	_fase = FASE.instantiate()
 	add_child(_fase)
-	_cab = _fase.get_node("Caboclo")
+	_cab = _fase.get_node("Matuto")
 	_capi = _fase.get_node("Capivara")
 	_cam = _fase.get_node("CameraDupla")
 	await _rodar()
@@ -33,7 +33,7 @@ func _ready() -> void:
 
 func _rodar() -> void:
 	await _ticks(40)
-	_checar(_cab.is_on_floor(), "caboclo pousa no chão")
+	_checar(_cab.is_on_floor(), "matuto pousa no chão")
 	_checar(_capi.is_on_floor(), "capivara pousa no chão")
 
 	await _testar_pulo(_cab, &"p1_cima", 4.0)
@@ -87,9 +87,9 @@ func _testar_corrida() -> void:
 	await _ticks(30)
 	var vx := _cab.velocity.x
 	Input.action_release(&"p1_direita")
-	_checar(absf(vx - 384.0) < 5.0, "caboclo corre a 6 tiles/s (%.0f px/s)" % vx)
+	_checar(absf(vx - 384.0) < 5.0, "matuto corre a 6 tiles/s (%.0f px/s)" % vx)
 	await _ticks(15)
-	_checar(absf(_cab.velocity.x) < 1.0, "caboclo para ao soltar a tecla")
+	_checar(absf(_cab.velocity.x) < 1.0, "matuto para ao soltar a tecla")
 
 
 func _testar_atravessar() -> void:
@@ -100,7 +100,7 @@ func _testar_atravessar() -> void:
 	await _ticks(50)
 	Input.action_release(&"p1_direita")
 	_checar(_cab.global_position.x > _capi.global_position.x + 50.0,
-		"caboclo atravessa a capivara de lado")
+		"matuto atravessa a capivara de lado")
 
 
 func _testar_costas() -> void:
@@ -111,13 +111,13 @@ func _testar_costas() -> void:
 	await _ticks(40)
 	var dy := _capi.global_position.y - _cab.global_position.y
 	_checar(_cab.is_on_floor() and dy > 50.0 and dy < 70.0,
-		"caboclo pousa nas costas da capivara (%.0f px acima dos pés dela)" % dy)
+		"matuto pousa nas costas da capivara (%.0f px acima dos pés dela)" % dy)
 	var x0 := _cab.global_position.x
 	Input.action_press(&"p2_direita")
 	await _ticks(40)
 	Input.action_release(&"p2_direita")
 	_checar(_cab.global_position.x - x0 > 100.0,
-		"caboclo é levado quando a capivara anda (%.0f px)" % (_cab.global_position.x - x0))
+		"matuto é levado quando a capivara anda (%.0f px)" % (_cab.global_position.x - x0))
 
 
 func _testar_puxo() -> void:
@@ -139,7 +139,7 @@ func _testar_puxo() -> void:
 
 
 func _testar_bordas() -> void:
-	# Capivara parada no começo do chão do meio; caboclo corre no trecho plano do fim.
+	# Capivara parada no começo do chão do meio; matuto corre no trecho plano do fim.
 	# Puxo desligado para medir só a parede.
 	var forca := _cam.forca_puxo
 	_cam.forca_puxo = 0.0
@@ -155,7 +155,7 @@ func _testar_bordas() -> void:
 	_checar(dist > maximo - 120.0 and dist <= maximo + 30.0,
 		"borda segura a distância máxima (%.0f px; limite %.0f)" % [dist, maximo])
 	var centro := _cam.get_screen_center_position()
-	_checar(absf(_cab.global_position.x - centro.x) < 960.0, "caboclo continua dentro da tela")
+	_checar(absf(_cab.global_position.x - centro.x) < 960.0, "matuto continua dentro da tela")
 
 
 func _testar_queda() -> void:

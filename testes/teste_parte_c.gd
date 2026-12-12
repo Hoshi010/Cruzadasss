@@ -9,7 +9,7 @@ const TILE := 64.0
 
 var _falhas: int = 0
 var _fase: Node
-var _cab: Caboclo
+var _cab: Matuto
 var _capi: Capivara
 
 
@@ -154,7 +154,7 @@ func _testar_carcara() -> void:
 			atacou_de_novo = true
 		await get_tree().physics_frame
 		limite -= 1
-	_checar(not atacou_de_novo and _cab.esta_vivo(), "errou: segue em frente sem atacar de novo (passa pelo caboclo)")
+	_checar(not atacou_de_novo and _cab.esta_vivo(), "errou: segue em frente sem atacar de novo (passa pelo matuto)")
 	_checar(not is_instance_valid(carcara), "sai da tela e some")
 	# Parado embaixo: é pego.
 	await _nova_fase()
@@ -176,7 +176,7 @@ func _testar_pedra_mata() -> void:
 	_colocar(_capi, Vector2(500, 896))
 	await _ticks(10)
 	await _apertar(&"p1_acao")
-	_checar(_cab.segurando == pedra, "caboclo pega a pedra")
+	_checar(_cab.segurando == pedra, "matuto pega a pedra")
 	await _apertar(&"p1_acao")
 	await _ticks(90)
 	_checar(not is_instance_valid(esc), "pedra arremessada mata o escorpião")
@@ -243,12 +243,12 @@ func _nova_fase() -> void:
 			e.queue_free()
 	_fase = FASE.instantiate()
 	add_child(_fase)
-	_cab = _fase.get_node("Caboclo")
+	_cab = _fase.get_node("Matuto")
 	_capi = _fase.get_node("Capivara")
 	await _ticks(5)
 
 
-## Põe o caboclo a `distancia` px do alvo, do lado mais perto, olhando para ele.
+## Põe o matuto a `distancia` px do alvo, do lado mais perto, olhando para ele.
 func _virado_para(j: BaseJogador, alvo: Node2D, distancia: float) -> void:
 	_colocar(j, alvo.global_position + Vector2(-distancia, 0))
 	j.direcao_olhar = 1

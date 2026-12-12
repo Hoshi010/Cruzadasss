@@ -1,26 +1,32 @@
 class_name MenuPausa
 extends Control
 ## Menu de pausa (Esc ou Start). Quem abre e fecha é o GameManager.
-## Continuar, Reiniciar, Controles e Menu.
+## Continuar, Reiniciar, Configurações, Controles e Menu inicial.
+## Configurações e Controles abrem outra placa no lugar desta.
 
 @onready var _principal: Control = %Principal
-@onready var _painel_controles: Control = %PainelControles
+@onready var _paineis: Array = [%PainelConfiguracoes, %PainelControles]
 @onready var _continuar: Button = %Continuar
+
+var _botao_que_abriu: Button
 
 
 func _ready() -> void:
 	hide()
 	%Continuar.pressed.connect(GameManager.continuar)
 	%Reiniciar.pressed.connect(GameManager.reiniciar_fase)
-	%Controles.pressed.connect(_mostrar_controles.bind(true))
-	%Voltar.pressed.connect(_mostrar_controles.bind(false))
+	%Configuracoes.pressed.connect(_abrir.bind(%PainelConfiguracoes, %Configuracoes))
+	%Controles.pressed.connect(_abrir.bind(%PainelControles, %Controles))
+	%VoltarConfiguracoes.pressed.connect(_fechar_painel)
+	%Voltar.pressed.connect(_fechar_painel)
 	%Menu.pressed.connect(GameManager.ir_para_menu)
 	Controles.preencher(%GradeControles)
+	EfeitosUI.ligar(self)
 	SonsUI.ligar(self)
 
 
 func abrir() -> void:
-	_mostrar_controles(false)
+	_mostrar_principal()
 	show()
 	_continuar.grab_focus()
 
@@ -29,18 +35,29 @@ func fechar() -> void:
 	hide()
 
 
-## Esc com a tabela de controles aberta volta para o menu de pausa em vez de despausar.
+## Esc com outra placa aberta volta para o menu de pausa em vez de despausar.
 func voltar() -> bool:
-	if _painel_controles.visible:
-		_mostrar_controles(false)
-		return true
+	for painel in _paineis:
+		if painel.visible:
+			_fechar_painel()
+			return true
 	return false
 
 
-func _mostrar_controles(mostrar: bool) -> void:
-	_principal.visible = not mostrar
-	_painel_controles.visible = mostrar
-	if mostrar:
-		%Voltar.grab_focus()
-	elif visible:
-		%Controles.grab_focus()
+func _abrir(painel: Control, botao: Button) -> void:
+	_botao_que_abriu = botao
+	_principal.hide()
+	painel.show()
+	(painel.find_child("Voltar*", true, false) as Button).grab_focus()
+
+
+func _fechar_painel() -> void:
+	_mostrar_principal()
+	if _botao_que_abriu:
+		_botao_que_abriu.grab_focus()
+
+
+func _mostrar_principal() -> void:
+	for painel in _paineis:
+		painel.hide()
+	_principal.show()

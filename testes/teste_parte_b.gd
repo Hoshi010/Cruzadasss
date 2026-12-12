@@ -10,7 +10,7 @@ const TILE := 64.0
 
 var _falhas: int = 0
 var _fase: Node
-var _cab: Caboclo
+var _cab: Matuto
 var _capi: Capivara
 var _concluiu: bool = false
 
@@ -50,7 +50,7 @@ func _rodar() -> void:
 
 func _testar_inicio() -> void:
 	await _nova_fase(FASE_PECAS)
-	_checar(_cab.global_position.distance_to(Vector2(160, 896)) < 4.0, "Inicio põe o caboclo no marcador")
+	_checar(_cab.global_position.distance_to(Vector2(160, 896)) < 4.0, "Inicio põe o matuto no marcador")
 	_checar(absf(_capi.global_position.x - 288.0) < 4.0, "Inicio põe a capivara no marcador")
 
 
@@ -59,7 +59,7 @@ func _testar_agua() -> void:
 	_colocar(_cab, Vector2(3000, 820))
 	_colocar(_capi, Vector2(3200, 880))
 	await _ticks(60)
-	_checar(not _cab.esta_vivo(), "caboclo morre na água funda")
+	_checar(not _cab.esta_vivo(), "matuto morre na água funda")
 	await _ticks(60)
 	var pes := _capi.global_position.y - 896.0
 	_checar(_capi.esta_vivo() and _capi.esta_na_agua() and absf(pes - 30.0) < 10.0,
@@ -89,7 +89,7 @@ func _testar_lama() -> void:
 	await _nova_fase(FASE_PECAS)
 	_colocar(_cab, Vector2(830, 820))
 	await _ticks(70)
-	_checar(not _cab.esta_vivo(), "caboclo afunda e morre na lama")
+	_checar(not _cab.esta_vivo(), "matuto afunda e morre na lama")
 	await _nova_fase(FASE_PECAS)
 	_colocar(_capi, Vector2(560, 896))
 	_colocar(_cab, Vector2(300, 896))
@@ -109,7 +109,7 @@ func _testar_tunel() -> void:
 	Input.action_release(&"p2_direita")
 	Input.action_release(&"p1_direita")
 	_checar(_capi.global_position.x > 2700.0, "capivara passa pelo túnel")
-	_checar(_cab.global_position.x < 2300.0, "caboclo não cabe no túnel")
+	_checar(_cab.global_position.x < 2300.0, "matuto não cabe no túnel")
 
 
 func _testar_costas() -> void:
@@ -118,31 +118,31 @@ func _testar_costas() -> void:
 	await _ticks(10)
 	_colocar(_cab, Vector2(1200, 700))
 	await _ticks(40)
-	_checar(_cab.montado_em == _capi and _capi.cavaleiro == _cab, "caboclo monta pulando em cima")
+	_checar(_cab.montado_em == _capi and _capi.cavaleiro == _cab, "matuto monta pulando em cima")
 	var y0 := _capi.global_position.y
 	Input.action_press(&"p2_cima")
 	await _ticks(20)
 	Input.action_release(&"p2_cima")
-	_checar(absf(_capi.global_position.y - y0) < 1.0, "capivara NÃO pula com o caboclo nas costas")
+	_checar(absf(_capi.global_position.y - y0) < 1.0, "capivara NÃO pula com o matuto nas costas")
 	Input.action_press(&"p2_direita")
 	await _ticks(40)
 	var vx := _capi.velocity.x
 	Input.action_release(&"p2_direita")
-	_checar(absf(vx - 384.0 * 0.7) < 6.0, "com o caboclo, anda a 70%% (%.0f px/s)" % vx)
+	_checar(absf(vx - 384.0 * 0.7) < 6.0, "com o matuto, anda a 70%% (%.0f px/s)" % vx)
 	await _ticks(20)
-	_checar(_cab.montado_em == _capi, "caboclo continua montado depois de andar")
+	_checar(_cab.montado_em == _capi, "matuto continua montado depois de andar")
 	# Montado pega a pedra do chão; segurando, a capivara trava.
 	var pedra := PEDRA.instantiate() as ObjetoFisico
 	pedra.position = Vector2(_cab.global_position.x + 44.0, 880)
 	_fase.add_child(pedra)
 	await _ticks(10)
 	await _apertar(&"p1_acao")
-	_checar(_cab.segurando == pedra, "montado, o caboclo pega a pedra")
+	_checar(_cab.segurando == pedra, "montado, o matuto pega a pedra")
 	var x0 := _capi.global_position.x
 	Input.action_press(&"p2_direita")
 	await _ticks(30)
 	Input.action_release(&"p2_direita")
-	_checar(absf(_capi.global_position.x - x0) < 2.0, "caboclo segurando algo: capivara não anda")
+	_checar(absf(_capi.global_position.x - x0) < 2.0, "matuto segurando algo: capivara não anda")
 	await _apertar(&"p1_acao")
 	_checar(_cab.segurando == null, "montado, arremessa a pedra")
 	await _ticks(5)
@@ -151,7 +151,7 @@ func _testar_costas() -> void:
 	await _ticks(40)
 	Input.action_release(&"p1_cima")
 	Input.action_release(&"p1_direita")
-	_checar(_cab.montado_em == null and _capi.cavaleiro == null, "caboclo desce pulando")
+	_checar(_cab.montado_em == null and _capi.cavaleiro == null, "matuto desce pulando")
 
 
 func _testar_costas_na_agua() -> void:
@@ -166,15 +166,15 @@ func _testar_costas_na_agua() -> void:
 	await _ticks(60)
 	Input.action_release(&"p2_direita")
 	_checar(_capi.esta_vivo() and _cab.esta_vivo() and _capi.esta_na_agua(),
-		"entrou na água com o caboclo: não morre na hora")
+		"entrou na água com o matuto: não morre na hora")
 	var y0 := _capi.global_position.y
 	await _ticks(30)
-	_checar(_capi.global_position.y > y0 + 20.0 and _cab.montado_em == _capi, "capivara afunda com o caboclo nas costas")
+	_checar(_capi.global_position.y > y0 + 20.0 and _cab.montado_em == _capi, "capivara afunda com o matuto nas costas")
 	var limite := 300
 	while _cab.esta_vivo() and limite > 0:
 		await get_tree().physics_frame
 		limite -= 1
-	_checar(not _capi.esta_vivo() and not _cab.esta_vivo(), "caboclo todo submerso: os dois morrem")
+	_checar(not _capi.esta_vivo() and not _cab.esta_vivo(), "matuto todo submerso: os dois morrem")
 	# Encostar sem querer na capivara boiando: dá tempo de pular fora.
 	await _nova_fase(FASE_PECAS)
 	_fase.get_node("Pecas/Tronco").queue_free()
@@ -183,7 +183,7 @@ func _testar_costas_na_agua() -> void:
 	_colocar(_cab, Vector2(2880, 760))
 	await _ticks(25)
 	_checar(_cab.montado_em == _capi and _cab.esta_vivo() and _capi.esta_vivo(),
-		"caboclo cai nas costas da capivara na água: ninguém morre na hora")
+		"matuto cai nas costas da capivara na água: ninguém morre na hora")
 	Input.action_press(&"p1_cima")
 	Input.action_press(&"p1_esquerda")
 	await _ticks(45)
@@ -191,8 +191,8 @@ func _testar_costas_na_agua() -> void:
 	Input.action_release(&"p1_esquerda")
 	await _ticks(60)
 	_checar(_cab.esta_vivo() and _cab.global_position.x < 2816.0 and _capi.esta_vivo(),
-		"caboclo pula fora para a margem e os dois sobrevivem")
-	_checar(absf(_capi.global_position.y - (896.0 + _capi.profundidade_boia)) < 12.0, "sem o caboclo, a capivara volta a boiar")
+		"matuto pula fora para a margem e os dois sobrevivem")
+	_checar(absf(_capi.global_position.y - (896.0 + _capi.profundidade_boia)) < 12.0, "sem o matuto, a capivara volta a boiar")
 
 
 func _testar_empurrar_e_boiar() -> void:
@@ -211,14 +211,14 @@ func _testar_empurrar_e_boiar() -> void:
 	Input.action_press(&"p1_direita")
 	await _ticks(30)
 	Input.action_release(&"p1_direita")
-	_checar(absf(caixa.global_position.x - x_caixa) < 1.0, "caboclo não empurra a caixa")
+	_checar(absf(caixa.global_position.x - x_caixa) < 1.0, "matuto não empurra a caixa")
 	caixa.global_position = Vector2(3100, 860)
 	await _ticks(120)
 	_checar(absf(caixa.global_position.y - 896.0) < 8.0, "caixa boia (centro y %.0f)" % caixa.global_position.y)
-	# Caboclo em pé no tronco boiando não morre.
+	# Matuto em pé no tronco boiando não morre.
 	_colocar(_cab, Vector2(tronco.global_position.x, 820))
 	await _ticks(60)
-	_checar(_cab.esta_vivo() and _cab.is_on_floor(), "caboclo fica em pé no tronco boiando")
+	_checar(_cab.esta_vivo() and _cab.is_on_floor(), "matuto fica em pé no tronco boiando")
 
 
 func _testar_pedra_volta() -> void:
@@ -240,7 +240,7 @@ func _testar_arremesso() -> void:
 	_colocar(_capi, Vector2(2400, 896))
 	await _ticks(20)
 	await _apertar(&"p1_acao")
-	_checar(_cab.segurando == pedra, "caboclo pega a pedra com F")
+	_checar(_cab.segurando == pedra, "matuto pega a pedra com F")
 	var x0 := _cab.global_position.x
 	await _apertar(&"p1_acao")
 	var tiles := (await _onde_cai(pedra) - x0) / TILE
@@ -268,7 +268,7 @@ func _testar_arremessar_capivara() -> void:
 	_colocar(_capi, Vector2(2850, 896))
 	await _ticks(20)
 	await _apertar(&"p1_acao")
-	_checar(_cab.segurando == _capi, "caboclo pega a capivara com F")
+	_checar(_cab.segurando == _capi, "matuto pega a capivara com F")
 	await _ticks(5)
 	_checar(absf(_capi.global_position.y - (896.0 - _cab.altura_carga)) < 2.0, "capivara fica em cima da cabeça")
 	await _apertar(&"p1_acao")
@@ -305,7 +305,7 @@ func _testar_botoes() -> void:
 	Input.action_press(&"p1_direita")
 	await _ticks(70)
 	Input.action_release(&"p1_direita")
-	_checar(_cab.global_position.x > 2060.0, "com a porteira aberta, o caboclo passa")
+	_checar(_cab.global_position.x > 2060.0, "com a porteira aberta, o matuto passa")
 	_colocar(_capi, Vector2(2250, 896))
 	await _ticks(40)
 	_checar(not portao.aberta and absf(portao.position.y - y_fechado) < 1.0, "saiu do botão: porteira fecha")
@@ -338,7 +338,7 @@ func _testar_porteira_esmaga() -> void:
 	_colocar(_cab, Vector2(1650, 896))
 	_colocar(_capi, Vector2(2016, 896))
 	await _ticks(40)
-	_colocar(_cab, Vector2(2016, 896))  # o caboclo segura o botão
+	_colocar(_cab, Vector2(2016, 896))  # o matuto segura o botão
 	await _ticks(5)
 	_colocar(_capi, Vector2(1856, 896))  # capivara embaixo da porteira
 	await _ticks(5)
@@ -388,6 +388,12 @@ func _testar_encaixe_animacao() -> void:
 			poligono_visivel = true
 	_checar(not poligono_visivel and anim.animation == &"parado" and anim.is_playing(),
 		"com Visual/Animacao, o desenho provisório some e toca \"parado\"")
+	var boneco := capi.get_node("Visual/Boneco") as Boneco
+	boneco.impulso(0.3)
+	await get_tree().process_frame  # o sinal vem antes do _process: espera dois
+	await get_tree().process_frame
+	_checar(not boneco.visible and not is_equal_approx(anim.scale.y, 1.0),
+		"o desenho por código some e o molejo passa para o sprite")
 	capi.mudar_estado(&"andando")
 	_checar(anim.animation == &"andando", "trocar de estado troca a animação")
 	capi.mudar_estado(&"nadando")
@@ -420,7 +426,7 @@ func _testar_facao() -> void:
 	Input.action_press(&"p1_direita")
 	await _ticks(120)
 	Input.action_release(&"p1_direita")
-	_checar(_cab.esta_vivo() and _cab.global_position.x > 5060.0, "caboclo atravessa a ponte")
+	_checar(_cab.esta_vivo() and _cab.global_position.x > 5060.0, "matuto atravessa a ponte")
 	var cai := _fase.get_node("Pecas/PlataformaQueCai") as PlataformaCorda
 	_colocar(_cab, Vector2(5200, 896))
 	await _ticks(10)
@@ -435,7 +441,7 @@ func _testar_chegada() -> void:
 	_concluiu = false
 	_colocar(_cab, Vector2(5850, 896))
 	await _ticks(10)
-	_checar(not _concluiu, "só o caboclo na chegada não termina a fase")
+	_checar(not _concluiu, "só o matuto na chegada não termina a fase")
 	_colocar(_capi, Vector2(5900, 896))
 	await _ticks(10)
 	_checar(_concluiu, "os dois na chegada: fase concluída")
@@ -452,7 +458,7 @@ func _nova_fase(cena: PackedScene) -> void:
 		await get_tree().process_frame
 	_fase = cena.instantiate()
 	add_child(_fase)
-	_cab = _fase.get_node("Caboclo")
+	_cab = _fase.get_node("Matuto")
 	_capi = _fase.get_node("Capivara")
 	await _ticks(5)
 

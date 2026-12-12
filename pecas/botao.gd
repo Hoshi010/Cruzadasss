@@ -1,7 +1,7 @@
 @tool
 class_name Botao
 extends Area2D
-## Botão de pressão no chão. Apertado por caboclo, capivara, caixa, tronco ou pedra.
+## Botão de pressão no chão. Apertado por matuto, capivara, caixa, tronco ou pedra.
 ##
 ## Liga com porteiras pelo `id` (mesmo texto nos dois). Origem no centro da base,
 ## em cima do chão.

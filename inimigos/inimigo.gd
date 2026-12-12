@@ -3,11 +3,11 @@ extends CharacterBody2D
 ## Base dos inimigos que andam ou voam (cobra, escorpião, carcará).
 ##
 ## Encostar = o personagem morre (área filha "Toque").
-## Morre com o facão do caboclo ou com a pedra arremessada.
+## Morre com o facão do matuto ou com a pedra arremessada.
 ## Origem nos PÉS (carcará: no centro). `direcao` diz para onde está virado.
 ##
 ## Filhos esperados na cena: CollisionShape2D, "Visual" (Node2D com o desenho, é
-## espelhado ao virar) e "Toque" (Area2D, máscara caboclo + capivara + objetos).
+## espelhado ao virar) e "Toque" (Area2D, máscara matuto + capivara + objetos).
 
 signal derrotado
 
@@ -34,7 +34,7 @@ func _ready() -> void:
 	_virar(direcao)
 
 
-## Chamado pelo facão do caboclo.
+## Chamado pelo facão do matuto.
 func receber_facao(_quem: Node) -> void:
 	derrotar()
 
@@ -50,8 +50,21 @@ func derrotar() -> void:
 	collision_mask = 0
 	if toque:
 		toque.set_deferred(&"monitoring", false)
+	_efeito_derrota()
+
+
+## Pisca branco, solta os pedaços (ou penas) e some. Treme a tela um pouco.
+func _efeito_derrota() -> void:
+	var centro := global_position + Vector2(0, -12)
+	var boneco := visual.get_node_or_null(^"Boneco") as Boneco if visual else null
+	if boneco:
+		boneco.soltar_restos(centro)
+	else:
+		Particulas.pedacos(get_parent(), centro, [Color(0.5, 0.4, 0.3)])
+	Impacto.golpe(0.5)
+	modulate = Color(3.0, 3.0, 3.0)
 	var tween := create_tween()
-	tween.tween_property(self, "modulate:a", 0.0, 0.25)
+	tween.tween_property(self, "modulate", Color(1, 1, 1, 0), 0.2)
 	tween.tween_callback(queue_free)
 
 

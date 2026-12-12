@@ -7,6 +7,7 @@ extends Node
 ## - Depois da última fase -> tela de fim (o final ainda vai ser decidido).
 ## - R reinicia a fase; Esc (ou Start) abre o menu de pausa.
 ## - Mostra "Fase X" quando a fase começa.
+## - F11 ou Alt+Enter liga e desliga a tela cheia.
 
 ## Ordem das fases. O level designer adiciona as fases dele aqui.
 var fases: Array[String] = [
@@ -44,6 +45,9 @@ func _ready() -> void:
 	_pausa = CENA_PAUSA.instantiate()
 	_camada(90).add_child(_pausa)
 	_criar_fade()
+	Preferencias.carregar()  # o volume é aplicado pelo Audio, que cria os barramentos
+	if not OS.has_feature("web"):  # no navegador a tela cheia só abre com um clique
+		Preferencias.aplicar_tela_cheia()
 	Eventos.jogador_morreu.connect(_ao_jogador_morrer)
 	Eventos.fase_concluida.connect(_ao_concluir_fase)
 	# Se a fase foi aberta direto pelo editor (F6), descobre qual é o índice dela.
@@ -53,7 +57,10 @@ func _ready() -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
-	if evento.is_action_pressed(&"pausar"):
+	if evento.is_action_pressed(&"tela_cheia"):
+		alternar_tela_cheia()
+		get_viewport().set_input_as_handled()
+	elif evento.is_action_pressed(&"pausar"):
 		if get_tree().paused:
 			if not _pausa.voltar():
 				continuar()
@@ -68,6 +75,12 @@ func _unhandled_input(evento: InputEvent) -> void:
 		if _na_fase() or _no_fim():
 			reiniciar_fase()
 			get_viewport().set_input_as_handled()
+
+
+func alternar_tela_cheia() -> void:
+	Preferencias.tela_cheia = not Preferencias.tela_cheia
+	Preferencias.aplicar_tela_cheia()
+	Preferencias.salvar()
 
 
 func pausar() -> void:

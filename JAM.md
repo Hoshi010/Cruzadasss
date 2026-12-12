@@ -11,7 +11,7 @@ Deadline: **A CONFIRMAR** (UTC) / **A CONFIRMAR** (horário de Teresina, UTC-3) 
 
 ## Conceito
 Tema: "Cruzando a distância."
-Você **guia uma capivara e um caboclo juntos** para **atravessar cada fase do ponto A ao B** enquanto **um só faz o que o outro não consegue**.
+Você **guia uma capivara e um matuto juntos** para **atravessar cada fase do ponto A ao B** enquanto **um só faz o que o outro não consegue**.
 
 ## MVP
 - Core: co-op local, 2 personagens com habilidades assimétricas, fase da esquerda para a direita.

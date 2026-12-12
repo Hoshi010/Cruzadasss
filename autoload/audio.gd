@@ -24,6 +24,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  # música continua tocando no pause
 	_garantir_barramento(BARRAMENTO_MUSICA)
 	_garantir_barramento(BARRAMENTO_SFX)
+	Preferencias.carregar()
+	Preferencias.aplicar_audio()
 
 	_musica = AudioStreamPlayer.new()
 	_musica.bus = BARRAMENTO_MUSICA
@@ -70,6 +72,7 @@ func definir_volume(barramento: StringName, valor: float) -> void:
 	var i := AudioServer.get_bus_index(barramento)
 	if i >= 0:
 		AudioServer.set_bus_volume_db(i, linear_to_db(clampf(valor, 0.0001, 1.0)))
+		AudioServer.set_bus_mute(i, valor <= 0.001)
 
 
 func _garantir_barramento(nome: StringName) -> void:

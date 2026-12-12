@@ -5,7 +5,7 @@ extends RefCounted
 
 ## O que aparece na tabela: [título, ação esquerda, ação direita (ou ""), texto da ação].
 const LINHAS := {
-	"Caboclo (P1)": [
+	"Matuto (P1)": [
 		[&"p1_esquerda", &"p1_direita", "Andar"],
 		[&"p1_cima", &"", "Pular"],
 		[&"p1_acao", &"", "Pegar e arremessar"],
@@ -19,6 +19,7 @@ const LINHAS := {
 	"Os dois": [
 		[&"reiniciar", &"", "Reiniciar a fase"],
 		[&"pausar", &"", "Pausar"],
+		[&"tela_cheia", &"", "Tela cheia"],
 	],
 }
 
@@ -89,5 +90,5 @@ static func _celula(grade: GridContainer, texto: String, destaque: bool = false)
 	rotulo.text = texto
 	rotulo.add_theme_font_size_override(&"font_size", 28)
 	if destaque:
-		rotulo.add_theme_color_override(&"font_color", Color(0.95, 0.72, 0.36))
+		rotulo.add_theme_color_override(&"font_color", Color(1.0, 0.84, 0.4))
 	grade.add_child(rotulo)

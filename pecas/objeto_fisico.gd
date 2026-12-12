@@ -1,7 +1,7 @@
 class_name ObjetoFisico
 extends CharacterBody2D
 ## Objeto solto no mundo: caixa, tronco, pedra. Cai com gravidade, pode boiar,
-## ser empurrado (só pela capivara) e ser pego e arremessado (pelo caboclo).
+## ser empurrado (só pela capivara) e ser pego e arremessado (pelo matuto).
 ##
 ## Origem no CENTRO do objeto. Marque no Inspector o que este objeto faz.
 ## Personagens ficam em pé em cima e são barrados por ele (camada 5 "objetos").
@@ -9,7 +9,7 @@ extends CharacterBody2D
 @export_group("Comportamento")
 ## A capivara empurra andando contra ele.
 @export var empurravel: bool = false
-## O caboclo pega com F e arremessa.
+## O matuto pega com F e arremessa.
 @export var carregavel: bool = false
 ## Boia na água funda (fica com metade fora d'água por padrão).
 @export var flutua: bool = false
@@ -17,7 +17,7 @@ extends CharacterBody2D
 @export var volta_ao_inicio_na_agua: bool = false
 
 @export_group("Física")
-## Altura do objeto em px (usada para boiar e para ficar em cima da cabeça do caboclo).
+## Altura do objeto em px (usada para boiar e para ficar em cima da cabeça do matuto).
 @export var altura: float = 64.0
 @export var gravidade: float = 2500.0
 @export var queda_maxima: float = 1280.0

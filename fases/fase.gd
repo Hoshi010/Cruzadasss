@@ -4,10 +4,11 @@ extends Node2D
 ## Script raiz de toda fase.
 ##
 ## - Quem cair abaixo de `limite_queda_y` morre (e a fase reinicia).
+## - Põe o pós-processamento da tela (cor, vinheta, calor, grão).
 ## - No editor, mostra um aviso amarelo na raiz quando falta algo para a fase funcionar
 ##   (personagens, câmera, início, chegada, cenário, limite da câmera antes da chegada).
 ## O level designer: crie a fase como Node2D com este script, coloque
-## Caboclo, Capivara, CameraDupla e o terreno dentro.
+## Matuto, Capivara, CameraDupla e o terreno dentro.
 
 ## Nome que aparece embaixo de "Fase X" quando a fase começa (vazio = só o número).
 @export var nome: String = ""
@@ -15,12 +16,19 @@ extends Node2D
 ## Altura (y, em px) abaixo da qual o personagem morre de queda.
 @export var limite_queda_y: float = 1600.0
 
+## Cor quente, vinheta, calor e grão na tela (efeitos/pos_processo.gd). Desligue para
+## ver a fase "crua".
+@export var pos_processamento: bool = true
+
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		# Refaz os avisos quando o level designer põe ou tira peças.
 		child_entered_tree.connect(_avisos_mudaram.unbind(1))
 		child_exiting_tree.connect(_avisos_mudaram.unbind(1))
+		return
+	if pos_processamento:
+		add_child(PosProcesso.new())
 
 
 func _physics_process(_delta: float) -> void:
@@ -34,10 +42,10 @@ func _physics_process(_delta: float) -> void:
 
 func _get_configuration_warnings() -> PackedStringArray:
 	var avisos := PackedStringArray()
-	var caboclos := _achar(func(n: Node) -> bool: return n is Caboclo)
+	var matutos := _achar(func(n: Node) -> bool: return n is Matuto)
 	var capivaras := _achar(func(n: Node) -> bool: return n is Capivara)
-	if caboclos.size() != 1 or capivaras.size() != 1:
-		avisos.append("A fase precisa de exatamente um Caboclo e uma Capivara (pasta personagens).")
+	if matutos.size() != 1 or capivaras.size() != 1:
+		avisos.append("A fase precisa de exatamente um Matuto e uma Capivara (pasta personagens).")
 	var cameras := _achar(func(n: Node) -> bool: return n is CameraDupla)
 	if cameras.size() != 1:
 		avisos.append("Falta a câmera: uma Camera2D com o script camera/camera_dupla.gd.")
