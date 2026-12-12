@@ -55,6 +55,19 @@ func _ready() -> void:
 	_checar(not get_tree().paused and not GameManager._pausa.visible, "Esc de novo continua o jogo")
 	_apertar(&"pausar")
 	await _esperar(0.1)
+	var cab := get_tree().current_scene.get_node(^"Caboclo") as BaseJogador
+	var aperto := InputEventAction.new()
+	aperto.action = &"p1_cima"
+	aperto.pressed = true
+	Input.parse_input_event(aperto)  # A no controle: confirma o Continuar e também é o pulo
+	GameManager.continuar()
+	await _esperar(0.25)
+	var solta := InputEventAction.new()
+	solta.action = &"p1_cima"
+	Input.parse_input_event(solta)
+	_checar(not get_tree().paused and cab.is_on_floor(), "confirmar o Continuar com A não faz pular")
+	_apertar(&"pausar")
+	await _esperar(0.1)
 	(GameManager._pausa.find_child("Reiniciar", true, false) as Button).pressed.emit()
 	await _esperar(0.9)
 	_checar(get_tree().current_scene is Fase and get_tree().current_scene != fase and not get_tree().paused,

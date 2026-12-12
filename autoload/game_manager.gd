@@ -78,7 +78,12 @@ func pausar() -> void:
 
 func continuar() -> void:
 	_pausa.fechar()
-	get_tree().paused = false
+	# Espera dois ticks: o botão que confirmou (A no controle) também é o pulo,
+	# e sem isso os personagens pulariam ao voltar.
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	if not _pausa.visible:
+		get_tree().paused = false
 
 
 func ir_para_menu() -> void:
