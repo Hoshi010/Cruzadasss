@@ -93,4 +93,5 @@ Feitas na branch `melhorias` para a equipe revisar. Tudo segue o plano ou corrig
 | Decisão | Escolha | Por quê | Rever quando |
 |---|---|---|---|
 | Controle (gamepad) | Controle 1 = caboclo, controle 2 = capivara. Direcional ou alavanca esquerda andam, A pula, B pega/arremessa (P1) ou ação (P2), X facão, Start pausa, Back reinicia | Plano 2.9 ("suporte opcional a 2 controles"); botões no padrão de plataforma | playtest com controle |
+| Proporção da tela | `stretch/aspect = keep_height`: a altura do mundo é sempre 1080 px; telas mais largas mostram mais para os lados, mais estreitas mostram menos | Decisão técnica: com `expand`, janela alta mostrava uma faixa vazia embaixo do chão | fase alta precisar de mais espaço vertical |
 
