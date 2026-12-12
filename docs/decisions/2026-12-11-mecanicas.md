@@ -8,7 +8,7 @@ Registro das respostas da equipe aos itens [PERGUNTAR] do `docs/PLANO.md`.
 | Dimensão / linguagem | 2D, GDScript | Godot 4.7.2, time conhece GDScript | — |
 | Jogadores | Co-op local, 2 no mesmo teclado | Decisão da equipe | — |
 | Caboclo na lama | Afunda e morre | Torna "levar nas costas" obrigatório para atravessar lama | playtest achar punitivo demais |
-| Capivara na água levando o caboclo | **Os dois morrem** (reinicia a fase) | Escolha da equipe | playtest |
+| Capivara na água levando o caboclo | ~~Os dois morrem na hora~~ → ela afunda devagar (70 px/s); os dois morrem só quando o caboclo fica todo submerso (revisto em 2026-12-12, ver abaixo) | Escolha da equipe | playtest |
 | Pular na cabeça de inimigo | Não mata. Só o facão mata | Caboclo é o único que enfrenta inimigos | — |
 | P1 / P2 | Caboclo = P1 (A/D andar, W pular/escalar, S descer, F pegar/arremessar, G facão). Capivara = P2 (setas andar/pular/mergulhar, K ação) | Proposta do plano aceita | equipe quiser reatribuir no Input Map |
 | Pegar vs. montar na capivara | Caboclo **pula e cai em cima** dela = monta. F ao lado dela = pega para arremessar | Sem tecla extra, sem conflito no F | — |
@@ -56,7 +56,7 @@ Registro das respostas da equipe aos itens [PERGUNTAR] do `docs/PLANO.md`.
 | Decisão | Escolha | Por quê | Rever quando |
 |---|---|---|---|
 | Cobra | Patrulha a 4 tiles/s; vê até 5 tiles à frente; para, prepara 2 s e pula até onde o personagem está no fim do preparo (máx. 5 tiles, arco de 1,5 tile) | Escolha da equipe (2 s = animação de parar, preparar e pular) | animação final tiver outra duração |
-| Carcará | Trava a mira onde o personagem estava e mergulha reto; volta para a altura de origem | Escolha da equipe | playtest |
+| Carcará | ~~Paira parado e volta para a altura de origem~~ → atravessa a tela uma vez (revisto em 2026-12-12, ver abaixo); a mira continua travada onde o personagem estava | Escolha da equipe | playtest |
 | O que mata inimigo | Facão e pedra arremessada (enquanto está no ar) | Escolha da equipe | — |
 | Terreno | TileMapLayer com o Kenney "New Platformer Pack" (CC0), baixado pela equipe | Escolha da equipe | artista entregar o tileset |
 | Escorpião | 1,5 tiles/s, só vai e volta | Plano | — |
@@ -64,3 +64,14 @@ Registro das respostas da equipe aos itens [PERGUNTAR] do `docs/PLANO.md`.
 | Facão | Alcance 1 tile à frente, do pé até acima da cabeça | Antes não pegava inimigo baixo | — |
 | Túnel na teste_01 | Não entrou: o túnel já aparece na teste_02 e na teste_03, e o chão plano da teste_01 é usado pelos testes de movimento | Decisão técnica | — |
 | Estilo do terreno | Areia (`terrain_sand_*`) do pack Kenney, TileMapLayer com terreno automático (combina pelos lados) | Escolha da equipe: combina com o sertão | artista entregar o tileset |
+
+## Ajustes depois da B2 (2026-12-12)
+
+| Decisão | Escolha | Por quê | Rever quando |
+|---|---|---|---|
+| Porteira fechando em cima de alguém | Esmaga e mata. Quem está na fresta ou encostado do lado não morre | Escolha da equipe: antes dava para sair antes da porta fechar e nada acontecia | playtest |
+| Animação de morte | Pisca vermelho/branco 0,5 s e some numa fumaça; a fase reinicia 1 s depois da morte (era 0,5 s) | Escolha da equipe (provisória até a arte) | artista entregar a animação |
+| Caboclo encosta na capivara nadando | A capivara afunda devagar com ele nas costas; dá tempo de pular fora | Escolha da equipe: encostar sem querer matava os dois na hora | playtest |
+| Carcará | Atravessa a tela uma vez no sentido de `direcao`; em cima de alguém para, avisa 0,4 s (sobe e pisca) e mergulha; acertando ou errando sobe quase na vertical e segue até sair da tela, sem atacar de novo | Escolha da equipe: parado parecia bugado e o mergulho sem aviso era injusto | playtest |
+| Animações | Encaixe pronto: `AnimatedSprite2D` "Animacao" dentro do Visual, animações com o nome do estado. Arte da artista; pacotes CC0 só como opção | Escolha da equipe | — |
+

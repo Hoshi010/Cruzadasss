@@ -5,6 +5,7 @@ extends AnimatableBody2D
 ##
 ## Canto superior esquerdo na posição do nó; tamanho em tiles. Abre deslizando para
 ## cima a própria altura. Com vários botões de mesmo id, abre se QUALQUER um estiver apertado.
+## Ao fechar, esmaga (mata) quem estiver embaixo dela.
 
 const TAMANHO_TILE := 64
 
@@ -15,6 +16,11 @@ const TAMANHO_TILE := 64
 		_atualizar()
 ## Segundos para abrir ou fechar.
 @export var tempo_movimento: float = 0.4
+
+## Camadas de quem a porteira esmaga ao fechar: caboclo e capivara.
+const CAMADAS_ESMAGAVEIS := 2 | 4
+## Folga nas laterais: encostar do lado da porteira não mata, só estar embaixo dela.
+const FOLGA_LATERAL := 10.0
 
 var aberta: bool = false
 var _forma: CollisionShape2D
@@ -43,6 +49,29 @@ func _ao_mudar_botao(id_botao: StringName, ativo: bool, botao: Node) -> void:
 	if deve_abrir != aberta:
 		aberta = deve_abrir
 		_mover()
+
+
+func _physics_process(_delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
+	if not aberta and _tween and _tween.is_running():
+		_esmagar()
+
+
+## Fechando: quem estiver embaixo da porteira morre.
+func _esmagar() -> void:
+	var tamanho := Vector2(tamanho_tiles * TAMANHO_TILE)
+	var forma := RectangleShape2D.new()
+	forma.size = Vector2(maxf(tamanho.x - FOLGA_LATERAL * 2.0, 8.0), tamanho.y)
+	var consulta := PhysicsShapeQueryParameters2D.new()
+	consulta.shape = forma
+	consulta.transform = Transform2D(0.0, global_position + tamanho * 0.5)
+	consulta.collision_mask = CAMADAS_ESMAGAVEIS
+	consulta.collide_with_bodies = true
+	for resultado in get_world_2d().direct_space_state.intersect_shape(consulta, 8):
+		var jogador := resultado["collider"] as BaseJogador
+		if jogador and jogador.esta_vivo():
+			jogador.morrer()
 
 
 func _mover() -> void:

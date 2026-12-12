@@ -62,9 +62,16 @@ func _physics_process(delta: float) -> void:
 				_mudar(Estado.PATRULHA)
 
 
+const ANIMACOES := {
+	Estado.PATRULHA: &"andando", Estado.PREPARANDO: &"preparando",
+	Estado.BOTE: &"bote", Estado.DESCANSO: &"parado",
+}
+
+
 func _mudar(novo: Estado) -> void:
 	estado = novo
 	_tempo_estado = 0.0
+	_animar(ANIMACOES[novo])
 
 
 ## Personagem vivo mais perto, à frente, dentro do alcance e sem parede no meio.

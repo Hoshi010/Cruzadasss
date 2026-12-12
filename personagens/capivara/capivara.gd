@@ -5,7 +5,8 @@ extends BaseJogador
 ## - Anda e pula baixo (2 tiles). Os números de pulo ficam no capivara.tscn.
 ## - Costas (nó "Costas"): plataforma só por cima. O caboclo monta pulando em cima.
 ##   Com ele nas costas: anda a 70%, NÃO pula; se ele estiver segurando algo, ela não anda.
-##   Entrar na água funda levando o caboclo: os dois morrem.
+##   Na água com o caboclo nas costas ela afunda devagar; quando ele fica todo
+##   submerso, os dois morrem. Dá tempo de ele pular fora antes.
 ## - Água funda: nada na superfície, mergulha segurando baixo. Fôlego de 30 s
 ##   (barrinha acima dela); acabou, morre. Pula para sair da água.
 ## - Anda normal na lama. Cabe no túnel. Empurra caixa e tronco andando contra eles.
@@ -23,6 +24,8 @@ extends BaseJogador
 ## Fração da velocidade de andar ao nadar.
 @export_range(0.1, 1.0) var fator_nado: float = 0.75
 @export var velocidade_mergulho: float = 220.0
+## Velocidade com que afunda levando o caboclo nas costas (px/s).
+@export var velocidade_afundar_com_cavaleiro: float = 70.0
 ## Profundidade dos pés ao boiar (px abaixo da superfície).
 @export var profundidade_boia: float = 30.0
 ## Segundos de fôlego embaixo d'água.
@@ -65,8 +68,6 @@ func _ready() -> void:
 
 func definir_cavaleiro(novo: Node2D) -> void:
 	cavaleiro = novo
-	if cavaleiro != null and _na_agua != null:
-		_afogar_os_dois()
 
 
 func esta_na_agua() -> bool:
@@ -114,8 +115,6 @@ func entrar_agua(agua: AguaFunda) -> void:
 	_na_agua = agua
 	_arremessada = false
 	velocity.y *= 0.3
-	if cavaleiro != null:
-		_afogar_os_dois()
 
 
 func sair_agua(agua: AguaFunda) -> void:
@@ -131,8 +130,11 @@ func _nadar(delta: float) -> void:
 	var superficie := _na_agua.superficie_y()
 	var altura_boia := superficie + profundidade_boia
 	var mergulhando := controle_ativo and Input.is_action_pressed(_acao_baixo)
-	if controle_ativo and Input.is_action_just_pressed(_acao_cima) \
-			and global_position.y <= altura_boia + 12.0 and cavaleiro == null:
+	if cavaleiro != null:
+		# Peso do caboclo: afunda devagar (o caboclo morre quando ficar todo submerso).
+		velocity.y = move_toward(velocity.y, velocidade_afundar_com_cavaleiro, 600.0 * delta)
+	elif controle_ativo and Input.is_action_just_pressed(_acao_cima) \
+			and global_position.y <= altura_boia + 12.0:
 		velocity.y = velocidade_pulo  # sai da água
 	elif mergulhando:
 		velocity.y = move_toward(velocity.y, velocidade_mergulho, 1500.0 * delta)
@@ -165,13 +167,6 @@ func _nadar(delta: float) -> void:
 func _recuperar_folego(delta: float) -> void:
 	folego = minf(folego + recarga_folego * delta, folego_max)
 	barra_folego.definir(folego / folego_max)
-
-
-func _afogar_os_dois() -> void:
-	var outro := cavaleiro
-	morrer()
-	if outro != null:
-		outro.morrer()
 
 
 # --- Empurrar ---------------------------------------------------------------------

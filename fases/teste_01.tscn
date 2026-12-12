@@ -68,5 +68,5 @@ offset_bottom = 120.0
 theme_override_font_sizes/font_size = 24
 theme_override_colors/font_color = Color(0.2, 0.12, 0.05, 1)
 text = "TESTE 01 (sandbox de movimento)
-P1 Caboclo: A/D andar, W pular (4 tiles)   |   P2 Capivara: setas andar, ↑ pular (2 tiles)
+P1 Caboclo: A/D andar, W pular (4 tiles)   |   P2 Capivara: setas andar, seta p/ cima pula (2 tiles)
 R reinicia   |   Esc pausa   |   Plataforma escura (3 tiles de altura): só o caboclo alcança   |   O caboclo pode pousar nas costas da capivara"

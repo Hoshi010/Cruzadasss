@@ -36,6 +36,9 @@ func _rodar() -> void:
 	await _testar_arremesso()
 	await _testar_arremessar_capivara()
 	await _testar_botoes()
+	await _testar_porteira_esmaga()
+	await _testar_animacao_morte()
+	await _testar_encaixe_animacao()
 	await _testar_facao()
 	await _testar_chegada()
 
@@ -157,9 +160,36 @@ func _testar_costas_na_agua() -> void:
 	await _ticks(40)
 	_checar(_cab.montado_em == _capi, "montado na beira do poço")
 	Input.action_press(&"p2_direita")
-	await _ticks(90)
+	await _ticks(60)
 	Input.action_release(&"p2_direita")
-	_checar(not _capi.esta_vivo() and not _cab.esta_vivo(), "capivara entra na água com o caboclo: os dois morrem")
+	_checar(_capi.esta_vivo() and _cab.esta_vivo() and _capi.esta_na_agua(),
+		"entrou na água com o caboclo: não morre na hora")
+	var y0 := _capi.global_position.y
+	await _ticks(30)
+	_checar(_capi.global_position.y > y0 + 20.0 and _cab.montado_em == _capi, "capivara afunda com o caboclo nas costas")
+	var limite := 300
+	while _cab.esta_vivo() and limite > 0:
+		await get_tree().physics_frame
+		limite -= 1
+	_checar(not _capi.esta_vivo() and not _cab.esta_vivo(), "caboclo todo submerso: os dois morrem")
+	# Encostar sem querer na capivara boiando: dá tempo de pular fora.
+	await _nova_fase(FASE_PECAS)
+	_fase.get_node("Pecas/Tronco").queue_free()
+	_colocar(_capi, Vector2(2880, 900))
+	await _ticks(60)
+	_colocar(_cab, Vector2(2880, 760))
+	await _ticks(25)
+	_checar(_cab.montado_em == _capi and _cab.esta_vivo() and _capi.esta_vivo(),
+		"caboclo cai nas costas da capivara na água: ninguém morre na hora")
+	Input.action_press(&"p1_cima")
+	Input.action_press(&"p1_esquerda")
+	await _ticks(45)
+	Input.action_release(&"p1_cima")
+	Input.action_release(&"p1_esquerda")
+	await _ticks(60)
+	_checar(_cab.esta_vivo() and _cab.global_position.x < 2816.0 and _capi.esta_vivo(),
+		"caboclo pula fora para a margem e os dois sobrevivem")
+	_checar(absf(_capi.global_position.y - (896.0 + _capi.profundidade_boia)) < 12.0, "sem o caboclo, a capivara volta a boiar")
 
 
 func _testar_empurrar_e_boiar() -> void:
@@ -285,6 +315,88 @@ func _testar_botoes() -> void:
 	pedra.global_position = Vector2(3600, 860)
 	await _ticks(40)
 	_checar(alto.aberta, "botão que fica apertado mantém a porteira aberta")
+
+
+func _testar_porteira_esmaga() -> void:
+	await _nova_fase(FASE_PECAS)
+	var portao := _fase.get_node("Pecas/PortaoFresta") as Porteira
+	_colocar(_cab, Vector2(1650, 896))  # perto, senão a borda da câmera segura a capivara
+	_colocar(_capi, Vector2(2016, 896))  # no botão: abre
+	await _ticks(40)
+	_colocar(_cab, Vector2(1856, 896))  # embaixo da porteira aberta
+	await _ticks(5)
+	_checar(portao.aberta and _cab.esta_vivo(), "embaixo da porteira aberta não morre")
+	_colocar(_capi, Vector2(2250, 896))  # sai do botão: fecha
+	await _ticks(40)
+	_checar(not portao.aberta and not _cab.esta_vivo(), "porteira fechando esmaga quem está embaixo")
+	# A capivara na fresta (1 tile livre embaixo) não é esmagada.
+	await _nova_fase(FASE_PECAS)
+	portao = _fase.get_node("Pecas/PortaoFresta") as Porteira
+	_colocar(_cab, Vector2(1650, 896))
+	_colocar(_capi, Vector2(2016, 896))
+	await _ticks(40)
+	_colocar(_cab, Vector2(2016, 896))  # o caboclo segura o botão
+	await _ticks(5)
+	_colocar(_capi, Vector2(1856, 896))  # capivara embaixo da porteira
+	await _ticks(5)
+	_colocar(_cab, Vector2(2250, 896))  # solta o botão
+	await _ticks(40)
+	_checar(not portao.aberta and _capi.esta_vivo(), "capivara na fresta não é esmagada")
+	# Encostado do lado da porteira fechando não morre.
+	_colocar(_cab, Vector2(1760, 896))
+	await _ticks(5)
+	_colocar(_capi, Vector2(2016, 896))
+	await _ticks(10)
+	_colocar(_capi, Vector2(2250, 896))
+	await _ticks(40)
+	_checar(_cab.esta_vivo(), "encostado do lado da porteira não morre")
+
+
+func _testar_animacao_morte() -> void:
+	await _nova_fase(FASE_PECAS)
+	_colocar(_capi, Vector2(2700, 896))
+	_colocar(_cab, Vector2(3000, 960))  # dentro da água funda
+	await _ticks(10)
+	_checar(not _cab.esta_vivo() and _cab.visible, "morreu: ainda aparece piscando")
+	var fumacas := 0
+	for i in 60:
+		await get_tree().physics_frame
+		fumacas = maxi(fumacas, _contar_fumaca(_fase))
+	_checar(not _cab.visible and fumacas > 0, "depois de piscar some numa fumaça")
+	_checar(_cab.collision_layer == 0, "morto não colide com ninguém")
+
+
+func _testar_encaixe_animacao() -> void:
+	await _nova_fase(FASE_PECAS)
+	var capi := (load("res://personagens/capivara/capivara.tscn") as PackedScene).instantiate() as Capivara
+	var anim := AnimatedSprite2D.new()
+	anim.name = "Animacao"
+	anim.sprite_frames = SpriteFrames.new()
+	for nome in [&"parado", &"andando"]:
+		anim.sprite_frames.add_animation(nome)
+		anim.sprite_frames.add_frame(nome, PlaceholderTexture2D.new())
+	capi.get_node("Visual").add_child(anim)
+	capi.position = Vector2(600, 890)
+	_fase.add_child(capi)
+	await _ticks(10)
+	var poligono_visivel := false
+	for filho in capi.get_node("Visual").get_children():
+		if filho is Polygon2D and filho.visible:
+			poligono_visivel = true
+	_checar(not poligono_visivel and anim.animation == &"parado" and anim.is_playing(),
+		"com Visual/Animacao, o desenho provisório some e toca \"parado\"")
+	capi.mudar_estado(&"andando")
+	_checar(anim.animation == &"andando", "trocar de estado troca a animação")
+	capi.mudar_estado(&"nadando")
+	_checar(anim.animation == &"andando", "estado sem animação não quebra (mantém a anterior)")
+	capi.queue_free()
+
+
+func _contar_fumaca(no: Node) -> int:
+	var n := 1 if no is Fumaca else 0
+	for filho in no.get_children():
+		n += _contar_fumaca(filho)
+	return n
 
 
 func _testar_facao() -> void:

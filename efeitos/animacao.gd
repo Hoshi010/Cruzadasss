@@ -1,0 +1,34 @@
+class_name Animacao
+extends RefCounted
+## Encaixe da arte animada. Vale para personagens e inimigos.
+##
+## Para usar: dentro do nó "Visual" do personagem/inimigo, crie um AnimatedSprite2D
+## chamado "Animacao" e dê a ele um SpriteFrames com animações de nomes iguais aos
+## estados (lista em docs/GUIA_LEVEL_DESIGN.md, seção "Arte animada").
+## - Com o "Animacao" presente, os desenhos provisórios (Polygon2D) do Visual somem.
+## - O lado para onde olha já é cuidado pelo Visual (scale.x); desenhe olhando para a DIREITA.
+## - Animação que não existir é ignorada: dá para entregar aos poucos.
+
+const NOME_NO := ^"Animacao"
+
+
+## Acha o AnimatedSprite2D "Animacao" dentro do visual e esconde o desenho provisório.
+static func preparar(visual: Node2D) -> AnimatedSprite2D:
+	if visual == null:
+		return null
+	var anim := visual.get_node_or_null(NOME_NO) as AnimatedSprite2D
+	if anim == null:
+		return null
+	for filho in visual.get_children():
+		if filho is Polygon2D:
+			filho.hide()
+	return anim
+
+
+## Toca a animação `nome` se ela existir. Retorna true se tocou.
+static func tocar(anim: AnimatedSprite2D, nome: StringName) -> bool:
+	if anim == null or anim.sprite_frames == null or not anim.sprite_frames.has_animation(nome):
+		return false
+	if anim.animation != nome or not anim.is_playing():
+		anim.play(nome)
+	return true

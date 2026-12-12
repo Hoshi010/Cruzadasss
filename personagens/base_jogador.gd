@@ -87,6 +87,10 @@ var _acao_baixo: StringName
 var _acao_acao: StringName
 
 @onready var visual: Node2D = $Visual
+## Arte animada (AnimatedSprite2D "Visual/Animacao"), ou null enquanto não chega.
+var animacao: AnimatedSprite2D
+## Animação de ação curta tocando (ex.: facão); a do estado volta quando ela acabar.
+var _acao_tocando: bool = false
 
 
 func _ready() -> void:
@@ -99,6 +103,10 @@ func _ready() -> void:
 	var taxa := float(Engine.physics_ticks_per_second)
 	_ticks_coyote = roundi(tempo_coyote * taxa)
 	_ticks_buffer = roundi(tempo_buffer * taxa)
+	animacao = Animacao.preparar(visual)
+	if animacao:
+		animacao.animation_finished.connect(_ao_acabar_animacao)
+		Animacao.tocar(animacao, estado)
 
 
 ## Nome completo de uma ação deste jogador. Ex.: acao(&"cima") -> &"p1_cima".
@@ -203,6 +211,20 @@ func mudar_estado(novo: StringName) -> void:
 	var anterior := estado
 	estado = novo
 	estado_mudou.emit(anterior, novo)
+	if not _acao_tocando:
+		Animacao.tocar(animacao, novo)
+
+
+## Toca uma animação curta de ação (não em loop no SpriteFrames), por cima da do estado.
+func tocar_acao(nome: StringName) -> void:
+	if Animacao.tocar(animacao, nome):
+		_acao_tocando = true
+
+
+func _ao_acabar_animacao() -> void:
+	if _acao_tocando:
+		_acao_tocando = false
+		Animacao.tocar(animacao, estado)
 
 
 ## Mata o personagem. O GameManager reinicia a fase inteira.
@@ -213,9 +235,33 @@ func morrer() -> void:
 	estado = ESTADO_MORTO
 	estado_mudou.emit(anterior, estado)
 	velocity = Vector2.ZERO
-	visual.modulate = Color(1.0, 0.35, 0.35)
+	collision_layer = 0  # morto não segura nem empurra ninguém
+	_acao_tocando = false
+	Animacao.tocar(animacao, ESTADO_MORTO)
 	morreu.emit()
 	Eventos.jogador_morreu.emit(self)
+	_animar_morte()
+
+
+## Pisca vermelho e branco e some numa nuvem de fumaça. A fase reinicia logo depois
+## (GameManager.espera_apos_morte). Troque aqui quando a animação final chegar.
+func _animar_morte() -> void:
+	var piscar := create_tween()
+	for i in 4:
+		piscar.tween_property(visual, "modulate", Color(1.0, 0.3, 0.3), 0.06)
+		piscar.tween_property(visual, "modulate", Color(3.0, 3.0, 3.0), 0.06)
+	piscar.tween_callback(func() -> void:
+		Fumaca.soltar(get_parent(), global_position + Vector2(0, -altura_corpo() * 0.5))
+		hide())
+
+
+## Altura do corpo em px (para centralizar efeitos). Lê a forma de colisão.
+func altura_corpo() -> float:
+	for filho in get_children():
+		var forma := filho as CollisionShape2D
+		if forma and forma.shape:
+			return forma.shape.get_rect().size.y
+	return TAMANHO_TILE
 
 
 func esta_vivo() -> bool:

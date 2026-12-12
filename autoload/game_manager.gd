@@ -18,7 +18,7 @@ var fases: Array[String] = [
 var cena_fim: String = "res://ui/fim_placeholder.tscn"
 
 ## Tempo entre a morte e o reinício, para o jogador ver o que aconteceu.
-var espera_apos_morte: float = 0.5
+var espera_apos_morte: float = 1.0
 
 ## Duração de cada metade do fade (escurecer / clarear).
 var duracao_fade: float = 0.25

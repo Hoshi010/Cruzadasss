@@ -21,9 +21,13 @@ var vivo: bool = true
 
 @onready var visual: Node2D = get_node_or_null(^"Visual")
 @onready var toque: Area2D = get_node_or_null(^"Toque")
+## Arte animada (AnimatedSprite2D "Visual/Animacao"), ou null enquanto não chega.
+var animacao: AnimatedSprite2D
 
 
 func _ready() -> void:
+	animacao = Animacao.preparar(visual)
+	_animar(&"andando")
 	add_to_group(&"inimigos")
 	if toque:
 		toque.body_entered.connect(_ao_tocar)
@@ -57,6 +61,11 @@ func _ao_tocar(corpo: Node) -> void:
 		(corpo as BaseJogador).morrer()
 	elif corpo is ObjetoFisico and (corpo as ObjetoFisico).esta_arremessado():
 		derrotar()
+
+
+## Toca a animação `nome` se a arte já tiver ela.
+func _animar(nome: StringName) -> void:
+	Animacao.tocar(animacao, nome)
 
 
 func _virar(nova: int) -> void:

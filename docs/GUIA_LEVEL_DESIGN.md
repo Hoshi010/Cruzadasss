@@ -15,6 +15,7 @@ Como montar uma fase com as peças prontas. Tudo é arrastar a cena de `res://pe
 | Pulo com o caboclo nas costas | — | **não pula** |
 | Velocidade | 6 tiles/s | 6 tiles/s (4,2 com o caboclo nas costas) |
 | Água funda | morre | nada, mergulha (↓), 30 s de fôlego |
+| Água funda com o caboclo nas costas | — | afunda devagar; dá tempo de o caboclo pular fora. Se ele ficar todo submerso, os dois morrem |
 | Lama | afunda e morre | anda normal |
 | Túnel | não cabe | passa |
 | Empurrar caixa/tronco | não | sim (3 tiles/s) |
@@ -42,7 +43,7 @@ Como montar uma fase com as peças prontas. Tudo é arrastar a cena de `res://pe
 | `tronco.tscn` | Empurrável, boia: vira ponte na água | — |
 | `pedra_leve.tscn` | O caboclo pega (F) e arremessa. Aperta botão. Na água volta ao lugar | — |
 | `botao.tscn` | Apertado por qualquer jogador, caixa, tronco ou pedra | `id`; `fica_apertado` (ligado = abre uma vez e fica; desligado = só enquanto tem algo em cima) |
-| `porteira.tscn` | Abre (sobe a própria altura) quando um botão com o mesmo `id` é apertado | `id`, `tamanho_tiles`, `tempo_movimento` |
+| `porteira.tscn` | Abre (sobe a própria altura) quando um botão com o mesmo `id` é apertado. Ao fechar, **esmaga quem estiver embaixo** (quem está na fresta ou encostado do lado não morre) | `id`, `tamanho_tiles`, `tempo_movimento` |
 | `plataforma_corda.tscn` | O facão corta a corda. **TOMBAR**: ponte levadiça em pé na beira do vão, tomba e vira ponte. **CAIR**: plataforma pendurada que cai até bater em algo | `modo`, `comprimento_tiles`, `tomba_para_direita`, `posicao_plataforma` (CAIR). A corda precisa passar na altura do peito do caboclo |
 | `mato.tscn` | Barreira que o facão corta | `tamanho_tiles` |
 | `inicio.tscn` / `chegada.tscn` | Ponto A e ponto B | `chegada`: `tamanho_tiles` |
@@ -55,7 +56,7 @@ Encostar em qualquer um = morte e a fase reinicia. Pular na cabeça **não** mat
 |---|---|---|---|
 | `escorpiao/escorpiao.tscn` | Vai e volta devagar (1,5 tiles/s). Baixinho: cabe no túnel (perigo para a capivara) | facão, pedra | `direcao`, `velocidade_patrulha` |
 | `cobra/cobra.tscn` | Patrulha a 4 tiles/s. Vê um personagem até 5 tiles **à frente** (não vê atrás nem atrás de parede), para, prepara o bote por 2 s e pula até onde ele está nesse momento (no máximo 5 tiles). Quem sai do lugar escapa | facão, pedra | `direcao`, `visao_tiles`, `tempo_preparo`, `bote_max_tiles`, `bote_altura_tiles` |
-| `carcara/carcara.tscn` | Paira parado. Quando alguém passa embaixo (2 tiles para cada lado, até 8 abaixo), trava a mira e mergulha reto; depois volta. Quem anda escapa | facão, pedra | `faixa_tiles`, `alcance_baixo_tiles`, `velocidade_mergulho`, `recarga`. Origem no centro do pássaro |
+| `carcara/carcara.tscn` | Atravessa a tela **uma vez**, voando reto no sentido de `direcao`. Ao passar em cima de alguém (1 tile para cada lado, até 8 abaixo), para, avisa (sobe e pisca 0,4 s) e mergulha onde a pessoa estava. Acertando ou errando, sobe e segue em frente até sair da tela; não ataca de novo. Coloque fora da tela, do lado de onde ele vem | facão, pedra | `direcao`, `distancia_ativar_tiles`, `velocidade_voo`, `faixa_tiles`, `alcance_baixo_tiles`, `tempo_aviso`, `velocidade_mergulho`. Origem no centro do pássaro |
 | `cacto/cacto_obstaculo.tscn` | Parado. Não morre | nada | `tamanho_tiles` |
 | `cacto/cacto_atirador.tscn` | Dispara espinhos de tempos em tempos. Espinhos param na parede e em **objetos** (uma caixa na frente protege) | facão, pedra | `altura_tiles`, `atira_esquerda/direita/cima`, `intervalo`, `atraso_inicial` (para dessincronizar), `alcance_tiles`, `altura_tiro` (40 acerta os dois; acima de 70 só o caboclo) |
 
@@ -74,6 +75,26 @@ Uma porteira pode ter vários botões com o mesmo `id`: ela abre se qualquer um 
 - **Poço + tronco**: a capivara empurra o tronco na água e o caboclo atravessa em cima.
 - **Botão alto**: o caboclo arremessa a pedra (ou a capivara) num botão que nenhum dos dois alcança.
 - **Montado com pedra**: a capivara trava se o caboclo estiver segurando algo — obriga a soltar antes de andar.
+
+## Arte animada
+
+Enquanto a arte final não chega, personagens e inimigos usam desenhos provisórios. Para trocar:
+
+1. Abra a cena (ex.: `personagens/capivara/capivara.tscn`).
+2. Dentro do nó **Visual**, crie um `AnimatedSprite2D` chamado **`Animacao`** e dê a ele um `SpriteFrames`.
+3. Crie as animações com os nomes abaixo. Desenhe olhando para a **direita**: o jogo espelha sozinho.
+4. Com o `Animacao` presente, os desenhos provisórios somem. Animação que faltar é ignorada: dá para entregar aos poucos.
+
+| Quem | Animações (nome exato) |
+|---|---|
+| Caboclo e capivara | `parado`, `andando`, `pulando`, `caindo`, `morto` |
+| Só o caboclo | `afundando` (lama); `facao` e `arremesso` (curtas, **sem loop**: tocam por cima e voltam para a do estado) |
+| Só a capivara | `nadando`, `carregada`, `arremessada` |
+| Escorpião | `andando` |
+| Cobra | `andando`, `preparando` (os 2 s antes do bote), `bote`, `parado` |
+| Carcará | `voando`, `aviso`, `mergulho` |
+
+Ao morrer, o personagem pisca e some numa fumaça (`efeitos/fumaca.gd`); a fase reinicia 1 s depois.
 
 ## Fases de teste
 

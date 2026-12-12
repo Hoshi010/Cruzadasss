@@ -123,25 +123,41 @@ func _testar_cobra_erra() -> void:
 func _testar_carcara() -> void:
 	await _nova_fase()
 	var carcara := _fase.get_node("Inimigos/Carcara") as Carcara
-	var origem := carcara.global_position
+	for outro in _fase.get_node("Inimigos").get_children():
+		if outro != carcara:
+			outro.queue_free()  # só o carcará neste teste
 	_colocar(_cab, Vector2(3300, 896))
-	_colocar(_capi, Vector2(3776 + TILE, 896))
-	await _ticks(3)
-	_checar(carcara.estado == Carcara.Estado.MERGULHO, "carcará mergulha quando alguém passa embaixo")
-	var mira := carcara._mira
-	Input.action_press(&"p2_esquerda")
-	await _ticks(45)
-	Input.action_release(&"p2_esquerda")
-	_checar(_capi.esta_vivo(), "quem sai do lugar escapa do mergulho")
-	_checar(carcara.global_position.distance_to(mira) < 400.0 or carcara.estado != Carcara.Estado.PAIRANDO, "carcará foi até a mira")
+	_colocar(_capi, Vector2(3500, 896))
+	var x0 := carcara.global_position.x
+	await _ticks(20)
+	_checar(carcara.estado == Carcara.Estado.VOANDO and carcara.global_position.x < x0 - 40.0,
+		"carcará entra voando no sentido da direção")
 	var limite := 300
-	while carcara.estado != Carcara.Estado.PAIRANDO and limite > 0:
+	while carcara.estado == Carcara.Estado.VOANDO and limite > 0:
 		await get_tree().physics_frame
 		limite -= 1
-	_checar(carcara.global_position.distance_to(origem) < 2.0, "carcará volta para a altura de origem")
+	_checar(carcara.estado == Carcara.Estado.AVISO and absf(carcara.global_position.x - 3500.0) <= TILE + 8.0,
+		"para em cima da capivara e avisa antes de mergulhar")
+	await _ticks(10)
+	_checar(carcara.estado == Carcara.Estado.AVISO and _capi.esta_vivo(), "o aviso dura um tempo (dá para reagir)")
+	Input.action_press(&"p2_direita")
+	await _ticks(45)
+	Input.action_release(&"p2_direita")
+	_checar(_capi.esta_vivo(), "quem sai do lugar durante o aviso escapa")
+	var atacou_de_novo := false
+	limite = 900
+	while is_instance_valid(carcara) and limite > 0:
+		if carcara.estado == Carcara.Estado.AVISO:
+			atacou_de_novo = true
+		await get_tree().physics_frame
+		limite -= 1
+	_checar(not atacou_de_novo and _cab.esta_vivo(), "errou: segue em frente sem atacar de novo (passa pelo caboclo)")
+	_checar(not is_instance_valid(carcara), "sai da tela e some")
 	# Parado embaixo: é pego.
-	_colocar(_capi, Vector2(3776, 896))
-	await _ticks(90)
+	await _nova_fase()
+	_colocar(_cab, Vector2(3300, 896))
+	_colocar(_capi, Vector2(3500, 896))
+	await _ticks(200)
 	_checar(not _capi.esta_vivo(), "mergulho acerta quem ficou parado")
 
 

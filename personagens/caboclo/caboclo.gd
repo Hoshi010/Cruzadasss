@@ -88,8 +88,23 @@ func _antes_do_movimento(_delta: float) -> void:
 func _depois_do_movimento(_delta: float) -> void:
 	_atualizar_montaria()
 	_posicionar_carga()
-	if _na_agua != null and global_position.y > _na_agua.superficie_y() + tolerancia_agua:
+	if _na_agua != null:
+		_checar_afogamento()
+
+
+## Na água: morre ao passar os pés da superfície. Montado na capivara (que afunda com
+## ele), só morre quando ficar todo submerso, e leva a capivara junto.
+func _checar_afogamento() -> void:
+	var superficie := _na_agua.superficie_y()
+	if montado_em == null:
+		if global_position.y > superficie + tolerancia_agua:
+			morrer()
+		return
+	if global_position.y - altura_corpo() > superficie:
+		var capivara := montado_em as BaseJogador
 		morrer()
+		if capivara:
+			capivara.morrer()
 
 
 # --- Montar na capivara -------------------------------------------------------
@@ -132,6 +147,7 @@ func _tentar_pegar() -> void:
 
 
 func _arremessar() -> void:
+	tocar_acao(&"arremesso")
 	var velocidade := velocidade_arremesso
 	velocidade.x *= direcao_olhar
 	if not is_on_floor():
@@ -151,6 +167,7 @@ func _posicionar_carga() -> void:
 func _golpear() -> void:
 	if _tick < _tick_proximo_golpe:
 		return
+	tocar_acao(&"facao")
 	var taxa := float(Engine.physics_ticks_per_second)
 	_tick_fim_golpe = _tick + roundi(duracao_golpe * taxa)
 	_tick_proximo_golpe = _tick + roundi(recarga_golpe * taxa)
