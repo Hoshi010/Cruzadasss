@@ -50,3 +50,17 @@ Registro das respostas da equipe aos itens [PERGUNTAR] do `docs/PLANO.md`.
 | Objetos | `CharacterBody2D` empurrado por código, não `RigidBody2D` | Decisão técnica: comportamento previsível para puzzle, sem caixa girando ou quicando | — |
 | Botão ↔ porteira | Ligados pelo `id` via barramento `Eventos` | Decisão técnica: o level designer só escreve o mesmo `id` nos dois | — |
 | Valores padrão (ajustáveis no Inspector) | Empurrar 192 px/s (50%); nado 75%; fôlego recarrega 10 s por segundo fora d'água; facão funciona segurando algo | Decisão técnica sem pergunta | playtest |
+
+## Parte C (inimigos, cactos e fases de teste)
+
+| Decisão | Escolha | Por quê | Rever quando |
+|---|---|---|---|
+| Cobra | Patrulha a 4 tiles/s; vê até 5 tiles à frente; para, prepara 2 s e pula até onde o personagem está no fim do preparo (máx. 5 tiles, arco de 1,5 tile) | Escolha da equipe (2 s = animação de parar, preparar e pular) | animação final tiver outra duração |
+| Carcará | Trava a mira onde o personagem estava e mergulha reto; volta para a altura de origem | Escolha da equipe | playtest |
+| O que mata inimigo | Facão e pedra arremessada (enquanto está no ar) | Escolha da equipe | — |
+| Terreno | TileMapLayer com o Kenney "New Platformer Pack" (CC0), baixado pela equipe | Escolha da equipe | artista entregar o tileset |
+| Escorpião | 1,5 tiles/s, só vai e volta | Plano | — |
+| Cacto atirador | Espinho a 5 tiles/s, a cada 2 s, alcance 10 tiles, na altura de 40 px (acerta os dois); objetos seguram o espinho | Decisão técnica, ajustável no Inspector | playtest |
+| Facão | Alcance 1 tile à frente, do pé até acima da cabeça | Antes não pegava inimigo baixo | — |
+| Túnel na teste_01 | Não entrou: o túnel já aparece na teste_02 e na teste_03, e o chão plano da teste_01 é usado pelos testes de movimento | Decisão técnica | — |
+| Estilo do terreno | Areia (`terrain_sand_*`) do pack Kenney, TileMapLayer com terreno automático (combina pelos lados) | Escolha da equipe: combina com o sertão | artista entregar o tileset |

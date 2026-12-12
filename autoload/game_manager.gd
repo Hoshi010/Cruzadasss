@@ -11,6 +11,7 @@ extends Node
 var fases: Array[String] = [
 	"res://fases/teste_01.tscn",
 	"res://fases/teste_02.tscn",
+	"res://fases/teste_03.tscn",
 ]
 
 ## Tela mostrada depois da última fase (placeholder até a equipe decidir o final).

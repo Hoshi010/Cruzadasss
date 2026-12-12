@@ -1,0 +1,144 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://fases/fase.gd" id="1_fase"]
+[ext_resource type="TileSet" path="res://arte/tilesets/terreno_areia.tres" id="2_3cdhe"]
+[ext_resource type="PackedScene" path="res://personagens/caboclo/caboclo.tscn" id="3_cab"]
+[ext_resource type="PackedScene" path="res://personagens/capivara/capivara.tscn" id="4_capi"]
+[ext_resource type="Script" path="res://camera/camera_dupla.gd" id="5_cam"]
+[ext_resource type="PackedScene" path="res://pecas/inicio.tscn" id="6_ini"]
+[ext_resource type="PackedScene" path="res://pecas/chegada.tscn" id="7_che"]
+[ext_resource type="PackedScene" path="res://pecas/tunel.tscn" id="8_tun"]
+[ext_resource type="PackedScene" path="res://inimigos/escorpiao/escorpiao.tscn" id="9_esc"]
+[ext_resource type="PackedScene" path="res://inimigos/cobra/cobra.tscn" id="10_cobra"]
+[ext_resource type="PackedScene" path="res://inimigos/carcara/carcara.tscn" id="11_carc"]
+[ext_resource type="PackedScene" path="res://inimigos/cacto/cacto_obstaculo.tscn" id="12_cobs"]
+[ext_resource type="PackedScene" path="res://inimigos/cacto/cacto_atirador.tscn" id="13_catir"]
+[ext_resource type="PackedScene" path="res://pecas/pedra_leve.tscn" id="14_pedra"]
+[ext_resource type="PackedScene" path="res://pecas/caixa.tscn" id="15_caixa"]
+
+[node name="Teste03" type="Node2D" unique_id=1906277287]
+script = ExtResource("1_fase")
+limite_queda_y = 1300.0
+
+[node name="Fundo" type="CanvasLayer" parent="." unique_id=361534525]
+layer = -10
+
+[node name="Ceu" type="ColorRect" parent="Fundo" unique_id=1785818808]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.96, 0.86, 0.66, 1)
+
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=2054633452]
+tile_map_data = PackedByteArray("AABSABAAAAAJAAwAAABSAA8AAAAMAAwAAABSAA4AAAAMAAwAAABSAA0AAAAOAA0AAABSAAwAAAAOAA0AAABSAAsAAAAOAA0AAABSAAoAAAAOAA0AAABSAAkAAAAOAA0AAABSAAgAAAAOAA0AAABSAAcAAAAOAA0AAABSAAYAAAAOAA0AAABSAAUAAAAOAA0AAABSAAQAAAAOAA0AAABSAAMAAAAOAA0AAABSAAIAAAAOAA0AAABSAAEAAAAOAA0AAABSAAAAAAAPAA0AAAA0AA0AAAAPAA0AAAAmAA0AAAAPAA0AAAAiAA0AAAAPAA0AAAAXAA0AAAAPAA0AAAATAA0AAAAPAA0AAAAKAA0AAAAPAA0AAABRABAAAAAHAAwAAABRAA8AAAAKAAwAAABRAA4AAAANAAwAAABQABAAAAAHAAwAAABQAA8AAAAKAAwAAABQAA4AAAANAAwAAABPABAAAAAHAAwAAABPAA8AAAAKAAwAAABPAA4AAAANAAwAAABOABAAAAAHAAwAAABOAA8AAAAKAAwAAABOAA4AAAANAAwAAABNABAAAAAHAAwAAABNAA8AAAAKAAwAAABNAA4AAAANAAwAAABMABAAAAAHAAwAAABMAA8AAAAKAAwAAABMAA4AAAANAAwAAABLABAAAAAHAAwAAABLAA8AAAAKAAwAAABLAA4AAAANAAwAAABKABAAAAAHAAwAAABKAA8AAAAKAAwAAABKAA4AAAANAAwAAABJABAAAAAHAAwAAABJAA8AAAAKAAwAAABJAA4AAAANAAwAAABIABAAAAAHAAwAAABIAA8AAAAKAAwAAABIAA4AAAANAAwAAABHABAAAAAHAAwAAABHAA8AAAAKAAwAAABHAA4AAAANAAwAAABGABAAAAAHAAwAAABGAA8AAAAKAAwAAABGAA4AAAANAAwAAABFABAAAAAHAAwAAABFAA8AAAAKAAwAAABFAA4AAAANAAwAAABEABAAAAAHAAwAAABEAA8AAAAKAAwAAABEAA4AAAANAAwAAABDABAAAAAHAAwAAABDAA8AAAAKAAwAAABDAA4AAAANAAwAAABCABAAAAAHAAwAAABCAA8AAAAKAAwAAABCAA4AAAANAAwAAABBABAAAAAHAAwAAABBAA8AAAAKAAwAAABBAA4AAAANAAwAAABAABAAAAAHAAwAAABAAA8AAAAKAAwAAABAAA4AAAANAAwAAAA/ABAAAAAHAAwAAAA/AA8AAAAKAAwAAAA/AA4AAAANAAwAAAA+ABAAAAAHAAwAAAA+AA8AAAAKAAwAAAA+AA4AAAANAAwAAAA9ABAAAAAHAAwAAAA9AA8AAAAKAAwAAAA9AA4AAAANAAwAAAA8ABAAAAAHAAwAAAA8AA8AAAAKAAwAAAA8AA4AAAANAAwAAAA7ABAAAAAHAAwAAAA7AA8AAAAKAAwAAAA7AA4AAAANAAwAAAA6ABAAAAAHAAwAAAA6AA8AAAAKAAwAAAA6AA4AAAANAAwAAAA5ABAAAAAHAAwAAAA5AA8AAAAKAAwAAAA5AA4AAAANAAwAAAA4ABAAAAAHAAwAAAA4AA8AAAAKAAwAAAA4AA4AAAANAAwAAAA3ABAAAAAHAAwAAAA3AA8AAAAKAAwAAAA3AA4AAAANAAwAAAA2ABAAAAAHAAwAAAA2AA8AAAAKAAwAAAA2AA4AAAANAAwAAAA1ABAAAAAHAAwAAAA1AA8AAAAKAAwAAAA1AA4AAAANAAwAAAA0ABAAAAAHAAwAAAA0AA8AAAAKAAwAAAA0AA4AAAAKAAwAAAAzABAAAAAHAAwAAAAzAA8AAAAKAAwAAAAzAA4AAAANAAwAAAAyABAAAAAHAAwAAAAyAA8AAAAKAAwAAAAyAA4AAAANAAwAAAAxABAAAAAHAAwAAAAxAA8AAAAKAAwAAAAxAA4AAAANAAwAAAAwABAAAAAHAAwAAAAwAA8AAAAKAAwAAAAwAA4AAAANAAwAAAAvABAAAAAHAAwAAAAvAA8AAAAKAAwAAAAvAA4AAAANAAwAAAAuABAAAAAHAAwAAAAuAA8AAAAKAAwAAAAuAA4AAAANAAwAAAAtABAAAAAHAAwAAAAtAA8AAAAKAAwAAAAtAA4AAAANAAwAAAAsABAAAAAHAAwAAAAsAA8AAAAKAAwAAAAsAA4AAAANAAwAAAArABAAAAAHAAwAAAArAA8AAAAKAAwAAAArAA4AAAANAAwAAAAqABAAAAAHAAwAAAAqAA8AAAAKAAwAAAAqAA4AAAANAAwAAAApABAAAAAHAAwAAAApAA8AAAAKAAwAAAApAA4AAAANAAwAAAAoABAAAAAHAAwAAAAoAA8AAAAKAAwAAAAoAA4AAAANAAwAAAAnABAAAAAHAAwAAAAnAA8AAAAKAAwAAAAnAA4AAAANAAwAAAAmABAAAAAHAAwAAAAmAA8AAAAKAAwAAAAmAA4AAAAKAAwAAAAlABAAAAAHAAwAAAAlAA8AAAAKAAwAAAAlAA4AAAANAAwAAAAkABAAAAAHAAwAAAAkAA8AAAAKAAwAAAAkAA4AAAANAAwAAAAjABAAAAAHAAwAAAAjAA8AAAAKAAwAAAAjAA4AAAANAAwAAAAiABAAAAAHAAwAAAAiAA8AAAAKAAwAAAAiAA4AAAAKAAwAAAAhABAAAAAHAAwAAAAhAA8AAAAKAAwAAAAhAA4AAAANAAwAAAAgABAAAAAHAAwAAAAgAA8AAAAKAAwAAAAgAA4AAAANAAwAAAAfABAAAAAHAAwAAAAfAA8AAAAKAAwAAAAfAA4AAAANAAwAAAAeABAAAAAHAAwAAAAeAA8AAAAKAAwAAAAeAA4AAAANAAwAAAAdABAAAAAHAAwAAAAdAA8AAAAKAAwAAAAdAA4AAAANAAwAAAAcABAAAAAHAAwAAAAcAA8AAAAKAAwAAAAcAA4AAAANAAwAAAAbABAAAAAHAAwAAAAbAA8AAAAKAAwAAAAbAA4AAAANAAwAAAAaABAAAAAHAAwAAAAaAA8AAAAKAAwAAAAaAA4AAAANAAwAAAAZABAAAAAHAAwAAAAZAA8AAAAKAAwAAAAZAA4AAAANAAwAAAAYABAAAAAHAAwAAAAYAA8AAAAKAAwAAAAYAA4AAAANAAwAAAAXABAAAAAHAAwAAAAXAA8AAAAKAAwAAAAXAA4AAAAKAAwAAAAWABAAAAAHAAwAAAAWAA8AAAAKAAwAAAAWAA4AAAANAAwAAAAVABAAAAAHAAwAAAAVAA8AAAAKAAwAAAAVAA4AAAANAAwAAAAUABAAAAAHAAwAAAAUAA8AAAAKAAwAAAAUAA4AAAANAAwAAAATABAAAAAHAAwAAAATAA8AAAAKAAwAAAATAA4AAAAKAAwAAAASABAAAAAHAAwAAAASAA8AAAAKAAwAAAASAA4AAAANAAwAAAARABAAAAAHAAwAAAARAA8AAAAKAAwAAAARAA4AAAANAAwAAAAQABAAAAAHAAwAAAAQAA8AAAAKAAwAAAAQAA4AAAANAAwAAAAPABAAAAAHAAwAAAAPAA8AAAAKAAwAAAAPAA4AAAANAAwAAAAOABAAAAAHAAwAAAAOAA8AAAAKAAwAAAAOAA4AAAANAAwAAAANABAAAAAHAAwAAAANAA8AAAAKAAwAAAANAA4AAAANAAwAAAAMABAAAAAHAAwAAAAMAA8AAAAKAAwAAAAMAA4AAAANAAwAAAALABAAAAAHAAwAAAALAA8AAAAKAAwAAAALAA4AAAANAAwAAAAKABAAAAAHAAwAAAAKAA8AAAAKAAwAAAAKAA4AAAAKAAwAAAAJABAAAAAHAAwAAAAJAA8AAAAKAAwAAAAJAA4AAAANAAwAAAAIABAAAAAHAAwAAAAIAA8AAAAKAAwAAAAIAA4AAAANAAwAAAAHABAAAAAHAAwAAAAHAA8AAAAKAAwAAAAHAA4AAAANAAwAAAAGABAAAAAHAAwAAAAGAA8AAAAKAAwAAAAGAA4AAAANAAwAAAAFABAAAAAHAAwAAAAFAA8AAAAKAAwAAAAFAA4AAAANAAwAAAAEABAAAAAHAAwAAAAEAA8AAAAKAAwAAAAEAA4AAAANAAwAAAADABAAAAAHAAwAAAADAA8AAAAKAAwAAAADAA4AAAANAAwAAAACABAAAAAHAAwAAAACAA8AAAAKAAwAAAACAA4AAAANAAwAAAABABAAAAAHAAwAAAABAA8AAAAKAAwAAAABAA4AAAANAAwAAAAAABAAAAAHAAwAAAAAAA8AAAAKAAwAAAAAAA4AAAANAAwAAAD//xAAAAAIAAwAAAD//w8AAAALAAwAAAD//w4AAAALAAwAAAD//w0AAAAOAA0AAAD//wwAAAAOAA0AAAD//wsAAAAOAA0AAAD//woAAAAOAA0AAAD//wkAAAAOAA0AAAD//wgAAAAOAA0AAAD//wcAAAAOAA0AAAD//wYAAAAOAA0AAAD//wUAAAAOAA0AAAD//wQAAAAOAA0AAAD//wMAAAAOAA0AAAD//wIAAAAOAA0AAAD//wEAAAAOAA0AAAD//wAAAAAPAA0AAAA=")
+tile_set = ExtResource("2_3cdhe")
+
+[node name="Pecas" type="Node2D" parent="." unique_id=738923020]
+
+[node name="Inicio" type="Node2D" parent="Pecas" unique_id=1579635765 instance=ExtResource("6_ini")]
+position = Vector2(160, 896)
+
+[node name="Tunel" type="StaticBody2D" parent="Pecas" unique_id=1450188293 instance=ExtResource("8_tun")]
+position = Vector2(1664, 704)
+collision_mask = 0
+comprimento_tiles = 6
+espessura_tiles = 2
+
+[node name="Pedra" type="CharacterBody2D" parent="Pecas" unique_id=1348625726 instance=ExtResource("14_pedra")]
+position = Vector2(3520, 880)
+collision_layer = 16
+collision_mask = 81
+carregavel = true
+volta_ao_inicio_na_agua = true
+altura = 32.0
+
+[node name="Caixa" type="CharacterBody2D" parent="Pecas" unique_id=1144354281 instance=ExtResource("15_caixa")]
+position = Vector2(4352, 864)
+collision_layer = 16
+collision_mask = 81
+empurravel = true
+flutua = true
+
+[node name="Chegada" type="Node2D" parent="Pecas" unique_id=1489765561 instance=ExtResource("7_che")]
+z_index = -1
+position = Vector2(4928, 704)
+
+[node name="Inimigos" type="Node2D" parent="." unique_id=1144394538]
+
+[node name="Escorpiao" type="CharacterBody2D" parent="Inimigos" unique_id=1077609699 instance=ExtResource("9_esc")]
+position = Vector2(928, 896)
+collision_layer = 8
+collision_mask = 17
+olhar_beira = 22.0
+
+[node name="EscorpiaoDoTunel" type="CharacterBody2D" parent="Inimigos" unique_id=1640180842 instance=ExtResource("9_esc")]
+position = Vector2(1856, 896)
+collision_layer = 8
+collision_mask = 17
+olhar_beira = 22.0
+direcao = -1
+
+[node name="Cobra" type="CharacterBody2D" parent="Inimigos" unique_id=1930559565 instance=ExtResource("10_cobra")]
+position = Vector2(2880, 896)
+collision_layer = 8
+collision_mask = 17
+velocidade_patrulha = 256.0
+olhar_beira = 30.0
+direcao = -1
+
+[node name="Carcara" type="CharacterBody2D" parent="Inimigos" unique_id=1536179927 instance=ExtResource("11_carc")]
+position = Vector2(3776, 576)
+collision_layer = 8
+collision_mask = 17
+direcao = -1
+
+[node name="CactoObstaculo" type="Area2D" parent="Inimigos" unique_id=47501 instance=ExtResource("12_cobs")]
+position = Vector2(4064, 896)
+collision_layer = 128
+collision_mask = 6
+monitorable = false
+
+[node name="CactoAtirador" type="StaticBody2D" parent="Inimigos" unique_id=125100260 instance=ExtResource("13_catir")]
+position = Vector2(4704, 896)
+collision_layer = 8
+collision_mask = 0
+altura_tiles = 2
+atira_direita = false
+
+[node name="Caboclo" type="CharacterBody2D" parent="." unique_id=1370043874 instance=ExtResource("3_cab")]
+position = Vector2(160, 896)
+collision_layer = 2
+collision_mask = 3601
+floor_snap_length = 8.0
+velocidade_pulo = -1137.78
+gravidade_subida = 2528.4
+gravidade_queda = 3286.91
+
+[node name="Capivara" type="CharacterBody2D" parent="." unique_id=1062663022 instance=ExtResource("4_capi")]
+position = Vector2(288, 896)
+collision_layer = 4
+collision_mask = 1105
+floor_snap_length = 8.0
+prefixo = &"p2"
+
+[node name="CameraDupla" type="Camera2D" parent="." unique_id=1713579837]
+position = Vector2(960, 540)
+limit_left = 0
+limit_top = 0
+limit_right = 5248
+limit_bottom = 1088
+script = ExtResource("5_cam")
+
+[node name="Ajuda" type="CanvasLayer" parent="." unique_id=1935528497]
+
+[node name="Texto" type="Label" parent="Ajuda" unique_id=582082410]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 1800.0
+offset_bottom = 120.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(0.2, 0.12, 0.06, 1)
+text = "TESTE 03 (inimigos)   Caboclo: G facão mata   Pedra arremessada (F) também mata   Encostar = morte
+Escorpião   Escorpião no túnel   Cobra (vê, prepara 2 s, dá o bote)   Carcará (mergulha)   Cacto obstáculo (não morre)   Cacto atirador (a caixa protege)"

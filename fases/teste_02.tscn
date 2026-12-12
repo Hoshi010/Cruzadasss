@@ -1,7 +1,7 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene format=4]
 
 [ext_resource type="Script" path="res://fases/fase.gd" id="1_fase"]
-[ext_resource type="PackedScene" path="res://pecas/bloco_terreno.tscn" id="2_bloco"]
+[ext_resource type="TileSet" path="res://arte/tilesets/terreno_areia.tres" id="2_dserc"]
 [ext_resource type="PackedScene" path="res://personagens/caboclo/caboclo.tscn" id="3_cab"]
 [ext_resource type="PackedScene" path="res://personagens/capivara/capivara.tscn" id="4_capi"]
 [ext_resource type="Script" path="res://camera/camera_dupla.gd" id="5_cam"]
@@ -18,14 +18,14 @@
 [ext_resource type="PackedScene" path="res://pecas/plataforma_corda.tscn" id="16_corda"]
 [ext_resource type="PackedScene" path="res://pecas/caixa.tscn" id="17_caixa"]
 
-[node name="Teste02" type="Node2D"]
+[node name="Teste02" type="Node2D" unique_id=1359088465]
 script = ExtResource("1_fase")
 limite_queda_y = 1300.0
 
-[node name="Fundo" type="CanvasLayer" parent="."]
+[node name="Fundo" type="CanvasLayer" parent="." unique_id=2105337521]
 layer = -10
 
-[node name="Ceu" type="ColorRect" parent="Fundo"]
+[node name="Ceu" type="ColorRect" parent="Fundo" unique_id=893253279]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -33,131 +33,125 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.78, 0.9, 0.96, 1)
 
-[node name="Terreno" type="Node2D" parent="."]
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=471555646]
+tile_map_data = PackedByteArray("AABfABAAAAAJAAwAAABfAA8AAAAMAAwAAABfAA4AAAAMAAwAAABfAA0AAAAOAA0AAABfAAwAAAAOAA0AAABfAAsAAAAOAA0AAABfAAoAAAAOAA0AAABfAAkAAAAOAA0AAABfAAgAAAAOAA0AAABfAAcAAAAOAA0AAABfAAYAAAAOAA0AAABfAAUAAAAOAA0AAABfAAQAAAAOAA0AAABfAAMAAAAOAA0AAABfAAIAAAAOAA0AAABfAAEAAAAOAA0AAABfAAAAAAAPAA0AAABeABAAAAAHAAwAAABeAA8AAAAKAAwAAABeAA4AAAANAAwAAABdABAAAAAHAAwAAABdAA8AAAAKAAwAAABdAA4AAAANAAwAAABcABAAAAAHAAwAAABcAA8AAAAKAAwAAABcAA4AAAANAAwAAABbABAAAAAHAAwAAABbAA8AAAAKAAwAAABbAA4AAAANAAwAAABaABAAAAAHAAwAAABaAA8AAAAKAAwAAABaAA4AAAANAAwAAABZABAAAAAHAAwAAABZAA8AAAAKAAwAAABZAA4AAAANAAwAAABYABAAAAAHAAwAAABYAA8AAAAKAAwAAABYAA4AAAANAAwAAABXABAAAAAHAAwAAABXAA8AAAALAAwAAABXAA4AAAAOAAwAAABWABAAAAAEAA0AAABVABAAAAAEAA0AAABUABAAAAAEAA0AAABTABAAAAAEAA0AAABSABAAAAAHAAwAAABSAA8AAAAMAAwAAABSAA4AAAAPAAwAAABRABAAAAAHAAwAAABRAA8AAAAKAAwAAABRAA4AAAANAAwAAABQABAAAAAHAAwAAABQAA8AAAAKAAwAAABQAA4AAAANAAwAAABPABAAAAAIAAwAAABPAA8AAAALAAwAAABPAA4AAAAOAAwAAAA8AAoAAAAHAA0AAAA7AAoAAAAEAA0AAAA6AAoAAAADAA0AAABHABAAAAAJAAwAAABHAA8AAAAMAAwAAABHAA4AAAAPAAwAAABGABAAAAAHAAwAAABGAA8AAAAKAAwAAABGAA4AAAANAAwAAABFABAAAAAHAAwAAABFAA8AAAAKAAwAAABFAA4AAAANAAwAAABEABAAAAAHAAwAAABEAA8AAAAKAAwAAABEAA4AAAANAAwAAABDABAAAAAHAAwAAABDAA8AAAAKAAwAAABDAA4AAAANAAwAAABCABAAAAAHAAwAAABCAA8AAAAKAAwAAABCAA4AAAANAAwAAABBABAAAAAHAAwAAABBAA8AAAAKAAwAAABBAA4AAAANAAwAAABAABAAAAAHAAwAAABAAA8AAAAKAAwAAABAAA4AAAANAAwAAAA/ABAAAAAHAAwAAAA/AA8AAAAKAAwAAAA/AA4AAAANAAwAAAA+ABAAAAAHAAwAAAA+AA8AAAAKAAwAAAA+AA4AAAANAAwAAAA9ABAAAAAHAAwAAAA9AA8AAAAKAAwAAAA9AA4AAAANAAwAAAA8ABAAAAAHAAwAAAA8AA8AAAAKAAwAAAA8AA4AAAANAAwAAAA7ABAAAAAHAAwAAAA7AA8AAAAKAAwAAAA7AA4AAAANAAwAAAA6ABAAAAAHAAwAAAA6AA8AAAAKAAwAAAA6AA4AAAANAAwAAAA5ABAAAAAHAAwAAAA5AA8AAAAKAAwAAAA5AA4AAAANAAwAAAA4ABAAAAAHAAwAAAA4AA8AAAAKAAwAAAA4AA4AAAANAAwAAAA3ABAAAAAHAAwAAAA3AA8AAAAKAAwAAAA3AA4AAAANAAwAAAA2ABAAAAAHAAwAAAA2AA8AAAAKAAwAAAA2AA4AAAANAAwAAAA1ABAAAAAHAAwAAAA1AA8AAAAKAAwAAAA1AA4AAAANAAwAAAA0ABAAAAAIAAwAAAA0AA8AAAALAAwAAAA0AA4AAAAOAAwAAAAzABEAAAAHAA0AAAAyABEAAAAEAA0AAAAxABEAAAAEAA0AAAAwABEAAAAEAA0AAAAvABEAAAAEAA0AAAAuABEAAAAEAA0AAAAtABEAAAAEAA0AAAAsABEAAAADAA0AAAArABAAAAAJAAwAAAArAA8AAAAMAAwAAAArAA4AAAAPAAwAAAAqABAAAAAHAAwAAAAqAA8AAAAKAAwAAAAqAA4AAAANAAwAAAApABAAAAAHAAwAAAApAA8AAAAKAAwAAAApAA4AAAANAAwAAAAoABAAAAAHAAwAAAAoAA8AAAAKAAwAAAAoAA4AAAANAAwAAAAnABAAAAAHAAwAAAAnAA8AAAAKAAwAAAAnAA4AAAANAAwAAAAmABAAAAAHAAwAAAAmAA8AAAAKAAwAAAAmAA4AAAANAAwAAAAlABAAAAAHAAwAAAAlAA8AAAAKAAwAAAAlAA4AAAANAAwAAAAkABAAAAAHAAwAAAAkAA8AAAAKAAwAAAAkAA4AAAANAAwAAAAjABAAAAAHAAwAAAAjAA8AAAAKAAwAAAAjAA4AAAANAAwAAAAiABAAAAAHAAwAAAAiAA8AAAAKAAwAAAAiAA4AAAANAAwAAAAhABAAAAAHAAwAAAAhAA8AAAAKAAwAAAAhAA4AAAANAAwAAAAgABAAAAAHAAwAAAAgAA8AAAAKAAwAAAAgAA4AAAANAAwAAAAfABAAAAAHAAwAAAAfAA8AAAAKAAwAAAAfAA4AAAANAAwAAAAeABAAAAAHAAwAAAAeAA8AAAAKAAwAAAAeAA4AAAANAAwAAAAdABAAAAAHAAwAAAAdAA8AAAAKAAwAAAAdAA4AAAANAAwAAAAcABAAAAAHAAwAAAAcAA8AAAAKAAwAAAAcAA4AAAANAAwAAAAdAAkAAAAJAAwAAAAdAAgAAAAMAAwAAAAdAAcAAAAMAAwAAAAdAAYAAAAMAAwAAAAdAAUAAAAMAAwAAAAdAAQAAAAMAAwAAAAdAAMAAAAMAAwAAAAdAAIAAAAMAAwAAAAdAAEAAAAMAAwAAAAdAAAAAAAPAAwAAAAcAAkAAAAIAAwAAAAcAAgAAAALAAwAAAAcAAcAAAALAAwAAAAcAAYAAAALAAwAAAAcAAUAAAALAAwAAAAcAAQAAAALAAwAAAAcAAMAAAALAAwAAAAcAAIAAAALAAwAAAAcAAEAAAALAAwAAAAcAAAAAAAOAAwAAAAbABAAAAAHAAwAAAAbAA8AAAAKAAwAAAAbAA4AAAANAAwAAAAaABAAAAAHAAwAAAAaAA8AAAAKAAwAAAAaAA4AAAANAAwAAAAZABAAAAAHAAwAAAAZAA8AAAAKAAwAAAAZAA4AAAANAAwAAAAYABAAAAAHAAwAAAAYAA8AAAAKAAwAAAAYAA4AAAANAAwAAAAXABAAAAAHAAwAAAAXAA8AAAAKAAwAAAAXAA4AAAANAAwAAAAWABAAAAAHAAwAAAAWAA8AAAAKAAwAAAAWAA4AAAANAAwAAAAVABAAAAAHAAwAAAAVAA8AAAAKAAwAAAAVAA4AAAANAAwAAAAUABAAAAAHAAwAAAAUAA8AAAAKAAwAAAAUAA4AAAANAAwAAAATABAAAAAHAAwAAAATAA8AAAAKAAwAAAATAA4AAAANAAwAAAASABAAAAAHAAwAAAASAA8AAAAKAAwAAAASAA4AAAANAAwAAAARABAAAAAHAAwAAAARAA8AAAAKAAwAAAARAA4AAAANAAwAAAAQABAAAAAHAAwAAAAQAA8AAAALAAwAAAAQAA4AAAAOAAwAAAAPABAAAAAEAA0AAAAOABAAAAAEAA0AAAANABAAAAAEAA0AAAAMABAAAAAEAA0AAAALABAAAAAEAA0AAAAKABAAAAAEAA0AAAAJABAAAAAHAAwAAAAJAA8AAAAMAAwAAAAJAA4AAAAPAAwAAAAIABAAAAAHAAwAAAAIAA8AAAAKAAwAAAAIAA4AAAANAAwAAAAHABAAAAAHAAwAAAAHAA8AAAAKAAwAAAAHAA4AAAANAAwAAAAGABAAAAAHAAwAAAAGAA8AAAAKAAwAAAAGAA4AAAANAAwAAAAFABAAAAAHAAwAAAAFAA8AAAAKAAwAAAAFAA4AAAANAAwAAAAEABAAAAAHAAwAAAAEAA8AAAAKAAwAAAAEAA4AAAANAAwAAAADABAAAAAHAAwAAAADAA8AAAAKAAwAAAADAA4AAAANAAwAAAACABAAAAAHAAwAAAACAA8AAAAKAAwAAAACAA4AAAANAAwAAAABABAAAAAHAAwAAAABAA8AAAAKAAwAAAABAA4AAAANAAwAAAAAABAAAAAHAAwAAAAAAA8AAAAKAAwAAAAAAA4AAAANAAwAAAD//xAAAAAIAAwAAAD//w8AAAALAAwAAAD//w4AAAALAAwAAAD//w0AAAAOAA0AAAD//wwAAAAOAA0AAAD//wsAAAAOAA0AAAD//woAAAAOAA0AAAD//wkAAAAOAA0AAAD//wgAAAAOAA0AAAD//wcAAAAOAA0AAAD//wYAAAAOAA0AAAD//wUAAAAOAA0AAAD//wQAAAAOAA0AAAD//wMAAAAOAA0AAAD//wIAAAAOAA0AAAD//wEAAAAOAA0AAAD//wAAAAAPAA0AAAA=")
+tile_set = ExtResource("2_dserc")
 
-[node name="ParedeEsquerda" parent="Terreno" instance=ExtResource("2_bloco")]
-position = Vector2(-64, 0)
-tamanho_tiles = Vector2i(1, 17)
+[node name="Pecas" type="Node2D" parent="." unique_id=51785199]
 
-[node name="ChaoInicio" parent="Terreno" instance=ExtResource("2_bloco")]
-position = Vector2(0, 896)
-tamanho_tiles = Vector2i(10, 3)
-
-[node name="FundoLama" parent="Terreno" instance=ExtResource("2_bloco")]
-position = Vector2(640, 1024)
-tamanho_tiles = Vector2i(6, 1)
-
-[node name="ChaoDepoisLama" parent="Terreno" instance=ExtResource("2_bloco")]
-position = Vector2(1024, 896)
-tamanho_tiles = Vector2i(12, 3)
-
-[node name="ParedePortao" parent="Terreno" instance=ExtResource("2_bloco")]
-position = Vector2(1792, 0)
-tamanho_tiles = Vector2i(2, 10)
-
-[node name="ChaoPortaoTunel" parent="Terreno" instance=ExtResource("2_bloco")]
-position = Vector2(1792, 896)
-tamanho_tiles = Vector2i(16, 3)
-
-[node name="FundoPoco" parent="Terreno" instance=ExtResource("2_bloco")]
-position = Vector2(2816, 1088)
-tamanho_tiles = Vector2i(8, 1)
-
-[node name="ChaoDepoisPoco" parent="Terreno" instance=ExtResource("2_bloco")]
-position = Vector2(3328, 896)
-tamanho_tiles = Vector2i(20, 3)
-
-[node name="BeiradaAlta" parent="Terreno" instance=ExtResource("2_bloco")]
-position = Vector2(3712, 608)
-tamanho_tiles = Vector2i(3, 1)
-cor = Color(0.5, 0.38, 0.26, 1)
-
-[node name="ChaoDepoisPonte" parent="Terreno" instance=ExtResource("2_bloco")]
-position = Vector2(5056, 896)
-tamanho_tiles = Vector2i(4, 3)
-
-[node name="FundoBuraco" parent="Terreno" instance=ExtResource("2_bloco")]
-position = Vector2(5312, 1024)
-tamanho_tiles = Vector2i(4, 1)
-
-[node name="ChaoFinal" parent="Terreno" instance=ExtResource("2_bloco")]
-position = Vector2(5568, 896)
-tamanho_tiles = Vector2i(8, 3)
-
-[node name="ParedeDireita" parent="Terreno" instance=ExtResource("2_bloco")]
-position = Vector2(6080, 0)
-tamanho_tiles = Vector2i(1, 17)
-
-[node name="Pecas" type="Node2D" parent="."]
-
-[node name="Inicio" parent="Pecas" instance=ExtResource("6_ini")]
+[node name="Inicio" type="Node2D" parent="Pecas" unique_id=95653941 instance=ExtResource("6_ini")]
 position = Vector2(160, 896)
 
-[node name="Lama" parent="Pecas" instance=ExtResource("8_lama")]
+[node name="Lama" type="Area2D" parent="Pecas" unique_id=1529263287 instance=ExtResource("8_lama")]
+z_index = 5
 position = Vector2(640, 896)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
 tamanho_tiles = Vector2i(6, 2)
 
-[node name="PortaoFresta" parent="Pecas" instance=ExtResource("9_port")]
+[node name="PortaoFresta" type="AnimatableBody2D" parent="Pecas" unique_id=1451015286 instance=ExtResource("9_port")]
+z_index = -1
 position = Vector2(1792, 640)
+collision_mask = 0
 id = &"portao_fresta"
 tamanho_tiles = Vector2i(2, 3)
 
-[node name="BotaoFresta" parent="Pecas" instance=ExtResource("10_bot")]
+[node name="BotaoFresta" type="Area2D" parent="Pecas" unique_id=792227070 instance=ExtResource("10_bot")]
 position = Vector2(2016, 896)
+collision_layer = 0
+collision_mask = 22
+monitorable = false
 id = &"portao_fresta"
 
-[node name="MorroTunel" parent="Pecas" instance=ExtResource("11_tun")]
+[node name="MorroTunel" type="StaticBody2D" parent="Pecas" unique_id=708850215 instance=ExtResource("11_tun")]
 position = Vector2(2304, 704)
+collision_mask = 0
 comprimento_tiles = 6
 espessura_tiles = 2
 
-[node name="Tronco" parent="Pecas" instance=ExtResource("13_tronco")]
+[node name="Tronco" type="CharacterBody2D" parent="Pecas" unique_id=2023563016 instance=ExtResource("13_tronco")]
 position = Vector2(2736, 878)
+collision_layer = 16
+collision_mask = 81
+empurravel = true
+flutua = true
+altura = 36.0
+fracao_submersa = 0.45
 
-[node name="Poco" parent="Pecas" instance=ExtResource("12_agua")]
+[node name="Poco" type="Area2D" parent="Pecas" unique_id=1752149462 instance=ExtResource("12_agua")]
+z_index = 5
 position = Vector2(2816, 896)
+collision_layer = 32
+collision_mask = 22
+monitorable = false
 tamanho_tiles = Vector2i(8, 3)
 
-[node name="Caixa" parent="Pecas" instance=ExtResource("17_caixa")]
+[node name="Caixa" type="CharacterBody2D" parent="Pecas" unique_id=1378173480 instance=ExtResource("17_caixa")]
 position = Vector2(3392, 864)
+collision_layer = 16
+collision_mask = 81
+empurravel = true
+flutua = true
 
-[node name="Pedra" parent="Pecas" instance=ExtResource("14_pedra")]
+[node name="Pedra" type="CharacterBody2D" parent="Pecas" unique_id=574798995 instance=ExtResource("14_pedra")]
 position = Vector2(3600, 880)
+collision_layer = 16
+collision_mask = 81
+carregavel = true
+volta_ao_inicio_na_agua = true
+altura = 32.0
 
-[node name="BotaoAlto" parent="Pecas" instance=ExtResource("10_bot")]
+[node name="BotaoAlto" type="Area2D" parent="Pecas" unique_id=638198431 instance=ExtResource("10_bot")]
 position = Vector2(3808, 608)
+collision_layer = 0
+collision_mask = 22
+monitorable = false
 id = &"portao_alto"
 fica_apertado = true
 
-[node name="PortaoAlto" parent="Pecas" instance=ExtResource("9_port")]
+[node name="PortaoAlto" type="AnimatableBody2D" parent="Pecas" unique_id=1587452224 instance=ExtResource("9_port")]
+z_index = -1
 position = Vector2(4096, 448)
+collision_mask = 0
 id = &"portao_alto"
 tamanho_tiles = Vector2i(1, 7)
 
-[node name="Mato" parent="Pecas" instance=ExtResource("15_mato")]
+[node name="Mato" type="StaticBody2D" parent="Pecas" unique_id=1891462804 instance=ExtResource("15_mato")]
 position = Vector2(4352, 768)
+collision_mask = 0
 
-[node name="PonteLevadica" parent="Pecas" instance=ExtResource("16_corda")]
+[node name="PonteLevadica" type="Node2D" parent="Pecas" unique_id=117650957 instance=ExtResource("16_corda")]
 position = Vector2(4608, 896)
-modo = 1
 comprimento_tiles = 7
 
-[node name="PlataformaQueCai" parent="Pecas" instance=ExtResource("16_corda")]
+[node name="PlataformaQueCai" type="Node2D" parent="Pecas" unique_id=740086648 instance=ExtResource("16_corda")]
 position = Vector2(5248, 800)
 modo = 0
 comprimento_tiles = 3
 posicao_plataforma = Vector2(192, -60)
 
-[node name="Chegada" parent="Pecas" instance=ExtResource("7_che")]
+[node name="Chegada" type="Node2D" parent="Pecas" unique_id=1290306358 instance=ExtResource("7_che")]
+z_index = -1
 position = Vector2(5760, 704)
 
-[node name="Caboclo" parent="." instance=ExtResource("3_cab")]
+[node name="Caboclo" type="CharacterBody2D" parent="." unique_id=1262436761 instance=ExtResource("3_cab")]
 position = Vector2(160, 896)
+collision_layer = 2
+collision_mask = 3601
+floor_snap_length = 8.0
+velocidade_pulo = -1137.78
+gravidade_subida = 2528.4
+gravidade_queda = 3286.91
 
-[node name="Capivara" parent="." instance=ExtResource("4_capi")]
+[node name="Capivara" type="CharacterBody2D" parent="." unique_id=1999229315 instance=ExtResource("4_capi")]
 position = Vector2(288, 896)
+collision_layer = 4
+collision_mask = 1105
+floor_snap_length = 8.0
+prefixo = &"p2"
 
-[node name="CameraDupla" type="Camera2D" parent="."]
+[node name="CameraDupla" type="Camera2D" parent="." unique_id=2034278753]
 position = Vector2(960, 540)
 limit_left = 0
 limit_top = 0
@@ -165,13 +159,15 @@ limit_right = 6080
 limit_bottom = 1088
 script = ExtResource("5_cam")
 
-[node name="Ajuda" type="CanvasLayer" parent="."]
+[node name="Ajuda" type="CanvasLayer" parent="." unique_id=1722716020]
 
-[node name="Texto" type="Label" parent="Ajuda"]
+[node name="Texto" type="Label" parent="Ajuda" unique_id=238205626]
 offset_left = 24.0
 offset_top = 16.0
 offset_right = 1800.0
 offset_bottom = 120.0
-theme_override_colors/font_color = Color(0.12, 0.16, 0.2, 1)
 theme_override_font_sizes/font_size = 24
-text = "TESTE 02 (peças)   Caboclo: F pega/arremessa, G facão   Capivara: ↓ mergulha na água\nLama: caboclo só nas costas   Porteira: capivara passa pela fresta e segura o botão   Túnel   Poço: empurre o tronco\nPedra no botão alto   Mato + ponte levadiça (corte a corda)   Plataforma que cai no buraco   Chegada: os dois"
+theme_override_colors/font_color = Color(0.12, 0.16, 0.2, 1)
+text = "TESTE 02 (peças)   Caboclo: F pega/arremessa, G facão   Capivara: ↓ mergulha na água
+Lama: caboclo só nas costas   Porteira: capivara passa pela fresta e segura o botão   Túnel   Poço: empurre o tronco
+Pedra no botão alto   Mato + ponte levadiça (corte a corda)   Plataforma que cai no buraco   Chegada: os dois"

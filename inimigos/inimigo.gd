@@ -1,0 +1,88 @@
+class_name Inimigo
+extends CharacterBody2D
+## Base dos inimigos que andam ou voam (cobra, escorpião, carcará).
+##
+## Encostar = o personagem morre (área filha "Toque").
+## Morre com o facão do caboclo ou com a pedra arremessada.
+## Origem nos PÉS (carcará: no centro). `direcao` diz para onde está virado.
+##
+## Filhos esperados na cena: CollisionShape2D, "Visual" (Node2D com o desenho, é
+## espelhado ao virar) e "Toque" (Area2D, máscara caboclo + capivara + objetos).
+
+signal derrotado
+
+const TAMANHO_TILE := 64.0
+const CAMADA_MUNDO := 1
+
+## 1 = olhando para a direita, -1 = esquerda.
+@export_enum("Esquerda:-1", "Direita:1") var direcao: int = 1
+
+var vivo: bool = true
+
+@onready var visual: Node2D = get_node_or_null(^"Visual")
+@onready var toque: Area2D = get_node_or_null(^"Toque")
+
+
+func _ready() -> void:
+	add_to_group(&"inimigos")
+	if toque:
+		toque.body_entered.connect(_ao_tocar)
+	_virar(direcao)
+
+
+## Chamado pelo facão do caboclo.
+func receber_facao(_quem: Node) -> void:
+	derrotar()
+
+
+func derrotar() -> void:
+	if not vivo:
+		return
+	vivo = false
+	derrotado.emit()
+	set_physics_process(false)
+	collision_layer = 0
+	collision_mask = 0
+	if toque:
+		toque.set_deferred(&"monitoring", false)
+	var tween := create_tween()
+	tween.tween_property(self, "modulate:a", 0.0, 0.25)
+	tween.tween_callback(queue_free)
+
+
+func _ao_tocar(corpo: Node) -> void:
+	if not vivo:
+		return
+	if corpo is BaseJogador:
+		(corpo as BaseJogador).morrer()
+	elif corpo is ObjetoFisico and (corpo as ObjetoFisico).esta_arremessado():
+		derrotar()
+
+
+func _virar(nova: int) -> void:
+	direcao = 1 if nova >= 0 else -1
+	if visual:
+		visual.scale.x = direcao
+
+
+## Personagens vivos, para os sentidos dos inimigos.
+func _jogadores_vivos() -> Array[BaseJogador]:
+	var lista: Array[BaseJogador] = []
+	for no in get_tree().get_nodes_in_group(&"jogadores"):
+		var j := no as BaseJogador
+		if j and j.esta_vivo():
+			lista.append(j)
+	return lista
+
+
+## Linha de visão livre (só o mundo bloqueia) de `de` até `ate`, em coordenadas globais.
+func _enxerga(de: Vector2, ate: Vector2) -> bool:
+	var consulta := PhysicsRayQueryParameters2D.create(de, ate, CAMADA_MUNDO, [get_rid()])
+	return get_world_2d().direct_space_state.intersect_ray(consulta).is_empty()
+
+
+## Para patrulha: tem chão um pouco à frente?
+func _tem_chao_a_frente(distancia_frente: float) -> bool:
+	var de := global_position + Vector2(direcao * distancia_frente, -8.0)
+	var consulta := PhysicsRayQueryParameters2D.create(de, de + Vector2(0, 40), CAMADA_MUNDO, [get_rid()])
+	return not get_world_2d().direct_space_state.intersect_ray(consulta).is_empty()

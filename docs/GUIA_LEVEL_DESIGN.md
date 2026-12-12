@@ -19,11 +19,13 @@ Como montar uma fase com as peças prontas. Tudo é arrastar a cena de `res://pe
 | Túnel | não cabe | passa |
 | Empurrar caixa/tronco | não | sim (3 tiles/s) |
 | Arremesso (pedra ou capivara) | 6 tiles no chão, ~8 no topo do pulo | — |
+| Mata inimigo | facão (G) e pedra arremessada | não mata |
 
 ## Montando uma fase
 
 1. Crie a cena com raiz `Node2D` e script `res://fases/fase.gd` (copie `fases/teste_02.tscn` para começar).
-2. Terreno: `pecas/bloco_terreno.tscn` (mude `tamanho_tiles`).
+2. Terreno: o nó **Terreno** é um `TileMapLayer` com o tileset `arte/tilesets/terreno_areia.tres` (areia do pack Kenney, com colisão). Para pintar: selecione o nó, abra o painel **TileMap** embaixo, aba **Terrenos**, escolha **Areia** e pinte (a ferramenta de retângulo é a mais rápida). Bordas e cantos se ajustam sozinhos. Botão direito apaga.
+   - `pecas/bloco_terreno.tscn` ainda existe para rascunho rápido, mas a fase final deve usar o TileMap.
 3. Coloque `pecas/inicio.tscn` no começo. Mova os marcadores **Caboclo** e **Capivara** (são os pés de cada um).
 4. Coloque `pecas/chegada.tscn` no fim. A fase só termina com **os dois** dentro.
 5. Ponha as instâncias de `caboclo.tscn`, `capivara.tscn` e uma `Camera2D` com `camera/camera_dupla.gd`. Ajuste `limit_right` da câmera para o fim da fase.
@@ -45,9 +47,27 @@ Como montar uma fase com as peças prontas. Tudo é arrastar a cena de `res://pe
 | `mato.tscn` | Barreira que o facão corta | `tamanho_tiles` |
 | `inicio.tscn` / `chegada.tscn` | Ponto A e ponto B | `chegada`: `tamanho_tiles` |
 
+## Inimigos e perigos (`res://inimigos/`)
+
+Encostar em qualquer um = morte e a fase reinicia. Pular na cabeça **não** mata. Inimigos andam pelo chão e viram na parede e na beira da plataforma: use degraus de 1 tile para prender a patrulha num trecho.
+
+| Inimigo | Comportamento | Morre com | Parâmetros |
+|---|---|---|---|
+| `escorpiao/escorpiao.tscn` | Vai e volta devagar (1,5 tiles/s). Baixinho: cabe no túnel (perigo para a capivara) | facão, pedra | `direcao`, `velocidade_patrulha` |
+| `cobra/cobra.tscn` | Patrulha a 4 tiles/s. Vê um personagem até 5 tiles **à frente** (não vê atrás nem atrás de parede), para, prepara o bote por 2 s e pula até onde ele está nesse momento (no máximo 5 tiles). Quem sai do lugar escapa | facão, pedra | `direcao`, `visao_tiles`, `tempo_preparo`, `bote_max_tiles`, `bote_altura_tiles` |
+| `carcara/carcara.tscn` | Paira parado. Quando alguém passa embaixo (2 tiles para cada lado, até 8 abaixo), trava a mira e mergulha reto; depois volta. Quem anda escapa | facão, pedra | `faixa_tiles`, `alcance_baixo_tiles`, `velocidade_mergulho`, `recarga`. Origem no centro do pássaro |
+| `cacto/cacto_obstaculo.tscn` | Parado. Não morre | nada | `tamanho_tiles` |
+| `cacto/cacto_atirador.tscn` | Dispara espinhos de tempos em tempos. Espinhos param na parede e em **objetos** (uma caixa na frente protege) | facão, pedra | `altura_tiles`, `atira_esquerda/direita/cima`, `intervalo`, `atraso_inicial` (para dessincronizar), `alcance_tiles`, `altura_tiro` (40 acerta os dois; acima de 70 só o caboclo) |
+
+O caboclo alcança com o facão 1 tile à frente, do pé até acima da cabeça.
+
 Uma porteira pode ter vários botões com o mesmo `id`: ela abre se qualquer um estiver apertado.
 
 ## Ideias de puzzle com as peças
+
+- **Escorpião no túnel**: a capivara precisa esperar ele sair, ou o caboclo mata na boca do túnel.
+- **Caixa como escudo**: a capivara empurra a caixa na frente do cacto atirador.
+- **Pedra no inimigo**: o caboclo mata de longe o carcará ou a cobra arremessando a pedra.
 
 - **Lama**: o caboclo só atravessa nas costas da capivara.
 - **Porteira com fresta**: deixe 1 tile livre embaixo da porteira. A capivara passa e segura o botão do outro lado.
@@ -55,7 +75,17 @@ Uma porteira pode ter vários botões com o mesmo `id`: ela abre se qualquer um 
 - **Botão alto**: o caboclo arremessa a pedra (ou a capivara) num botão que nenhum dos dois alcança.
 - **Montado com pedra**: a capivara trava se o caboclo estiver segurando algo — obriga a soltar antes de andar.
 
+## Fases de teste
+
+| Fase | O que ensina |
+|---|---|
+| `fases/teste_01.tscn` | Andar, pulo alto x baixo, buraco, montar nas costas, chegada |
+| `fases/teste_02.tscn` | Lama, porteira com fresta, túnel, água e tronco, pedra no botão alto, mato, ponte levadiça, plataforma que cai |
+| `fases/teste_03.tscn` | Escorpião, escorpião no túnel, cobra, carcará, cacto obstáculo, cacto atirador com caixa |
+
 ## Testar
 
 - Abra a fase e aperte F6. R reinicia.
 - Teste automático das peças: `Godot_v4.7.2-stable_win64_console.exe --headless --path . res://testes/teste_parte_b.tscn` (sai com 0 se tudo passou).
+- Inimigos: `res://testes/teste_parte_c.tscn`.
+- Toda fase da lista do GameManager abre, começa com os dois no chão e ninguém morre parado: `res://testes/teste_fases.tscn`. Rode depois de criar ou mexer numa fase.

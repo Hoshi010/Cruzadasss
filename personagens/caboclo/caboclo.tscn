@@ -10,7 +10,7 @@ height = 124.0
 size = Vector2(72, 170)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_facao"]
-size = Vector2(84, 72)
+size = Vector2(84, 112)
 
 [node name="Caboclo" type="CharacterBody2D"]
 collision_layer = 2
@@ -73,5 +73,5 @@ collision_mask = 9
 monitorable = false
 
 [node name="Colisao" type="CollisionShape2D" parent="Facao"]
-position = Vector2(0, -72)
+position = Vector2(0, -60)
 shape = SubResource("RectangleShape2D_facao")

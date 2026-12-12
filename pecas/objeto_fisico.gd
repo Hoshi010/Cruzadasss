@@ -34,6 +34,10 @@ var _mascara_original: int
 var _empurrado_neste_tick: bool = false
 ## Logo depois de lançado, is_on_floor() ainda é o de antes de ser pego: ignora até mover.
 var _acabou_de_ser_lancado: bool = false
+## Arremessado e ainda no ar: mata inimigo que acertar.
+var _voando: bool = false
+## Ticks desde que pousou: o tick do pouso ainda conta como acerto (as áreas avisam depois).
+var _ticks_desde_pouso: int = 99
 
 
 func _ready() -> void:
@@ -63,6 +67,10 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0.0, atrito * delta)
 	_empurrado_neste_tick = false
 	move_and_slide()
+	_ticks_desde_pouso += 1
+	if _voando and not _acabou_de_ser_lancado and (is_on_floor() or _na_agua != null):
+		_voando = false
+		_ticks_desde_pouso = 0
 	_acabou_de_ser_lancado = false
 
 
@@ -82,6 +90,8 @@ func pode_ser_pego(_quem: Node) -> bool:
 
 func ser_pego(quem: Node2D) -> void:
 	carregado_por = quem
+	_voando = false
+	_ticks_desde_pouso = 99
 	velocity = Vector2.ZERO
 	collision_layer = 0
 	collision_mask = 0
@@ -98,6 +108,12 @@ func ser_lancado(velocidade: Vector2) -> void:
 	collision_mask = _mascara_original
 	velocity = velocidade
 	_acabou_de_ser_lancado = true
+	_voando = true
+
+
+## Verdadeiro do arremesso até tocar o chão ou a água.
+func esta_arremessado() -> bool:
+	return _voando or _ticks_desde_pouso <= 2
 
 
 # --- Água -------------------------------------------------------------------
@@ -116,6 +132,8 @@ func sair_agua(agua: AguaFunda) -> void:
 
 
 func _voltar_ao_inicio() -> void:
+	_voando = false
+	_ticks_desde_pouso = 99
 	global_position = _posicao_inicial
 	velocity = Vector2.ZERO
 	_na_agua = null
