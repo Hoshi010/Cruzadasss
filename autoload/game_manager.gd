@@ -5,7 +5,8 @@ extends Node
 ## - Qualquer morte reinicia a FASE INTEIRA (decisão da equipe).
 ## - Os dois chegaram ao ponto B -> próxima fase.
 ## - Depois da última fase -> tela de fim (o final ainda vai ser decidido).
-## - R reinicia a fase; Esc pausa.
+## - R reinicia a fase; Esc (ou Start) abre o menu de pausa.
+## - Mostra "Fase X" quando a fase começa.
 
 ## Ordem das fases. O level designer adiciona as fases dele aqui.
 var fases: Array[String] = [
@@ -17,19 +18,31 @@ var fases: Array[String] = [
 ## Tela mostrada depois da última fase (placeholder até a equipe decidir o final).
 var cena_fim: String = "res://ui/fim_placeholder.tscn"
 
+## Menu inicial (Jogar, Controles, Créditos, Sair).
+var cena_menu: String = "res://ui/menu_principal.tscn"
+
 ## Tempo entre a morte e o reinício, para o jogador ver o que aconteceu.
 var espera_apos_morte: float = 1.0
 
 ## Duração de cada metade do fade (escurecer / clarear).
 var duracao_fade: float = 0.25
 
+const CENA_PAUSA := preload("res://ui/menu_pausa.tscn")
+const CENA_TITULO := preload("res://ui/titulo_fase.tscn")
+
 var indice_atual: int = 0
 var _trocando_cena: bool = false
 var _fade: ColorRect
+var _pausa: MenuPausa
+var _titulo: TituloFase
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_titulo = CENA_TITULO.instantiate()
+	_camada(80).add_child(_titulo)
+	_pausa = CENA_PAUSA.instantiate()
+	_camada(90).add_child(_pausa)
 	_criar_fade()
 	Eventos.jogador_morreu.connect(_ao_jogador_morrer)
 	Eventos.fase_concluida.connect(_ao_concluir_fase)
@@ -40,11 +53,37 @@ func _ready() -> void:
 
 
 func _unhandled_input(evento: InputEvent) -> void:
-	if evento.is_action_pressed(&"reiniciar") and not get_tree().paused:
-		reiniciar_fase()
-	elif evento.is_action_pressed(&"pausar"):
-		# Pause simples por enquanto; o menu de pausa entra na seção 2.8 do plano.
-		get_tree().paused = not get_tree().paused
+	if evento.is_action_pressed(&"pausar"):
+		if get_tree().paused:
+			if not _pausa.voltar():
+				continuar()
+		elif _na_fase() and not _trocando_cena:
+			pausar()
+		elif _no_fim():
+			ir_para_menu()
+		else:
+			return
+		get_viewport().set_input_as_handled()
+	elif evento.is_action_pressed(&"reiniciar") and not get_tree().paused:
+		if _na_fase() or _no_fim():
+			reiniciar_fase()
+			get_viewport().set_input_as_handled()
+
+
+func pausar() -> void:
+	get_tree().paused = true
+	_titulo.esconder()  # "Fase X" não fica atrás do menu
+	_pausa.abrir()
+
+
+func continuar() -> void:
+	_pausa.fechar()
+	get_tree().paused = false
+
+
+func ir_para_menu() -> void:
+	indice_atual = 0
+	_trocar_cena(cena_menu)
 
 
 func carregar_fase(indice: int) -> void:
@@ -77,6 +116,15 @@ func _ao_concluir_fase() -> void:
 	proxima_fase()
 
 
+func _na_fase() -> bool:
+	return get_tree().current_scene is Fase
+
+
+func _no_fim() -> bool:
+	var cena := get_tree().current_scene
+	return cena != null and cena.scene_file_path == cena_fim
+
+
 func _trocar_cena(caminho: String, indice: int = -1) -> void:
 	if _trocando_cena:
 		return
@@ -85,25 +133,32 @@ func _trocar_cena(caminho: String, indice: int = -1) -> void:
 		return
 	_trocando_cena = true
 	await _animar_fade(1.0)
+	_pausa.fechar()
 	get_tree().paused = false
 	get_tree().change_scene_to_file(caminho)
 	await get_tree().scene_changed
 	_trocando_cena = false
 	if indice >= 0:
 		Eventos.fase_iniciada.emit(indice)
+		var fase := get_tree().current_scene as Fase
+		_titulo.mostrar(indice + 1, fase.nome if fase else "")
 	await _animar_fade(0.0)
 
 
-func _criar_fade() -> void:
+func _camada(nivel: int) -> CanvasLayer:
 	var camada := CanvasLayer.new()
-	camada.layer = 100  # acima de tudo
+	camada.layer = nivel
 	add_child(camada)
+	return camada
+
+
+func _criar_fade() -> void:
 	_fade = ColorRect.new()
 	_fade.color = Color.BLACK
 	_fade.modulate.a = 0.0
 	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	camada.add_child(_fade)
+	_camada(100).add_child(_fade)  # acima de tudo
 
 
 func _animar_fade(alvo: float) -> void:

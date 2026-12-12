@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://ui/titulo_fase.gd" id="1_titulo"]
+[ext_resource type="Theme" path="res://ui/tema.tres" id="2_tema"]
+
+[node name="TituloFase" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("2_tema")
+script = ExtResource("1_titulo")
+
+[node name="Coluna" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 260.0
+offset_bottom = 460.0
+grow_horizontal = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Numero" type="Label" parent="Coluna"]
+layout_mode = 2
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 96
+text = "Fase 1"
+horizontal_alignment = 1
+
+[node name="Nome" type="Label" parent="Coluna"]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 48
+horizontal_alignment = 1

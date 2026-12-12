@@ -94,4 +94,7 @@ Feitas na branch `melhorias` para a equipe revisar. Tudo segue o plano ou corrig
 |---|---|---|---|
 | Controle (gamepad) | Controle 1 = caboclo, controle 2 = capivara. Direcional ou alavanca esquerda andam, A pula, B pega/arremessa (P1) ou ação (P2), X facão, Start pausa, Back reinicia | Plano 2.9 ("suporte opcional a 2 controles"); botões no padrão de plataforma | playtest com controle |
 | Proporção da tela | `stretch/aspect = keep_height`: a altura do mundo é sempre 1080 px; telas mais largas mostram mais para os lados, mais estreitas mostram menos | Decisão técnica: com `expand`, janela alta mostrava uma faixa vazia embaixo do chão | fase alta precisar de mais espaço vertical |
+| Menus | Menu inicial (Jogar, Controles, Créditos, Sair), pausa (Continuar, Reiniciar, Controles, Menu inicial), "Fase X" ao começar a fase, Esc no fim volta ao menu | Plano 2.8; Créditos e Controles na pausa foram acrescentados por serem úteis na jam (fáceis de tirar) | equipe revisar os textos |
+| Fundo do menu | O cenário de manhã com a câmera passeando devagar | Reaproveita o cenário, sem arte nova | artista entregar uma tela de título |
+| Tabela de controles | Gerada do Input Map | Decisão técnica: não fica desatualizada se alguém trocar uma tecla | — |
 

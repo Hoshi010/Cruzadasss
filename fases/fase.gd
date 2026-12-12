@@ -6,6 +6,9 @@ extends Node2D
 ## O level designer: crie a fase como Node2D com este script, coloque
 ## Caboclo, Capivara, CameraDupla e o terreno dentro.
 
+## Nome que aparece embaixo de "Fase X" quando a fase começa (vazio = só o número).
+@export var nome: String = ""
+
 ## Altura (y, em px) abaixo da qual o personagem morre de queda.
 @export var limite_queda_y: float = 1600.0
 

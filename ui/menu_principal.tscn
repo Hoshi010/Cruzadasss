@@ -1,0 +1,155 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui/menu_principal.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://cenario/cenario.tscn" id="2_cenario"]
+[ext_resource type="Theme" path="res://ui/tema.tres" id="3_tema"]
+
+[node name="MenuPrincipal" type="Node2D"]
+script = ExtResource("1_menu")
+
+[node name="Cenario" parent="." instance=ExtResource("2_cenario")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(960, 540)
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="Tela" type="Control" parent="Interface"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_tema")
+
+[node name="Menu" type="VBoxContainer" parent="Interface/Tela"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 120.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Titulo" type="Label" parent="Interface/Tela/Menu"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.52, 1)
+theme_override_colors/font_outline_color = Color(0.3, 0.14, 0.05, 1)
+theme_override_colors/font_shadow_color = Color(0.1, 0.05, 0.02, 0.6)
+theme_override_constants/shadow_offset_x = 6
+theme_override_constants/shadow_offset_y = 8
+theme_override_constants/outline_size = 24
+theme_override_font_sizes/font_size = 150
+text = "CapyQuest"
+horizontal_alignment = 1
+
+[node name="Espaco" type="Control" parent="Interface/Tela/Menu"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Botoes" type="VBoxContainer" parent="Interface/Tela/Menu"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Jogar" type="Button" parent="Interface/Tela/Menu/Botoes"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "Jogar"
+
+[node name="Controles" type="Button" parent="Interface/Tela/Menu/Botoes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Controles"
+
+[node name="Creditos" type="Button" parent="Interface/Tela/Menu/Botoes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Créditos"
+
+[node name="Sair" type="Button" parent="Interface/Tela/Menu/Botoes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Sair"
+
+[node name="Dica" type="Label" parent="Interface/Tela"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -70.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 26
+text = "Setas ou direcional escolhem   ·   Enter ou A confirmam"
+horizontal_alignment = 1
+
+[node name="Centro" type="CenterContainer" parent="Interface/Tela"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PainelControles" type="PanelContainer" parent="Interface/Tela/Centro"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Coluna" type="VBoxContainer" parent="Interface/Tela/Centro/PainelControles"]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="Interface/Tela/Centro/PainelControles/Coluna"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Controles"
+horizontal_alignment = 1
+
+[node name="GradeControles" type="GridContainer" parent="Interface/Tela/Centro/PainelControles/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 3
+
+[node name="VoltarControles" type="Button" parent="Interface/Tela/Centro/PainelControles/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Voltar"
+
+[node name="PainelCreditos" type="PanelContainer" parent="Interface/Tela/Centro"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(900, 0)
+layout_mode = 2
+
+[node name="Coluna" type="VBoxContainer" parent="Interface/Tela/Centro/PainelCreditos"]
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="Interface/Tela/Centro/PainelCreditos/Coluna"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Créditos"
+horizontal_alignment = 1
+
+[node name="Texto" type="Label" parent="Interface/Tela/Centro/PainelCreditos/Coluna"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Feito para a Piauí Indie Game Jam
+
+Equipe: (a preencher)
+
+Terreno provisório: New Platformer Pack, de Kenney (kenney.nl), CC0"
+horizontal_alignment = 1
+
+[node name="VoltarCreditos" type="Button" parent="Interface/Tela/Centro/PainelCreditos/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Voltar"

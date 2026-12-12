@@ -31,6 +31,6 @@ theme_override_colors/font_color = Color(0.98, 0.84, 0.6, 1)
 theme_override_font_sizes/font_size = 56
 text = "Fim — a definir
 
-R para jogar de novo"
+R para jogar de novo   ·   Esc volta ao menu"
 horizontal_alignment = 1
 vertical_alignment = 1

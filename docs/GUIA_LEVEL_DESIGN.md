@@ -31,6 +31,8 @@ Como montar uma fase com as peças prontas. Tudo é arrastar a cena de `res://pe
 4. Coloque `pecas/chegada.tscn` no fim. A fase só termina com **os dois** dentro.
 5. Ponha as instâncias de `caboclo.tscn`, `capivara.tscn` e uma `Camera2D` com `camera/camera_dupla.gd`. Ajuste `limit_right` da câmera para o fim da fase.
 6. Adicione a fase na lista `fases` de `autoload/game_manager.gd`, na ordem.
+7. (Opcional) Preencha `nome` no Inspector da raiz: aparece embaixo de "Fase X" quando a fase começa.
+8. Arraste `cenario/cenario.tscn` para dentro e escolha o horário (veja "Cenário" abaixo).
 
 ## Peças
 
@@ -118,9 +120,14 @@ Ao morrer, o personagem pisca e some numa fumaça (`efeitos/fumaca.gd`); a fase 
 | `fases/teste_02.tscn` | Lama, porteira com fresta, túnel, água e tronco, pedra no botão alto, mato, ponte levadiça, plataforma que cai |
 | `fases/teste_03.tscn` | Escorpião, escorpião no túnel, cobra, carcará, cacto obstáculo, cacto atirador com caixa |
 
+## Menus
+
+O jogo abre no menu inicial (`ui/menu_principal.tscn`): Jogar, Controles, Créditos e Sair (Sair some na versão Web). Esc ou Start abre a pausa: Continuar, Reiniciar a fase, Controles e Menu inicial. A tabela de controles sai do Input Map: trocou uma tecla em Projeto > Configurações > Mapa de Entrada, a tabela já mostra a nova. O texto dos créditos fica no nó `PainelCreditos/Coluna/Texto` do menu inicial. Cores e bordas dos botões ficam em `ui/tema.tres`.
+
 ## Testar
 
 - Abra a fase e aperte F6. R reinicia.
 - Teste automático das peças: `Godot_v4.7.2-stable_win64_console.exe --headless --path . res://testes/teste_parte_b.tscn` (sai com 0 se tudo passou).
 - Inimigos: `res://testes/teste_parte_c.tscn`.
 - Toda fase da lista do GameManager abre, começa com os dois no chão e ninguém morre parado: `res://testes/teste_fases.tscn`. Rode depois de criar ou mexer numa fase.
+- Menus e pausa: `res://testes/teste_menus.tscn`. Controles: `res://testes/teste_controles.tscn`. Cenário: `res://testes/teste_cenario.tscn`.
