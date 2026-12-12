@@ -58,6 +58,7 @@ var _mascara_original: int
 
 func _ready() -> void:
 	super()
+	som_pulo = &"pulo_capivara"
 	add_to_group(&"capivara")
 	add_to_group(&"carregavel")
 	costas.add_to_group(&"costas")
@@ -136,6 +137,7 @@ func _nadar(delta: float) -> void:
 	elif controle_ativo and Input.is_action_just_pressed(_acao_cima) \
 			and global_position.y <= altura_boia + 12.0:
 		velocity.y = velocidade_pulo  # sai da água
+		Audio.tocar_sfx(som_pulo)
 	elif mergulhando:
 		velocity.y = move_toward(velocity.y, velocidade_mergulho, 1500.0 * delta)
 	elif velocity.y >= 0.0 or global_position.y > altura_boia:

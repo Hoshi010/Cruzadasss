@@ -71,6 +71,8 @@ var direcao_olhar: int = 1
 var puxo_x: float = 0.0
 ## Desligue para cutscenes, arremesso, montaria etc.
 var controle_ativo: bool = true
+## Efeito sonoro do pulo (nome registrado no Audio).
+var som_pulo: StringName = &"pulo"
 
 var _tick: int = 0
 ## Velocidade horizontal logo antes do move_and_slide (sem o puxo). Útil para quem empurra.
@@ -178,6 +180,7 @@ func _tentar_pular(segurando_pulo: bool) -> void:
 		_ultimo_tick_chao = NUNCA
 		if not segurando_pulo:
 			velocity.y *= corte_pulo  # apertou e soltou antes de pousar: pulo curto
+		Audio.tocar_sfx(som_pulo)
 		_ao_pular()
 	elif controle_ativo and Input.is_action_just_released(_acao_cima) and velocity.y < 0.0:
 		velocity.y *= corte_pulo
@@ -238,6 +241,7 @@ func morrer() -> void:
 	collision_layer = 0  # morto não segura nem empurra ninguém
 	_acao_tocando = false
 	Animacao.tocar(animacao, ESTADO_MORTO)
+	Audio.tocar_sfx(&"morte", 0.0)
 	morreu.emit()
 	Eventos.jogador_morreu.emit(self)
 	_animar_morte()

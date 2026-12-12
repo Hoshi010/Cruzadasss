@@ -97,4 +97,5 @@ Feitas na branch `melhorias` para a equipe revisar. Tudo segue o plano ou corrig
 | Menus | Menu inicial (Jogar, Controles, Créditos, Sair), pausa (Continuar, Reiniciar, Controles, Menu inicial), "Fase X" ao começar a fase, Esc no fim volta ao menu | Plano 2.8; Créditos e Controles na pausa foram acrescentados por serem úteis na jam (fáceis de tirar) | equipe revisar os textos |
 | Fundo do menu | O cenário de manhã com a câmera passeando devagar | Reaproveita o cenário, sem arte nova | artista entregar uma tela de título |
 | Tabela de controles | Gerada do Input Map | Decisão técnica: não fica desatualizada se alguém trocar uma tecla | — |
+| Sons | Efeitos provisórios gerados em código (pulo, morte, facão, arremesso, pegar, golpe, espinho, água, botão, porteira, chegada, menus); sem música | O jogo estava mudo; não precisa baixar nada. Música fica para a equipe | sons da equipe ou de pacote CC0 chegarem |
 

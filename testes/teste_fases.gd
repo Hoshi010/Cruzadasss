@@ -15,6 +15,9 @@ func _ready() -> void:
 	for caminho in GameManager.fases:
 		await _testar(caminho)
 	print("\n%s (%d falha(s))" % ["TUDO OK" if _falhas == 0 else "FALHOU", _falhas])
+	# Som tocando na hora de fechar deixa aviso de vazamento: para tudo e espera um pouco.
+	Audio.parar_tudo()
+	await get_tree().create_timer(0.1, true).timeout
 	get_tree().quit(1 if _falhas > 0 else 0)
 
 

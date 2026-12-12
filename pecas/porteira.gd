@@ -75,6 +75,7 @@ func _esmagar() -> void:
 
 
 func _mover() -> void:
+	Audio.tocar_sfx(&"porteira")
 	if _tween:
 		_tween.kill()
 	var alvo := _posicao_fechada

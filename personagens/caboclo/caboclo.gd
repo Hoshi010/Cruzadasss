@@ -141,6 +141,7 @@ func _tentar_pegar() -> void:
 			menor_distancia = distancia
 			melhor = corpo
 	if melhor != null:
+		Audio.tocar_sfx(&"pegar")
 		segurando = melhor
 		melhor.ser_pego(self)
 		_posicionar_carga()
@@ -148,6 +149,7 @@ func _tentar_pegar() -> void:
 
 func _arremessar() -> void:
 	tocar_acao(&"arremesso")
+	Audio.tocar_sfx(&"arremesso")
 	var velocidade := velocidade_arremesso
 	velocidade.x *= direcao_olhar
 	if not is_on_floor():
@@ -168,6 +170,7 @@ func _golpear() -> void:
 	if _tick < _tick_proximo_golpe:
 		return
 	tocar_acao(&"facao")
+	Audio.tocar_sfx(&"facao", 0.12)
 	var taxa := float(Engine.physics_ticks_per_second)
 	_tick_fim_golpe = _tick + roundi(duracao_golpe * taxa)
 	_tick_proximo_golpe = _tick + roundi(recarga_golpe * taxa)

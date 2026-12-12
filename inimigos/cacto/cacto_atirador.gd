@@ -60,6 +60,8 @@ func _disparar() -> void:
 		direcoes.append(Vector2.RIGHT)
 	if atira_cima:
 		direcoes.append(Vector2.UP)
+	if not direcoes.is_empty():
+		Audio.tocar_sfx(&"espinho")
 	for d in direcoes:
 		var e := CENA_ESPINHO.instantiate() as Espinho
 		e.velocidade = d * velocidade_espinho
@@ -77,6 +79,7 @@ func derrotar() -> void:
 		return
 	vivo = false
 	derrotado.emit()
+	Audio.tocar_sfx(&"golpe")
 	collision_layer = 0
 	_toque.set_deferred(&"monitoring", false)
 	var tween := create_tween()

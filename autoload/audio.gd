@@ -5,8 +5,8 @@ extends Node
 ##   Audio.registrar_sfx(&"pulo", preload("res://audio/terceiros/pulo.ogg"))
 ##   Audio.tocar_sfx(&"pulo")
 ##   Audio.tocar_musica(preload("res://audio/equipe/tema.ogg"))
-## Sons ainda não registrados são ignorados em silêncio (só um aviso no console),
-## para o protótipo rodar antes de os sons existirem.
+## Sons ainda não registrados são ignorados em silêncio (só um aviso no console).
+## Enquanto os sons de verdade não chegam, audio/sons_provisorios.gd gera sons simples em código.
 
 const BARRAMENTO_MUSICA := &"Musica"
 const BARRAMENTO_SFX := &"SFX"
@@ -34,6 +34,9 @@ func _ready() -> void:
 		voz.bus = BARRAMENTO_SFX
 		add_child(voz)
 		_vozes.append(voz)
+
+	SonsProvisorios.registrar_todos()
+	Eventos.fase_concluida.connect(tocar_sfx.bind(&"chegada", 0.0))
 
 
 func registrar_sfx(nome: StringName, som: AudioStream) -> void:
@@ -76,3 +79,11 @@ func _garantir_barramento(nome: StringName) -> void:
 	var i := AudioServer.bus_count - 1
 	AudioServer.set_bus_name(i, nome)
 	AudioServer.set_bus_send(i, &"Master")
+
+
+
+## Para todos os efeitos e a música.
+func parar_tudo() -> void:
+	for voz in _vozes:
+		voz.stop()
+	_musica.stop()

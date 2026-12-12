@@ -44,6 +44,7 @@ func derrotar() -> void:
 		return
 	vivo = false
 	derrotado.emit()
+	Audio.tocar_sfx(&"golpe")
 	set_physics_process(false)
 	collision_layer = 0
 	collision_mask = 0

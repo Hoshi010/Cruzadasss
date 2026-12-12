@@ -23,6 +23,7 @@ func _ready() -> void:
 		voltar.pressed.connect(_fechar)
 	Controles.preencher(%GradeControles)
 	%Jogar.grab_focus()
+	SonsUI.ligar(self)  # depois do foco inicial, para não soar ao abrir
 
 
 func _process(delta: float) -> void:

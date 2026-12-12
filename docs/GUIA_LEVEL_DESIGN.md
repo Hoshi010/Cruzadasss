@@ -124,6 +124,10 @@ Ao morrer, o personagem pisca e some numa fumaça (`efeitos/fumaca.gd`); a fase 
 
 O jogo abre no menu inicial (`ui/menu_principal.tscn`): Jogar, Controles, Créditos e Sair (Sair some na versão Web). Esc ou Start abre a pausa: Continuar, Reiniciar a fase, Controles e Menu inicial. A tabela de controles sai do Input Map: trocou uma tecla em Projeto > Configurações > Mapa de Entrada, a tabela já mostra a nova. O texto dos créditos fica no nó `PainelCreditos/Coluna/Texto` do menu inicial. Cores e bordas dos botões ficam em `ui/tema.tres`.
 
+## Sons
+
+Os sons de agora são provisórios, gerados em código (`audio/sons_provisorios.gd`), sem arquivo nenhum. Cada som tem um nome (`pulo`, `facao`, `agua`, `porteira`...; a lista está no topo do arquivo). Para trocar por um som de verdade, mude a linha do nome em `registrar_todos()` para `Audio.registrar_sfx(&"pulo", preload("res://audio/equipe/pulo.ogg"))`. Quem toca cada som não muda. O teste `res://testes/teste_sons.tscn` avisa se algum som tocado pelo código ficou sem registro.
+
 ## Testar
 
 - Abra a fase e aperte F6. R reinicia.

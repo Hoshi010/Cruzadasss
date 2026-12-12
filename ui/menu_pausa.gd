@@ -16,6 +16,7 @@ func _ready() -> void:
 	%Voltar.pressed.connect(_mostrar_controles.bind(false))
 	%Menu.pressed.connect(GameManager.ir_para_menu)
 	Controles.preencher(%GradeControles)
+	SonsUI.ligar(self)
 
 
 func abrir() -> void:
