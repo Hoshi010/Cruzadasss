@@ -19,6 +19,7 @@ var _botao_que_abriu: Button
 
 func _ready() -> void:
 	get_tree().paused = false
+	Audio.tocar_musica_nome(&"menu")
 	add_child(PosProcesso.new())
 	%Jogar.pressed.connect(GameManager.carregar_fase.bind(0))
 	%Configuracoes.pressed.connect(_abrir.bind(%PainelConfiguracoes, %Configuracoes))

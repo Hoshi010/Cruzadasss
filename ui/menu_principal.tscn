@@ -260,11 +260,14 @@ theme_override_constants/separation = 30
 [node name="Texto" type="Label" parent="Interface/Tela/Centro/PainelCreditos/Placa/Coluna"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 30
-text = "Feito para a Piauí Indie Game Jam
-Equipe: (a preencher)
+text = "Piauí Indie Game Jam
 
-Terreno provisório: New Platformer Pack, de Kenney (kenney.nl), CC0
-Letra dos menus: Gochi Hand, de Juan Pablo del Peral, SIL OFL 1.1"
+Colossos125 — Dev
+Tupinambá Melo — Level Designer
+Jarvis (João Francisco) — Arte
+
+Letra dos menus: Gochi Hand, de Juan Pablo del Peral (SIL OFL 1.1)
+Tileset, música e sons: originais do projeto"
 horizontal_alignment = 1
 
 [node name="VoltarCreditos" type="Button" parent="Interface/Tela/Centro/PainelCreditos/Placa/Coluna"]

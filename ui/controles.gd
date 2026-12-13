@@ -75,6 +75,34 @@ static func nome_tecla(acao: StringName) -> String:
 
 
 ## Nome do botão do controle ligado à ação (alavanca conta como "alavanca").
+static func nome_botao(acao: StringName) -> String:
+	return _controle(acao)
+
+
+## Substitui marcadores como {p1_cima}, {p1_andar}, {p2_andar}, {p1_acao}, {p1_ataque},
+## {p2_cima}, {p2_baixo}, {reiniciar} pela tecla ou botão real do Input Map.
+static func formatar_dica(texto: String, usando_controle: bool = false) -> String:
+	var pares := {
+		"{p1_andar}": _controle(&"p1_esquerda") if usando_controle else _teclado(&"p1_esquerda", &"p1_direita"),
+		"{p2_andar}": _controle(&"p2_esquerda") if usando_controle else _teclado(&"p2_esquerda", &"p2_direita"),
+	}
+	var saida := texto
+	for chave: String in pares:
+		saida = saida.replace(chave, pares[chave])
+	var acoes: Array[StringName] = [
+		&"p1_esquerda", &"p1_direita", &"p1_cima", &"p1_baixo", &"p1_acao", &"p1_ataque",
+		&"p2_esquerda", &"p2_direita", &"p2_cima", &"p2_baixo", &"p2_acao",
+		&"reiniciar", &"pausar", &"tela_cheia",
+	]
+	for acao in acoes:
+		var marcador := "{%s}" % String(acao)
+		if saida.contains(marcador):
+			var rotulo := _controle(acao) if usando_controle else nome_tecla(acao)
+			saida = saida.replace(marcador, rotulo)
+	return saida
+
+
+## Nome do botão do controle ligado à ação (alavanca conta como "alavanca").
 static func _controle(acao: StringName) -> String:
 	if not InputMap.has_action(acao):
 		return "-"

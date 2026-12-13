@@ -41,6 +41,8 @@ func _atualizar() -> void:
 		return
 	ativo = novo
 	Audio.tocar_sfx(&"botao", 0.0)
+	if ativo:
+		Particulas.brilho(get_parent(), global_position + Vector2(0, -12))
 	queue_redraw()
 	Eventos.botao_mudou.emit(id, ativo, self)
 

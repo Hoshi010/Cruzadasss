@@ -24,6 +24,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	if _dentro(&"matuto") and _dentro(&"capivara"):
 		_concluiu = true
+		Particulas.comemoracao(get_parent(), global_position + Vector2(tamanho_tiles * TAMANHO_TILE) * 0.5)
 		Eventos.fase_concluida.emit()
 
 

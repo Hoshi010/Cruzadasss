@@ -193,6 +193,7 @@ func _aplicar_golpe() -> void:
 		var ponto := (alvo as Node2D).global_position if alvo is Node2D else facao.global_position
 		Particulas.faiscas(get_parent(), ponto.lerp(facao.global_position + Vector2(0, -60), 0.5),
 			Vector2(direcao_olhar, -0.4))
+		Impacto.golpe(0.35)
 
 
 ## As áreas de pegar e do facão ficam na frente; não usam escala negativa (a física não gosta).

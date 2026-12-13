@@ -34,6 +34,8 @@ func _ready() -> void:
 		return
 	if pos_processamento:
 		add_child(PosProcesso.new())
+	add_child(HudFase.new())
+	_tocar_musica_horario()
 	if lapis:
 		Lapis.aplicar_em(self, Lapis.PECA)
 		get_tree().node_added.connect(_ao_nascer_no)
@@ -79,6 +81,21 @@ func _get_configuration_warnings() -> PackedStringArray:
 
 func _avisos_mudaram() -> void:
 	update_configuration_warnings.call_deferred()
+
+
+func _tocar_musica_horario() -> void:
+	var cenarios := _achar(func(n: Node) -> bool: return n is Cenario)
+	if cenarios.is_empty():
+		Audio.tocar_musica_nome(&"manha")
+		return
+	var c := cenarios[0] as Cenario
+	match c.tema:
+		Cenario.Tema.POR_DO_SOL:
+			Audio.tocar_musica_nome(&"por_do_sol")
+		Cenario.Tema.NOITE:
+			Audio.tocar_musica_nome(&"noite")
+		_:
+			Audio.tocar_musica_nome(&"manha")
 
 
 func _achar(condicao: Callable, no: Node = self) -> Array[Node]:

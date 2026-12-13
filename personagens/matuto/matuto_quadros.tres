@@ -4,1097 +4,124 @@
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/andando.png" id="tex_andando"]
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/pulando.png" id="tex_pulando"]
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/caindo.png" id="tex_caindo"]
-[ext_resource type="Texture2D" path="res://personagens/matuto/quadros/facao.png" id="tex_facao"]
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/abaixado.png" id="tex_abaixado"]
-[ext_resource type="Texture2D" path="res://personagens/matuto/quadros/segurando.png" id="tex_segurando"]
+[ext_resource type="Texture2D" path="res://personagens/matuto/quadros/facao.png" id="tex_facao"]
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/arremesso.png" id="tex_arremesso"]
-[ext_resource type="Texture2D" path="res://personagens/matuto/quadros/morto.png" id="tex_morto"]
-[ext_resource type="Texture2D" path="res://personagens/matuto/quadros/afundando.png" id="tex_afundando"]
+[ext_resource type="Texture2D" path="res://personagens/matuto/quadros/segurando.png" id="tex_segurando"]
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/andando_segurando.png" id="tex_andando_segurando"]
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/montado.png" id="tex_montado"]
+[ext_resource type="Texture2D" path="res://personagens/matuto/quadros/afundando.png" id="tex_afundando"]
+[ext_resource type="Texture2D" path="res://personagens/matuto/quadros/morto.png" id="tex_morto"]
 
 [sub_resource type="AtlasTexture" id="q_parado_0"]
 atlas = ExtResource("tex_parado")
-region = Rect2(0, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_1"]
-atlas = ExtResource("tex_parado")
-region = Rect2(280, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_2"]
-atlas = ExtResource("tex_parado")
-region = Rect2(560, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_3"]
-atlas = ExtResource("tex_parado")
-region = Rect2(840, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_4"]
-atlas = ExtResource("tex_parado")
-region = Rect2(1120, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_5"]
-atlas = ExtResource("tex_parado")
-region = Rect2(1400, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_6"]
-atlas = ExtResource("tex_parado")
-region = Rect2(1680, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_7"]
-atlas = ExtResource("tex_parado")
-region = Rect2(1960, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_8"]
-atlas = ExtResource("tex_parado")
-region = Rect2(2240, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_9"]
-atlas = ExtResource("tex_parado")
-region = Rect2(2520, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_10"]
-atlas = ExtResource("tex_parado")
-region = Rect2(2800, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_11"]
-atlas = ExtResource("tex_parado")
-region = Rect2(3080, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_12"]
-atlas = ExtResource("tex_parado")
-region = Rect2(3360, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_13"]
-atlas = ExtResource("tex_parado")
-region = Rect2(3640, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_14"]
-atlas = ExtResource("tex_parado")
-region = Rect2(0, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_15"]
-atlas = ExtResource("tex_parado")
-region = Rect2(280, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_16"]
-atlas = ExtResource("tex_parado")
-region = Rect2(560, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_17"]
-atlas = ExtResource("tex_parado")
-region = Rect2(840, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_18"]
-atlas = ExtResource("tex_parado")
-region = Rect2(1120, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_19"]
-atlas = ExtResource("tex_parado")
-region = Rect2(1400, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_20"]
-atlas = ExtResource("tex_parado")
-region = Rect2(1680, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_21"]
-atlas = ExtResource("tex_parado")
-region = Rect2(1960, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_22"]
-atlas = ExtResource("tex_parado")
-region = Rect2(2240, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_23"]
-atlas = ExtResource("tex_parado")
-region = Rect2(2520, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_24"]
-atlas = ExtResource("tex_parado")
-region = Rect2(2800, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_25"]
-atlas = ExtResource("tex_parado")
-region = Rect2(3080, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_26"]
-atlas = ExtResource("tex_parado")
-region = Rect2(3360, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_27"]
-atlas = ExtResource("tex_parado")
-region = Rect2(3640, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_28"]
-atlas = ExtResource("tex_parado")
-region = Rect2(0, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_29"]
-atlas = ExtResource("tex_parado")
-region = Rect2(280, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_30"]
-atlas = ExtResource("tex_parado")
-region = Rect2(560, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_31"]
-atlas = ExtResource("tex_parado")
-region = Rect2(840, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_32"]
-atlas = ExtResource("tex_parado")
-region = Rect2(1120, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_33"]
-atlas = ExtResource("tex_parado")
-region = Rect2(1400, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_34"]
-atlas = ExtResource("tex_parado")
-region = Rect2(1680, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_35"]
-atlas = ExtResource("tex_parado")
-region = Rect2(1960, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_36"]
-atlas = ExtResource("tex_parado")
-region = Rect2(2240, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_37"]
-atlas = ExtResource("tex_parado")
-region = Rect2(2520, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_38"]
-atlas = ExtResource("tex_parado")
-region = Rect2(2800, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_39"]
-atlas = ExtResource("tex_parado")
-region = Rect2(3080, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_40"]
-atlas = ExtResource("tex_parado")
-region = Rect2(3360, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_41"]
-atlas = ExtResource("tex_parado")
-region = Rect2(3640, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_42"]
-atlas = ExtResource("tex_parado")
-region = Rect2(0, 1071, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_43"]
-atlas = ExtResource("tex_parado")
-region = Rect2(280, 1071, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_44"]
-atlas = ExtResource("tex_parado")
-region = Rect2(560, 1071, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_45"]
-atlas = ExtResource("tex_parado")
-region = Rect2(840, 1071, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_46"]
-atlas = ExtResource("tex_parado")
-region = Rect2(1120, 1071, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_parado_47"]
-atlas = ExtResource("tex_parado")
-region = Rect2(1400, 1071, 280, 357)
+region = Rect2(0, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_andando_0"]
 atlas = ExtResource("tex_andando")
-region = Rect2(0, 0, 280, 357)
+region = Rect2(0, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_andando_1"]
 atlas = ExtResource("tex_andando")
-region = Rect2(280, 0, 280, 357)
+region = Rect2(349, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_andando_2"]
 atlas = ExtResource("tex_andando")
-region = Rect2(560, 0, 280, 357)
+region = Rect2(698, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_andando_3"]
 atlas = ExtResource("tex_andando")
-region = Rect2(840, 0, 280, 357)
+region = Rect2(1047, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_andando_4"]
 atlas = ExtResource("tex_andando")
-region = Rect2(1120, 0, 280, 357)
+region = Rect2(1396, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_andando_5"]
 atlas = ExtResource("tex_andando")
-region = Rect2(1400, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_6"]
-atlas = ExtResource("tex_andando")
-region = Rect2(1680, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_7"]
-atlas = ExtResource("tex_andando")
-region = Rect2(1960, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_8"]
-atlas = ExtResource("tex_andando")
-region = Rect2(2240, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_9"]
-atlas = ExtResource("tex_andando")
-region = Rect2(2520, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_10"]
-atlas = ExtResource("tex_andando")
-region = Rect2(2800, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_11"]
-atlas = ExtResource("tex_andando")
-region = Rect2(3080, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_12"]
-atlas = ExtResource("tex_andando")
-region = Rect2(3360, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_13"]
-atlas = ExtResource("tex_andando")
-region = Rect2(3640, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_14"]
-atlas = ExtResource("tex_andando")
-region = Rect2(0, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_15"]
-atlas = ExtResource("tex_andando")
-region = Rect2(280, 357, 280, 357)
+region = Rect2(1745, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_pulando_0"]
 atlas = ExtResource("tex_pulando")
-region = Rect2(0, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_pulando_1"]
-atlas = ExtResource("tex_pulando")
-region = Rect2(280, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_pulando_2"]
-atlas = ExtResource("tex_pulando")
-region = Rect2(560, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_pulando_3"]
-atlas = ExtResource("tex_pulando")
-region = Rect2(840, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_pulando_4"]
-atlas = ExtResource("tex_pulando")
-region = Rect2(1120, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_pulando_5"]
-atlas = ExtResource("tex_pulando")
-region = Rect2(1400, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_pulando_6"]
-atlas = ExtResource("tex_pulando")
-region = Rect2(1680, 0, 280, 357)
+region = Rect2(0, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_caindo_0"]
 atlas = ExtResource("tex_caindo")
-region = Rect2(0, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_caindo_1"]
-atlas = ExtResource("tex_caindo")
-region = Rect2(280, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_caindo_2"]
-atlas = ExtResource("tex_caindo")
-region = Rect2(560, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_caindo_3"]
-atlas = ExtResource("tex_caindo")
-region = Rect2(840, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_caindo_4"]
-atlas = ExtResource("tex_caindo")
-region = Rect2(1120, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_caindo_5"]
-atlas = ExtResource("tex_caindo")
-region = Rect2(1400, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_facao_0"]
-atlas = ExtResource("tex_facao")
-region = Rect2(0, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_facao_1"]
-atlas = ExtResource("tex_facao")
-region = Rect2(280, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_facao_2"]
-atlas = ExtResource("tex_facao")
-region = Rect2(560, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_facao_3"]
-atlas = ExtResource("tex_facao")
-region = Rect2(840, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_facao_4"]
-atlas = ExtResource("tex_facao")
-region = Rect2(1120, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_facao_5"]
-atlas = ExtResource("tex_facao")
-region = Rect2(1400, 0, 280, 357)
+region = Rect2(0, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_abaixado_0"]
 atlas = ExtResource("tex_abaixado")
-region = Rect2(0, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_1"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(280, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_2"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(560, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_3"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(840, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_4"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(1120, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_5"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(1400, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_6"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(1680, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_7"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(1960, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_8"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(2240, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_9"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(2520, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_10"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(2800, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_11"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(3080, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_12"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(3360, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_13"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(3640, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_14"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(0, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_15"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(280, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_16"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(560, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_17"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(840, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_18"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(1120, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_19"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(1400, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_20"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(1680, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_21"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(1960, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_22"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(2240, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_23"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(2520, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_24"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(2800, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_25"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(3080, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_26"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(3360, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_27"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(3640, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_28"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(0, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_29"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(280, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_30"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(560, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_31"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(840, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_32"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(1120, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_33"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(1400, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_34"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(1680, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_abaixado_35"]
-atlas = ExtResource("tex_abaixado")
-region = Rect2(1960, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_0"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(0, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_1"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(280, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_2"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(560, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_3"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(840, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_4"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(1120, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_5"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(1400, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_6"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(1680, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_7"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(1960, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_8"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(2240, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_9"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(2520, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_10"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(2800, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_11"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(3080, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_12"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(3360, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_13"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(3640, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_14"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(0, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_15"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(280, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_16"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(560, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_17"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(840, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_18"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(1120, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_19"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(1400, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_20"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(1680, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_21"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(1960, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_22"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(2240, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_23"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(2520, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_24"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(2800, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_25"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(3080, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_26"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(3360, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_27"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(3640, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_28"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(0, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_29"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(280, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_30"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(560, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_31"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(840, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_32"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(1120, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_33"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(1400, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_34"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(1680, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_segurando_35"]
-atlas = ExtResource("tex_segurando")
-region = Rect2(1960, 714, 280, 357)
+region = Rect2(0, 0, 349, 406)
+
+[sub_resource type="AtlasTexture" id="q_facao_0"]
+atlas = ExtResource("tex_facao")
+region = Rect2(0, 0, 349, 406)
+
+[sub_resource type="AtlasTexture" id="q_facao_1"]
+atlas = ExtResource("tex_facao")
+region = Rect2(349, 0, 349, 406)
+
+[sub_resource type="AtlasTexture" id="q_facao_2"]
+atlas = ExtResource("tex_facao")
+region = Rect2(698, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_arremesso_0"]
 atlas = ExtResource("tex_arremesso")
-region = Rect2(0, 0, 280, 357)
+region = Rect2(0, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_arremesso_1"]
 atlas = ExtResource("tex_arremesso")
-region = Rect2(280, 0, 280, 357)
+region = Rect2(349, 0, 349, 406)
 
-[sub_resource type="AtlasTexture" id="q_arremesso_2"]
-atlas = ExtResource("tex_arremesso")
-region = Rect2(560, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_arremesso_3"]
-atlas = ExtResource("tex_arremesso")
-region = Rect2(840, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_arremesso_4"]
-atlas = ExtResource("tex_arremesso")
-region = Rect2(1120, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_arremesso_5"]
-atlas = ExtResource("tex_arremesso")
-region = Rect2(1400, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_arremesso_6"]
-atlas = ExtResource("tex_arremesso")
-region = Rect2(1680, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_morto_0"]
-atlas = ExtResource("tex_morto")
-region = Rect2(0, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_morto_1"]
-atlas = ExtResource("tex_morto")
-region = Rect2(280, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_morto_2"]
-atlas = ExtResource("tex_morto")
-region = Rect2(560, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_morto_3"]
-atlas = ExtResource("tex_morto")
-region = Rect2(840, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_morto_4"]
-atlas = ExtResource("tex_morto")
-region = Rect2(1120, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_morto_5"]
-atlas = ExtResource("tex_morto")
-region = Rect2(1400, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_morto_6"]
-atlas = ExtResource("tex_morto")
-region = Rect2(1680, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_morto_7"]
-atlas = ExtResource("tex_morto")
-region = Rect2(1960, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_morto_8"]
-atlas = ExtResource("tex_morto")
-region = Rect2(2240, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_morto_9"]
-atlas = ExtResource("tex_morto")
-region = Rect2(2520, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_morto_10"]
-atlas = ExtResource("tex_morto")
-region = Rect2(2800, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_afundando_0"]
-atlas = ExtResource("tex_afundando")
-region = Rect2(0, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_afundando_1"]
-atlas = ExtResource("tex_afundando")
-region = Rect2(280, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_afundando_2"]
-atlas = ExtResource("tex_afundando")
-region = Rect2(560, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_afundando_3"]
-atlas = ExtResource("tex_afundando")
-region = Rect2(840, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_afundando_4"]
-atlas = ExtResource("tex_afundando")
-region = Rect2(1120, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_afundando_5"]
-atlas = ExtResource("tex_afundando")
-region = Rect2(1400, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_afundando_6"]
-atlas = ExtResource("tex_afundando")
-region = Rect2(1680, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_afundando_7"]
-atlas = ExtResource("tex_afundando")
-region = Rect2(1960, 0, 280, 357)
+[sub_resource type="AtlasTexture" id="q_segurando_0"]
+atlas = ExtResource("tex_segurando")
+region = Rect2(0, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_andando_segurando_0"]
 atlas = ExtResource("tex_andando_segurando")
-region = Rect2(0, 0, 280, 357)
+region = Rect2(0, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_andando_segurando_1"]
 atlas = ExtResource("tex_andando_segurando")
-region = Rect2(280, 0, 280, 357)
+region = Rect2(349, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_andando_segurando_2"]
 atlas = ExtResource("tex_andando_segurando")
-region = Rect2(560, 0, 280, 357)
+region = Rect2(698, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_andando_segurando_3"]
 atlas = ExtResource("tex_andando_segurando")
-region = Rect2(840, 0, 280, 357)
+region = Rect2(1047, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_andando_segurando_4"]
 atlas = ExtResource("tex_andando_segurando")
-region = Rect2(1120, 0, 280, 357)
+region = Rect2(1396, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_andando_segurando_5"]
 atlas = ExtResource("tex_andando_segurando")
-region = Rect2(1400, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_segurando_6"]
-atlas = ExtResource("tex_andando_segurando")
-region = Rect2(1680, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_segurando_7"]
-atlas = ExtResource("tex_andando_segurando")
-region = Rect2(1960, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_segurando_8"]
-atlas = ExtResource("tex_andando_segurando")
-region = Rect2(2240, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_segurando_9"]
-atlas = ExtResource("tex_andando_segurando")
-region = Rect2(2520, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_segurando_10"]
-atlas = ExtResource("tex_andando_segurando")
-region = Rect2(2800, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_segurando_11"]
-atlas = ExtResource("tex_andando_segurando")
-region = Rect2(3080, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_segurando_12"]
-atlas = ExtResource("tex_andando_segurando")
-region = Rect2(3360, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_segurando_13"]
-atlas = ExtResource("tex_andando_segurando")
-region = Rect2(3640, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_segurando_14"]
-atlas = ExtResource("tex_andando_segurando")
-region = Rect2(0, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_andando_segurando_15"]
-atlas = ExtResource("tex_andando_segurando")
-region = Rect2(280, 357, 280, 357)
+region = Rect2(1745, 0, 349, 406)
 
 [sub_resource type="AtlasTexture" id="q_montado_0"]
 atlas = ExtResource("tex_montado")
-region = Rect2(0, 0, 280, 357)
+region = Rect2(0, 0, 349, 406)
 
-[sub_resource type="AtlasTexture" id="q_montado_1"]
-atlas = ExtResource("tex_montado")
-region = Rect2(280, 0, 280, 357)
+[sub_resource type="AtlasTexture" id="q_afundando_0"]
+atlas = ExtResource("tex_afundando")
+region = Rect2(0, 0, 349, 406)
 
-[sub_resource type="AtlasTexture" id="q_montado_2"]
-atlas = ExtResource("tex_montado")
-region = Rect2(560, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_3"]
-atlas = ExtResource("tex_montado")
-region = Rect2(840, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_4"]
-atlas = ExtResource("tex_montado")
-region = Rect2(1120, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_5"]
-atlas = ExtResource("tex_montado")
-region = Rect2(1400, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_6"]
-atlas = ExtResource("tex_montado")
-region = Rect2(1680, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_7"]
-atlas = ExtResource("tex_montado")
-region = Rect2(1960, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_8"]
-atlas = ExtResource("tex_montado")
-region = Rect2(2240, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_9"]
-atlas = ExtResource("tex_montado")
-region = Rect2(2520, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_10"]
-atlas = ExtResource("tex_montado")
-region = Rect2(2800, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_11"]
-atlas = ExtResource("tex_montado")
-region = Rect2(3080, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_12"]
-atlas = ExtResource("tex_montado")
-region = Rect2(3360, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_13"]
-atlas = ExtResource("tex_montado")
-region = Rect2(3640, 0, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_14"]
-atlas = ExtResource("tex_montado")
-region = Rect2(0, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_15"]
-atlas = ExtResource("tex_montado")
-region = Rect2(280, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_16"]
-atlas = ExtResource("tex_montado")
-region = Rect2(560, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_17"]
-atlas = ExtResource("tex_montado")
-region = Rect2(840, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_18"]
-atlas = ExtResource("tex_montado")
-region = Rect2(1120, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_19"]
-atlas = ExtResource("tex_montado")
-region = Rect2(1400, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_20"]
-atlas = ExtResource("tex_montado")
-region = Rect2(1680, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_21"]
-atlas = ExtResource("tex_montado")
-region = Rect2(1960, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_22"]
-atlas = ExtResource("tex_montado")
-region = Rect2(2240, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_23"]
-atlas = ExtResource("tex_montado")
-region = Rect2(2520, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_24"]
-atlas = ExtResource("tex_montado")
-region = Rect2(2800, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_25"]
-atlas = ExtResource("tex_montado")
-region = Rect2(3080, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_26"]
-atlas = ExtResource("tex_montado")
-region = Rect2(3360, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_27"]
-atlas = ExtResource("tex_montado")
-region = Rect2(3640, 357, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_28"]
-atlas = ExtResource("tex_montado")
-region = Rect2(0, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_29"]
-atlas = ExtResource("tex_montado")
-region = Rect2(280, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_30"]
-atlas = ExtResource("tex_montado")
-region = Rect2(560, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_31"]
-atlas = ExtResource("tex_montado")
-region = Rect2(840, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_32"]
-atlas = ExtResource("tex_montado")
-region = Rect2(1120, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_33"]
-atlas = ExtResource("tex_montado")
-region = Rect2(1400, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_34"]
-atlas = ExtResource("tex_montado")
-region = Rect2(1680, 714, 280, 357)
-
-[sub_resource type="AtlasTexture" id="q_montado_35"]
-atlas = ExtResource("tex_montado")
-region = Rect2(1960, 714, 280, 357)
+[sub_resource type="AtlasTexture" id="q_morto_0"]
+atlas = ExtResource("tex_morto")
+region = Rect2(0, 0, 349, 406)
 
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("q_parado_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_7")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_8")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_9")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_10")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_11")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_12")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_13")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_14")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_15")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_16")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_17")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_18")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_19")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_20")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_21")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_22")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_23")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_24")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_25")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_26")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_27")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_28")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_29")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_30")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_31")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_32")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_33")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_34")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_35")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_36")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_37")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_38")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_39")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_40")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_41")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_42")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_43")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_44")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_45")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_46")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_parado_47")
 }],
 "loop": true,
 "name": &"parado",
-"speed": 12.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1114,89 +141,34 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("q_andando_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_7")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_8")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_9")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_10")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_11")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_12")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_13")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_14")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_15")
 }],
 "loop": true,
 "name": &"andando",
-"speed": 24.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("q_pulando_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_pulando_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_pulando_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_pulando_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_pulando_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_pulando_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_pulando_6")
 }],
 "loop": false,
 "name": &"pulando",
-"speed": 24.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("q_caindo_0")
+}],
+"loop": false,
+"name": &"caindo",
+"speed": 8.0
 }, {
+"frames": [{
 "duration": 1.0,
-"texture": SubResource("q_caindo_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_caindo_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_caindo_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_caindo_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_caindo_5")
+"texture": SubResource("q_abaixado_0")
 }],
 "loop": true,
-"name": &"caindo",
-"speed": 12.0
+"name": &"abaixado",
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1207,245 +179,10 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("q_facao_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_facao_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_facao_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_facao_5")
 }],
 "loop": false,
 "name": &"facao",
-"speed": 24.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("q_abaixado_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_7")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_8")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_9")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_10")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_11")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_12")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_13")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_14")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_15")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_16")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_17")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_18")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_19")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_20")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_21")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_22")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_23")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_24")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_25")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_26")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_27")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_28")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_29")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_30")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_31")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_32")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_33")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_34")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_abaixado_35")
-}],
-"loop": true,
-"name": &"abaixado",
-"speed": 12.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("q_segurando_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_7")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_8")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_9")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_10")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_11")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_12")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_13")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_14")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_15")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_16")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_17")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_18")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_19")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_20")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_21")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_22")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_23")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_24")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_25")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_26")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_27")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_28")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_29")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_30")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_31")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_32")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_33")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_34")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_segurando_35")
-}],
-"loop": true,
-"name": &"segurando",
-"speed": 12.0
+"speed": 14.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1453,92 +190,18 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("q_arremesso_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_arremesso_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_arremesso_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_arremesso_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_arremesso_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_arremesso_6")
 }],
 "loop": false,
 "name": &"arremesso",
-"speed": 24.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("q_morto_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_morto_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_morto_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_morto_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_morto_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_morto_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_morto_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_morto_7")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_morto_8")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_morto_9")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_morto_10")
-}],
-"loop": false,
-"name": &"morto",
-"speed": 24.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("q_afundando_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_afundando_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_afundando_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_afundando_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_afundando_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_afundando_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_afundando_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_afundando_7")
+"texture": SubResource("q_segurando_0")
 }],
 "loop": true,
-"name": &"afundando",
-"speed": 12.0
+"name": &"segurando",
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -1558,151 +221,32 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("q_andando_segurando_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_segurando_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_segurando_7")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_segurando_8")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_segurando_9")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_segurando_10")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_segurando_11")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_segurando_12")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_segurando_13")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_segurando_14")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_andando_segurando_15")
 }],
 "loop": true,
 "name": &"andando_segurando",
-"speed": 24.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("q_montado_0")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_7")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_8")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_9")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_10")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_11")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_12")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_13")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_14")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_15")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_16")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_17")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_18")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_19")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_20")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_21")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_22")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_23")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_24")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_25")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_26")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_27")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_28")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_29")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_30")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_31")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_32")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_33")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_34")
-}, {
-"duration": 1.0,
-"texture": SubResource("q_montado_35")
 }],
 "loop": true,
 "name": &"montado",
-"speed": 12.0
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("q_afundando_0")
+}],
+"loop": true,
+"name": &"afundando",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("q_morto_0")
+}],
+"loop": false,
+"name": &"morto",
+"speed": 6.0
 }]

@@ -173,6 +173,51 @@ static func _lampejo(onde: Node, posicao: Vector2) -> void:
 	p.emitting = true
 
 
+## Brilho riscado ao apertar botão ou abrir porteira.
+static func brilho(onde: Node, posicao: Vector2) -> void:
+	_lampejo(onde, posicao)
+	var p := _nova(onde, posicao, 6, 0.35)
+	p.texture = RISCO
+	p.particle_flag_align_y = true
+	p.z_index = 20
+	p.direction = Vector2.UP
+	p.spread = 180.0
+	p.initial_velocity_min = 90.0
+	p.initial_velocity_max = 200.0
+	p.gravity = Vector2.ZERO
+	p.damping_min = 240.0
+	p.damping_max = 360.0
+	p.scale_amount_min = 0.45
+	p.scale_amount_max = 0.75
+	p.color_ramp = _sumindo(Color(0.96, 0.86, 0.42), 1.0, 0.5)
+	p.emitting = true
+
+
+## Riscos de comemoração quando os dois jogadores alcançam a chegada.
+static func comemoracao(onde: Node, posicao: Vector2) -> void:
+	_lampejo(onde, posicao)
+	var p := _nova(onde, posicao, 18, 0.9)
+	p.texture = RISCO
+	p.particle_flag_align_y = true
+	p.z_index = 25
+	p.direction = Vector2.UP
+	p.spread = 75.0
+	p.initial_velocity_min = 240.0
+	p.initial_velocity_max = 540.0
+	p.gravity = Vector2(0, 820)
+	p.damping_min = 120.0
+	p.damping_max = 220.0
+	p.scale_amount_min = 0.6
+	p.scale_amount_max = 1.1
+	p.color_initial_ramp = _sorteio([
+		Color(0.96, 0.82, 0.32),
+		Color(0.92, 0.48, 0.24),
+		Color(0.95, 0.92, 0.84),
+	])
+	p.color_ramp = _sumindo(Color.WHITE, 1.0, 0.65)
+	p.emitting = true
+
+
 # --- Peças comuns ------------------------------------------------------------------
 
 static func _nova(onde: Node, posicao: Vector2, quantidade: int, vida: float) -> CPUParticles2D:

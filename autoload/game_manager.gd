@@ -9,15 +9,15 @@ extends Node
 ## - Mostra "Fase X" quando a fase começa.
 ## - F11 ou Alt+Enter liga e desliga a tela cheia.
 
-## Ordem das fases. O level designer adiciona as fases dele aqui.
+## Ordem das fases.
 var fases: Array[String] = [
-	"res://fases/teste_01.tscn",
-	"res://fases/teste_02.tscn",
-	"res://fases/teste_03.tscn",
+	"res://fases/fase_01.tscn",
+	"res://fases/fase_02.tscn",
+	"res://fases/fase_03.tscn",
 ]
 
-## Tela mostrada depois da última fase (placeholder até a equipe decidir o final).
-var cena_fim: String = "res://ui/fim_placeholder.tscn"
+## Tela mostrada depois da última fase (agradecimento e créditos).
+var cena_fim: String = "res://ui/tela_fim.tscn"
 
 ## Menu inicial (Jogar, Controles, Créditos, Sair).
 var cena_menu: String = "res://ui/menu_principal.tscn"
@@ -34,6 +34,7 @@ const CENA_PAUSA := preload("res://ui/menu_pausa.tscn")
 const CENA_TITULO := preload("res://ui/titulo_fase.tscn")
 
 var indice_atual: int = 0
+var tentativas_fase: int = 1
 var _trocando_cena: bool = false
 var _fade: ColorRect
 var _pausa: MenuPausa
@@ -103,19 +104,27 @@ func continuar() -> void:
 
 func ir_para_menu() -> void:
 	indice_atual = 0
+	tentativas_fase = 1
 	_trocar_cena(cena_menu)
 
 
 func carregar_fase(indice: int) -> void:
 	if indice >= fases.size():
 		indice_atual = 0  # na tela de fim, R recomeça da primeira fase
+		tentativas_fase = 1
 		_trocar_cena(cena_fim)
 		return
+	if indice != indice_atual:
+		tentativas_fase = 1
 	indice_atual = indice
 	_trocar_cena(fases[indice], indice)
 
 
 func reiniciar_fase() -> void:
+	if _no_fim():
+		tentativas_fase = 1
+	else:
+		tentativas_fase += 1
 	carregar_fase(indice_atual)
 
 

@@ -76,6 +76,8 @@ func _esmagar() -> void:
 
 func _mover() -> void:
 	Audio.tocar_sfx(&"porteira")
+	if aberta:
+		Particulas.brilho(get_parent(), global_position + Vector2(tamanho_tiles.x * TAMANHO_TILE * 0.5, 16))
 	if _tween:
 		_tween.kill()
 	var alvo := _posicao_fechada

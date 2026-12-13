@@ -11,6 +11,13 @@ extends Node
 const BARRAMENTO_MUSICA := &"Musica"
 const BARRAMENTO_SFX := &"SFX"
 
+const MUSICAS := {
+	&"menu": preload("res://audio/musicas/menu.wav"),
+	&"manha": preload("res://audio/musicas/manha.wav"),
+	&"por_do_sol": preload("res://audio/musicas/por_do_sol.wav"),
+	&"noite": preload("res://audio/musicas/noite.wav"),
+}
+
 ## Quantos efeitos podem tocar ao mesmo tempo.
 @export var vozes_sfx: int = 8
 
@@ -29,6 +36,7 @@ func _ready() -> void:
 
 	_musica = AudioStreamPlayer.new()
 	_musica.bus = BARRAMENTO_MUSICA
+	_musica.volume_db = -4.0
 	add_child(_musica)
 
 	for i in vozes_sfx:
@@ -57,10 +65,23 @@ func tocar_sfx(nome: StringName, variacao_tom: float = 0.05) -> void:
 
 
 func tocar_musica(musica: AudioStream) -> void:
+	if musica is AudioStreamWAV:
+		var wav := musica as AudioStreamWAV
+		if wav.loop_mode == AudioStreamWAV.LOOP_DISABLED and wav.data.size() > 0:
+			var bytes_por_quadro := (2 if wav.format == AudioStreamWAV.FORMAT_16_BITS else 1) * (2 if wav.stereo else 1)
+			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			wav.loop_begin = 0
+			wav.loop_end = wav.data.size() / maxi(bytes_por_quadro, 1)
 	if _musica.stream == musica and _musica.playing:
 		return
 	_musica.stream = musica
 	_musica.play()
+
+
+## Toca uma das trilhas registradas pelo nome: &"menu", &"manha", &"por_do_sol" ou &"noite".
+func tocar_musica_nome(nome: StringName) -> void:
+	if MUSICAS.has(nome):
+		tocar_musica(MUSICAS[nome])
 
 
 func parar_musica() -> void:

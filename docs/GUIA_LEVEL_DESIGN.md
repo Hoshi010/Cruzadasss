@@ -26,7 +26,7 @@ Como montar uma fase com as peças prontas. Tudo é arrastar a cena de `res://pe
 ## Montando uma fase
 
 1. Crie a cena com raiz `Node2D` e script `res://fases/fase.gd` (copie `fases/teste_02.tscn` para começar).
-2. Terreno: o nó **Terreno** é um `TileMapLayer` com o tileset `arte/tilesets/terreno_areia.tres` (areia do pack Kenney, com colisão). Para pintar: selecione o nó, abra o painel **TileMap** embaixo, aba **Terrenos**, escolha **Areia** e pinte (a ferramenta de retângulo é a mais rápida). Bordas e cantos se ajustam sozinhos. Botão direito apaga.
+2. Terreno: o nó **Terreno** é um `TileMapLayer` com o tileset `arte/tilesets/terreno_sertao.tres` (terreno a lápis do sertão, com colisão e autotile). Para pintar: selecione o nó, abra o painel **TileMap** embaixo, aba **Terrenos**, escolha **Terra do Sertão** e pinte (a ferramenta de retângulo é a mais rápida). Bordas e cantos se ajustam sozinhos. Há também blocos de pedra, plataformas de madeira de cerca e detalhes decorativos (mandacaru, xique-xique, cerca, capim). Botão direito apaga.
    - `pecas/bloco_terreno.tscn` ainda existe para rascunho rápido, mas a fase final deve usar o TileMap.
 3. Coloque `pecas/inicio.tscn` no começo. Mova os marcadores **Matuto** e **Capivara** (são os pés de cada um).
 4. Coloque `pecas/chegada.tscn` no fim. A fase só termina com **os dois** dentro.
@@ -50,6 +50,7 @@ Como montar uma fase com as peças prontas. Tudo é arrastar a cena de `res://pe
 | `porteira.tscn` | Abre (sobe a própria altura) quando um botão com o mesmo `id` é apertado. Ao fechar, **esmaga quem estiver embaixo** (quem está na fresta ou encostado do lado não morre) | `id`, `tamanho_tiles`, `tempo_movimento` |
 | `plataforma_corda.tscn` | O facão corta a corda. **TOMBAR**: ponte levadiça em pé na beira do vão, tomba e vira ponte. **CAIR**: plataforma pendurada que cai até bater em algo | `modo`, `comprimento_tiles`, `tomba_para_direita`, `posicao_plataforma` (CAIR). A corda precisa passar na altura do peito do matuto |
 | `mato.tscn` | Barreira que o facão corta | `tamanho_tiles` |
+| `bloco_dica.tscn` | Plaquinha com "?" a lápis: abre uma caixinha de dica quando um jogador encosta e fecha ao se afastar | `texto` (aceita `{p1_andar}`, `{p1_cima}`, `{p1_acao}`, `{p1_ataque}`, `{p2_andar}`, `{p2_cima}`, `{p2_baixo}`, `{reiniciar}` — troca automaticamente pela tecla ou botão do controle), `largura_caixa` |
 | `inicio.tscn` / `chegada.tscn` | Ponto A e ponto B | `chegada`: `tamanho_tiles` |
 
 ## Inimigos e perigos (`res://inimigos/`)
@@ -156,9 +157,9 @@ Visual dos menus (só no estilo do jogo: nada de papel, caderno ou lápis desenh
 - A troca de tela (entrar numa fase, reiniciar, voltar ao menu) são riscos de grafite cruzados que fecham a tela e abrem na tela nova (`efeitos/transicao.gdshader`).
 - Os efeitos (poeira, gotas, cacos, penas, riscos do facão, fumaça) são desenhos a traço em `efeitos/tracos/` e andam a 12 quadros por segundo. O miolo branco de cada desenho pega a cor do efeito; o contorno fica a grafite.
 
-## Sons
+## Sons e músicas
 
-Os sons de agora são provisórios, gerados em código (`audio/sons_provisorios.gd`), sem arquivo nenhum. Cada som tem um nome (`pulo`, `facao`, `agua`, `porteira`...; a lista está no topo do arquivo). Para trocar por um som de verdade, mude a linha do nome em `registrar_todos()` para `Audio.registrar_sfx(&"pulo", preload("res://audio/equipe/pulo.ogg"))`. Quem toca cada som não muda. O teste `res://testes/teste_sons.tscn` avisa se algum som tocado pelo código ficou sem registro.
+Os efeitos sonoros (`audio/sfx/*.wav`) e as 4 músicas do sertão (`audio/musicas/menu.wav`, `manha.wav`, `por_do_sol.wav`, `noite.wav`) são gerados por `audio/gerar_audio.py` e registrados em `audio/sons_provisorios.gd` e `autoload/audio.gd`. A fase toca automaticamente a música correspondente ao horário do nó `Cenario`. O teste `res://testes/teste_sons.tscn` avisa se algum som tocado pelo código ficou sem registro.
 
 ## Testar
 
