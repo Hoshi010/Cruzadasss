@@ -29,4 +29,8 @@ func _ao_tocar(corpo: Node) -> void:
 
 
 func _draw() -> void:
+	# Rastro de vento atrás, contorno escuro e a ponta clara.
+	draw_polygon(PackedVector2Array([Vector2(-10, -3), Vector2(-34, 0), Vector2(-10, 3)]),
+		PackedColorArray([Color(1, 1, 0.9, 0.5), Color(1, 1, 0.9, 0.0), Color(1, 1, 0.9, 0.5)]))
+	draw_colored_polygon(PackedVector2Array([Vector2(15, 0), Vector2(-12, -6), Vector2(-12, 6)]), Boneco.COR_CONTORNO)
 	draw_colored_polygon(PackedVector2Array([Vector2(12, 0), Vector2(-10, -4), Vector2(-10, 4)]), Color(0.95, 0.92, 0.75))

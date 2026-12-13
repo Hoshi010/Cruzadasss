@@ -1,0 +1,310 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://personagens/capivara/quadros/parado.png" id="tex_parado"]
+[ext_resource type="Texture2D" path="res://personagens/capivara/quadros/andando.png" id="tex_andando"]
+[ext_resource type="Texture2D" path="res://personagens/capivara/quadros/nadando.png" id="tex_nadando"]
+[ext_resource type="Texture2D" path="res://personagens/capivara/quadros/abaixado.png" id="tex_abaixado"]
+[ext_resource type="Texture2D" path="res://personagens/capivara/quadros/pulando.png" id="tex_pulando"]
+[ext_resource type="Texture2D" path="res://personagens/capivara/quadros/caindo.png" id="tex_caindo"]
+[ext_resource type="Texture2D" path="res://personagens/capivara/quadros/carregada.png" id="tex_carregada"]
+[ext_resource type="Texture2D" path="res://personagens/capivara/quadros/arremessada.png" id="tex_arremessada"]
+[ext_resource type="Texture2D" path="res://personagens/capivara/quadros/empurrando.png" id="tex_empurrando"]
+[ext_resource type="Texture2D" path="res://personagens/capivara/quadros/morto.png" id="tex_morto"]
+
+[sub_resource type="AtlasTexture" id="q_parado_0"]
+atlas = ExtResource("tex_parado")
+region = Rect2(0, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_andando_0"]
+atlas = ExtResource("tex_andando")
+region = Rect2(0, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_andando_1"]
+atlas = ExtResource("tex_andando")
+region = Rect2(234, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_andando_2"]
+atlas = ExtResource("tex_andando")
+region = Rect2(468, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_andando_3"]
+atlas = ExtResource("tex_andando")
+region = Rect2(702, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_andando_4"]
+atlas = ExtResource("tex_andando")
+region = Rect2(936, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_andando_5"]
+atlas = ExtResource("tex_andando")
+region = Rect2(1170, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_andando_6"]
+atlas = ExtResource("tex_andando")
+region = Rect2(1404, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_nadando_0"]
+atlas = ExtResource("tex_nadando")
+region = Rect2(0, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_nadando_1"]
+atlas = ExtResource("tex_nadando")
+region = Rect2(234, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_nadando_2"]
+atlas = ExtResource("tex_nadando")
+region = Rect2(468, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_nadando_3"]
+atlas = ExtResource("tex_nadando")
+region = Rect2(702, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_nadando_4"]
+atlas = ExtResource("tex_nadando")
+region = Rect2(936, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_nadando_5"]
+atlas = ExtResource("tex_nadando")
+region = Rect2(1170, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_nadando_6"]
+atlas = ExtResource("tex_nadando")
+region = Rect2(1404, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_abaixado_0"]
+atlas = ExtResource("tex_abaixado")
+region = Rect2(0, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_abaixado_1"]
+atlas = ExtResource("tex_abaixado")
+region = Rect2(234, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_abaixado_2"]
+atlas = ExtResource("tex_abaixado")
+region = Rect2(468, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_abaixado_3"]
+atlas = ExtResource("tex_abaixado")
+region = Rect2(702, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_abaixado_4"]
+atlas = ExtResource("tex_abaixado")
+region = Rect2(936, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_pulando_0"]
+atlas = ExtResource("tex_pulando")
+region = Rect2(0, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_pulando_1"]
+atlas = ExtResource("tex_pulando")
+region = Rect2(234, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_pulando_2"]
+atlas = ExtResource("tex_pulando")
+region = Rect2(468, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_caindo_0"]
+atlas = ExtResource("tex_caindo")
+region = Rect2(0, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_caindo_1"]
+atlas = ExtResource("tex_caindo")
+region = Rect2(234, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_carregada_0"]
+atlas = ExtResource("tex_carregada")
+region = Rect2(0, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_arremessada_0"]
+atlas = ExtResource("tex_arremessada")
+region = Rect2(0, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_empurrando_0"]
+atlas = ExtResource("tex_empurrando")
+region = Rect2(0, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_empurrando_1"]
+atlas = ExtResource("tex_empurrando")
+region = Rect2(234, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_empurrando_2"]
+atlas = ExtResource("tex_empurrando")
+region = Rect2(468, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_empurrando_3"]
+atlas = ExtResource("tex_empurrando")
+region = Rect2(702, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_empurrando_4"]
+atlas = ExtResource("tex_empurrando")
+region = Rect2(936, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_empurrando_5"]
+atlas = ExtResource("tex_empurrando")
+region = Rect2(1170, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_empurrando_6"]
+atlas = ExtResource("tex_empurrando")
+region = Rect2(1404, 0, 234, 185)
+
+[sub_resource type="AtlasTexture" id="q_morto_0"]
+atlas = ExtResource("tex_morto")
+region = Rect2(0, 0, 234, 185)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("q_parado_0")
+}],
+"loop": true,
+"name": &"parado",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("q_andando_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_andando_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_andando_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_andando_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_andando_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_andando_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_andando_6")
+}],
+"loop": true,
+"name": &"andando",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("q_nadando_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_nadando_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_nadando_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_nadando_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_nadando_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_nadando_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_nadando_6")
+}],
+"loop": true,
+"name": &"nadando",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("q_abaixado_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_abaixado_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_abaixado_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_abaixado_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_abaixado_4")
+}],
+"loop": false,
+"name": &"abaixado",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("q_pulando_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_pulando_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_pulando_2")
+}],
+"loop": false,
+"name": &"pulando",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("q_caindo_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_caindo_1")
+}],
+"loop": false,
+"name": &"caindo",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("q_carregada_0")
+}],
+"loop": true,
+"name": &"carregada",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("q_arremessada_0")
+}],
+"loop": true,
+"name": &"arremessada",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("q_empurrando_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_empurrando_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_empurrando_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_empurrando_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_empurrando_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_empurrando_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("q_empurrando_6")
+}],
+"loop": true,
+"name": &"empurrando",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("q_morto_0")
+}],
+"loop": false,
+"name": &"morto",
+"speed": 6.0
+}]

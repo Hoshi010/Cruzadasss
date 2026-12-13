@@ -1,7 +1,8 @@
 class_name Fumaca
 extends CPUParticles2D
 ## Nuvem de fumaça que aparece uma vez e se apaga sozinha (morte de personagem).
-## CPUParticles2D: funciona igual no Windows e na Web.
+## CPUParticles2D: funciona igual no Windows e na Web. Nuvenzinhas rabiscadas
+## (efeitos/tracos/nuvem.svg) que andam a 12 quadros por segundo, como o lápis.
 ##   Fumaca.soltar(get_parent(), global_position)
 
 const COR := Color(0.85, 0.82, 0.78)
@@ -19,7 +20,8 @@ func _ready() -> void:
 	one_shot = true
 	explosiveness = 0.85
 	amount = 22
-	lifetime = 0.7
+	lifetime = 0.75
+	fixed_fps = roundi(Lapis.FPS)
 	emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
 	emission_sphere_radius = 18.0
 	direction = Vector2.UP
@@ -29,9 +31,11 @@ func _ready() -> void:
 	gravity = Vector2(0, -90)
 	damping_min = 60.0
 	damping_max = 100.0
-	scale_amount_min = 0.6
-	scale_amount_max = 1.2
-	texture = textura_bolinha()
+	angle_min = -40.0
+	angle_max = 40.0
+	scale_amount_min = 0.45
+	scale_amount_max = 0.8
+	texture = Particulas.NUVEM
 	var curva := Curve.new()
 	curva.add_point(Vector2(0.0, 0.6))
 	curva.add_point(Vector2(0.3, 1.0))

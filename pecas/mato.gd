@@ -1,7 +1,7 @@
 @tool
 class_name Mato
 extends StaticBody2D
-## Mato fechado: bloqueia os dois. Só o facão do caboclo corta.
+## Mato fechado: bloqueia os dois. Só o facão do matuto corta.
 ## Canto superior esquerdo na posição do nó; tamanho em tiles.
 
 const TAMANHO_TILE := 64
@@ -25,6 +25,10 @@ func receber_facao(_quem: Node) -> void:
 		return
 	_cortado = true
 	_forma.set_deferred(&"disabled", true)
+	var tamanho := Vector2(tamanho_tiles * TAMANHO_TILE)
+	Particulas.pedacos(get_parent(), global_position + tamanho * 0.5,
+		[Color(0.32, 0.62, 0.25), Color(0.2, 0.45, 0.18), Color(0.55, 0.7, 0.3)])
+	Impacto.tremer(0.15)
 	var tween := create_tween()
 	tween.tween_property(self, "modulate:a", 0.0, 0.2)
 	tween.tween_callback(queue_free)

@@ -5,7 +5,7 @@
 [node name="Inicio" type="Node2D"]
 script = ExtResource("1_s")
 
-[node name="Caboclo" type="Marker2D" parent="."]
+[node name="Matuto" type="Marker2D" parent="."]
 
 [node name="Capivara" type="Marker2D" parent="."]
 position = Vector2(128, 0)

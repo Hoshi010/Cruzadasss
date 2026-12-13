@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" format=3]
+
+[ext_resource type="FontFile" path="res://arte/terceiros/fontes/gochi_hand/GochiHand-Regular.ttf" id="1_fonte"]
+
+[resource]
+font = ExtResource("1_fonte")
+font_size = 210
+font_color = Color(0.09, 0.08, 0.08, 1)
+outline_size = 22
+outline_color = Color(0.93, 0.9, 0.84, 0.85)

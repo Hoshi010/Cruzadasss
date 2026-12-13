@@ -22,6 +22,9 @@ func _ready() -> void:
 			"%s usa o horário certo" % caminho.get_file())
 		fase.free()
 	print("\n%s (%d falha(s))" % ["TUDO OK" if _falhas == 0 else "FALHOU", _falhas])
+	# Som tocando na hora de fechar deixa aviso de vazamento: para tudo e espera um pouco.
+	Audio.parar_tudo()
+	await get_tree().create_timer(0.1, true).timeout
 	get_tree().quit(1 if _falhas > 0 else 0)
 
 
@@ -30,6 +33,7 @@ func _testar_tema(tema: Cenario.Tema) -> void:
 	print(nome)
 	var cenario := CENA.instantiate() as Cenario
 	cenario.tema = tema
+	cenario.tingir_fase = true  # desligado por padrão no estilo a lápis; aqui testa a tinta
 	add_child(cenario)
 	await get_tree().process_frame
 	var camadas: Array[Parallax2D] = []
@@ -58,12 +62,14 @@ func _testar_tema(tema: Cenario.Tema) -> void:
 	var t_bando := bando._t
 	var angulo := catavento._angulo
 	var giro := planta.rotation + planta.skew
-	for i in 20:
-		await get_tree().process_frame
+	# O cenário anda em degraus de 1/12 s: espera alguns degraus.
+	await get_tree().create_timer(0.3).timeout
 	_checar(bando._t > t_bando and catavento._angulo > angulo and not is_equal_approx(planta.rotation + planta.skew, giro),
 		"bichos voam, catavento gira e plantas balançam")
 	var nuvens := cenario.get_node_or_null(^"Nuvens") as Parallax2D
-	_checar(nuvens != null and nuvens.autoscroll.x != 0.0, "nuvens andam sozinhas")
+	_checar(nuvens != null and nuvens.scroll_offset.x != 0.0, "nuvens andam sozinhas")
+	_checar(is_equal_approx(fposmod(bando._t * Lapis.FPS + 0.5, 1.0), 0.5),
+		"bichos andam em degraus de 1/12 s (FPS baixo do lápis)")
 	var luz := cenario.get_node_or_null(^"Luz") as CanvasModulate
 	match tema:
 		Cenario.Tema.MANHA:

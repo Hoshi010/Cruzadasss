@@ -1,7 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://personagens/capivara/capivara.gd" id="1_capi"]
 [ext_resource type="Script" path="res://personagens/capivara/barra_folego.gd" id="2_barra"]
+[ext_resource type="Script" path="res://personagens/capivara/boneco_capivara.gd" id="3_boneco"]
+[ext_resource type="SpriteFrames" path="res://personagens/capivara/capivara_quadros.tres" id="9_quadros"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_capi"]
 radius = 26.0
@@ -37,21 +39,16 @@ one_way_collision = true
 
 [node name="Visual" type="Node2D" parent="."]
 
-[node name="Corpo" type="Polygon2D" parent="Visual"]
-color = Color(0.55, 0.38, 0.22, 1)
-polygon = PackedVector2Array(-44, -10, -40, -40, -22, -50, 22, -50, 36, -46, 44, -30, 46, -12, 40, 0, -40, 0)
+[node name="Boneco" type="Node2D" parent="Visual"]
+script = ExtResource("3_boneco")
 
-[node name="Focinho" type="Polygon2D" parent="Visual"]
-color = Color(0.46, 0.31, 0.18, 1)
-polygon = PackedVector2Array(34, -48, 50, -44, 52, -30, 40, -26)
-
-[node name="Orelha" type="Polygon2D" parent="Visual"]
-color = Color(0.4, 0.27, 0.15, 1)
-polygon = PackedVector2Array(22, -50, 26, -57, 31, -49)
-
-[node name="Olho" type="Polygon2D" parent="Visual"]
-color = Color(0.1, 0.07, 0.05, 1)
-polygon = PackedVector2Array(34, -43, 38, -43, 38, -39, 34, -39)
+[node name="Animacao" type="AnimatedSprite2D" parent="Visual"]
+scale = Vector2(0.5000, 0.5000)
+sprite_frames = ExtResource("9_quadros")
+animation = &"parado"
+autoplay = "parado"
+offset = Vector2(0.0, -88.5)
+metadata/sem_lapis = true
 
 [node name="BarraFolego" type="Node2D" parent="."]
 position = Vector2(0, -78)

@@ -17,7 +17,7 @@ const TAMANHO_TILE := 64
 ## Segundos para abrir ou fechar.
 @export var tempo_movimento: float = 0.4
 
-## Camadas de quem a porteira esmaga ao fechar: caboclo e capivara.
+## Camadas de quem a porteira esmaga ao fechar: matuto e capivara.
 const CAMADAS_ESMAGAVEIS := 2 | 4
 ## Folga nas laterais: encostar do lado da porteira não mata, só estar embaixo dela.
 const FOLGA_LATERAL := 10.0
@@ -75,6 +75,9 @@ func _esmagar() -> void:
 
 
 func _mover() -> void:
+	Audio.tocar_sfx(&"porteira")
+	if aberta:
+		Particulas.brilho(get_parent(), global_position + Vector2(tamanho_tiles.x * TAMANHO_TILE * 0.5, 16))
 	if _tween:
 		_tween.kill()
 	var alvo := _posicao_fechada

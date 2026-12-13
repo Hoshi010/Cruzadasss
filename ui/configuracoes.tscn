@@ -1,0 +1,71 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/configuracoes.gd" id="1_conf"]
+
+[node name="Configuracoes" type="GridContainer"]
+columns = 3
+theme_override_constants/h_separation = 36
+theme_override_constants/v_separation = 22
+script = ExtResource("1_conf")
+
+[node name="RotuloMusica" type="Label" parent="."]
+layout_mode = 2
+text = "Música"
+
+[node name="Musica" type="HSlider" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 40)
+layout_mode = 2
+size_flags_vertical = 4
+step = 10.0
+value = 70.0
+
+[node name="PorcentagemMusica" type="Label" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "70%"
+horizontal_alignment = 2
+
+[node name="RotuloEfeitos" type="Label" parent="."]
+layout_mode = 2
+text = "Efeitos"
+
+[node name="Efeitos" type="HSlider" parent="."]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(380, 40)
+layout_mode = 2
+size_flags_vertical = 4
+step = 10.0
+value = 80.0
+
+[node name="PorcentagemEfeitos" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+text = "80%"
+horizontal_alignment = 2
+
+[node name="RotuloTelaCheia" type="Label" parent="."]
+layout_mode = 2
+text = "Tela cheia"
+
+[node name="TelaCheia" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+toggle_mode = true
+text = "Desligada"
+
+[node name="Vazio" type="Control" parent="."]
+layout_mode = 2
+
+[node name="RotuloEfeitosTela" type="Label" parent="."]
+layout_mode = 2
+text = "Tremor e distorção"
+
+[node name="EfeitosTela" type="Button" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+toggle_mode = true
+text = "Ligados"

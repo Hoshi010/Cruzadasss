@@ -1,0 +1,92 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://ui/tela_fim.gd" id="1_fim"]
+[ext_resource type="PackedScene" path="res://cenario/cenario.tscn" id="2_cen"]
+[ext_resource type="Theme" path="res://ui/tema.tres" id="3_tema"]
+[ext_resource type="LabelSettings" path="res://ui/titulo_grande.tres" id="4_tit"]
+
+[node name="TelaFim" type="Node2D"]
+script = ExtResource("1_fim")
+
+[node name="Cenario" parent="." instance=ExtResource("2_cen")]
+tema = 1
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(960, 540)
+
+[node name="Interface" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Tela" type="Control" parent="Interface"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_tema")
+
+[node name="Veu" type="ColorRect" parent="Interface/Tela"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.95, 0.91, 0.84, 0.62)
+
+[node name="Centro" type="CenterContainer" parent="Interface/Tela"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Coluna" type="VBoxContainer" parent="Interface/Tela/Centro"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Titulo" type="Label" parent="Interface/Tela/Centro/Coluna"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Obrigado por jogar!"
+label_settings = ExtResource("4_tit")
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="Interface/Tela/Centro/Coluna"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "O Matuto e a Capivara cruzaram o sertão juntos."
+horizontal_alignment = 1
+
+[node name="Creditos" type="Label" parent="Interface/Tela/Centro/Coluna"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Piauí Indie Game Jam
+
+Colossos125 — Dev
+Tupinambá Melo — Level Designer
+Jarvas (João Francisco) — Arte
+
+Fonte: Gochi Hand, de Juan Pablo del Peral (SIL OFL 1.1)
+Tileset, música e sons: originais do projeto"
+horizontal_alignment = 1
+
+[node name="Botoes" type="HBoxContainer" parent="Interface/Tela/Centro/Coluna"]
+layout_mode = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="JogarDeNovo" type="Button" parent="Interface/Tela/Centro/Coluna/Botoes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Jogar de novo"
+
+[node name="MenuInicial" type="Button" parent="Interface/Tela/Centro/Coluna/Botoes"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Menu inicial"

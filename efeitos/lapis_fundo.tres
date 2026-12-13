@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://efeitos/lapis.gdshader" id="1_lapis"]
+
+[resource]
+shader = ExtResource("1_lapis")
+shader_parameter/clarear = -0.05
+shader_parameter/mancha = 0.55
+shader_parameter/espacamento = 4.5
+shader_parameter/grossura = 1.4
+shader_parameter/angulo = 0.3
+shader_parameter/fluxo = 80.0
+shader_parameter/escala_fluxo = 0.004
+shader_parameter/ondular = 1.0
+shader_parameter/contraste = 1.1

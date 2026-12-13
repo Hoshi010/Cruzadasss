@@ -1,28 +1,35 @@
-class_name Caboclo
+class_name Matuto
 extends BaseJogador
-## Caboclo (P1): alto, chapéu de couro.
+## Matuto (P1): alto, chapéu de couro.
 ##
-## - Anda e pula alto (4 tiles). Os números de pulo ficam no caboclo.tscn.
+## - Anda e pula alto (4 tiles). Os números de pulo ficam no matuto.tscn.
 ## - F (p1_acao): pega a capivara ou a pedra que estiver na frente; F de novo arremessa.
 ##   Segurando, anda e pula normal. Arremesso: ~6 tiles no chão; pulando, sai mais longe (~8).
 ## - G (p1_ataque): facão. Corta mato e corda; mata inimigos (quem tiver receber_facao()).
+##   Não dá para usar o facão segurando alguma coisa: arremesse primeiro.
 ## - Monta na capivara pulando em cima dela. Montado, não anda (ela dirige), mas usa
 ##   facão e pega coisas. Desce pulando. Montado segurando algo: a capivara fica travada.
 ## - Morre na água funda. Afunda e morre na lama. Não cabe no túnel.
 
 @export_group("Pegar e arremessar")
-## Distância dos pés do caboclo até a base da carga (um pouco acima do chapéu).
+## Distância dos pés do matuto até a base da carga (um pouco acima do chapéu).
 @export var altura_carga: float = 142.0
 ## Velocidade do arremesso para a frente (x) e para cima (y negativo).
 @export var velocidade_arremesso: Vector2 = Vector2(430.0, -980.0)
 ## Multiplica a velocidade x quando o arremesso sai no ar (alcance maior pulando).
 @export var bonus_arremesso_no_ar: float = 1.05
+## Espera até as mãos alcançarem a carga (quadro 3 da animação de pegar, a 12 quadros/s).
+@export var atraso_pegar: float = 0.17
+## Espera até os braços soltarem a carga (quadro 2 da animação de arremesso).
+@export var atraso_arremesso: float = 0.08
 
 @export_group("Facão")
 ## Tempo em que o golpe acerta (s).
 @export var duracao_golpe: float = 0.15
+## Espera até a lâmina descer (quadro 5 da animação do facão, a 14 quadros/s).
+@export var atraso_golpe: float = 0.28
 ## Tempo mínimo entre dois golpes (s).
-@export var recarga_golpe: float = 0.35
+@export var recarga_golpe: float = 0.5
 
 @export_group("Fraquezas")
 ## Quanto os pés podem passar da superfície da água antes de morrer (px).
@@ -40,18 +47,20 @@ var _na_agua: AguaFunda = null
 var _afundando: bool = false
 var _tick_fim_afundar: int = 0
 var _tick_fim_golpe: int = NUNCA
+var _tick_inicio_golpe: int = NUNCA
+var _carga_a_pegar: Node2D = null
+var _tick_pegar: int = NUNCA
+var _tick_soltar: int = NUNCA
 var _tick_proximo_golpe: int = 0
 var _ja_golpeados: Array[Node] = []
 
 @onready var alcance_pegar: Area2D = $AlcancePegar
 @onready var facao: Area2D = $Facao
-@onready var lamina: Node2D = $Visual/Lamina
 
 
 func _ready() -> void:
 	super()
-	add_to_group(&"caboclo")
-	lamina.visible = false
+	add_to_group(&"matuto")
 
 
 func _movimento_especial(delta: float) -> bool:
@@ -72,17 +81,19 @@ func _ler_direcao() -> float:
 func _antes_do_movimento(_delta: float) -> void:
 	_posicionar_areas()
 	if controle_ativo:
-		if Input.is_action_just_pressed(_acao_acao):
+		if Input.is_action_just_pressed(_acao_acao) and _carga_a_pegar == null and _tick_soltar == NUNCA:
 			if segurando != null:
 				_arremessar()
 			else:
 				_tentar_pegar()
-		if Input.is_action_just_pressed(acao(&"ataque")):
-			_golpear()
-	if _tick <= _tick_fim_golpe:
+		if Input.is_action_just_pressed(acao(&"ataque")) and segurando == null:
+			_golpear()  # com algo na mão, o facão fica na bainha
+	if _tick_inicio_golpe <= _tick and _tick <= _tick_fim_golpe:
 		_aplicar_golpe()
-	else:
-		lamina.visible = false
+	if _carga_a_pegar != null and _tick >= _tick_pegar:
+		_concluir_pegar()
+	if _tick_soltar != NUNCA and _tick >= _tick_soltar:
+		_soltar_carga()
 
 
 func _depois_do_movimento(_delta: float) -> void:
@@ -141,13 +152,33 @@ func _tentar_pegar() -> void:
 			menor_distancia = distancia
 			melhor = corpo
 	if melhor != null:
-		segurando = melhor
-		melhor.ser_pego(self)
-		_posicionar_carga()
+		tocar_acao(&"pegar")
+		_carga_a_pegar = melhor
+		_tick_pegar = _tick + roundi(atraso_pegar * Engine.physics_ticks_per_second)
+
+
+func _concluir_pegar() -> void:
+	var carga := _carga_a_pegar
+	_carga_a_pegar = null
+	_tick_pegar = NUNCA
+	if not is_instance_valid(carga) or not carga.pode_ser_pego(self):
+		return
+	Audio.tocar_sfx(&"pegar")
+	segurando = carga
+	carga.ser_pego(self)
+	_posicionar_carga()
 
 
 func _arremessar() -> void:
 	tocar_acao(&"arremesso")
+	_tick_soltar = _tick + roundi(atraso_arremesso * Engine.physics_ticks_per_second)
+
+
+func _soltar_carga() -> void:
+	_tick_soltar = NUNCA
+	if segurando == null:
+		return
+	Audio.tocar_sfx(&"arremesso")
 	var velocidade := velocidade_arremesso
 	velocidade.x *= direcao_olhar
 	if not is_on_floor():
@@ -168,11 +199,12 @@ func _golpear() -> void:
 	if _tick < _tick_proximo_golpe:
 		return
 	tocar_acao(&"facao")
+	Audio.tocar_sfx(&"facao", 0.12)
 	var taxa := float(Engine.physics_ticks_per_second)
-	_tick_fim_golpe = _tick + roundi(duracao_golpe * taxa)
+	_tick_inicio_golpe = _tick + roundi(atraso_golpe * taxa)
+	_tick_fim_golpe = _tick_inicio_golpe + roundi(duracao_golpe * taxa)
 	_tick_proximo_golpe = _tick + roundi(recarga_golpe * taxa)
 	_ja_golpeados.clear()
-	lamina.visible = true
 
 
 func _aplicar_golpe() -> void:
@@ -191,6 +223,10 @@ func _aplicar_golpe() -> void:
 			continue
 		_ja_golpeados.append(alvo)
 		alvo.receber_facao(self)
+		var ponto := (alvo as Node2D).global_position if alvo is Node2D else facao.global_position
+		Particulas.faiscas(get_parent(), ponto.lerp(facao.global_position + Vector2(0, -60), 0.5),
+			Vector2(direcao_olhar, -0.4))
+		Impacto.golpe(0.35)
 
 
 ## As áreas de pegar e do facão ficam na frente; não usam escala negativa (a física não gosta).
@@ -218,3 +254,20 @@ func entrar_lama(_lama: Lama) -> void:
 	velocity = Vector2.ZERO
 	_tick_fim_afundar = _tick + roundi(tempo_afundar_lama * Engine.physics_ticks_per_second)
 	mudar_estado(&"afundando")
+
+
+func _pode_abaixar() -> bool:
+	return segurando == null and montado_em == null
+
+
+func _nome_animacao() -> StringName:
+	if estado == ESTADO_MORTO or estado == &"afundando":
+		return estado
+	if montado_em != null:
+		return &"montado"
+	if segurando != null:
+		if estado == ESTADO_ANDANDO:
+			return &"andando_segurando"
+		if estado == ESTADO_PARADO:
+			return &"segurando"
+	return estado

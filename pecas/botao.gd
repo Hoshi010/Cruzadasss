@@ -1,7 +1,7 @@
 @tool
 class_name Botao
 extends Area2D
-## Botão de pressão no chão. Apertado por caboclo, capivara, caixa, tronco ou pedra.
+## Botão de pressão no chão. Apertado por matuto, capivara, caixa, tronco ou pedra.
 ##
 ## Liga com porteiras pelo `id` (mesmo texto nos dois). Origem no centro da base,
 ## em cima do chão.
@@ -40,6 +40,9 @@ func _atualizar() -> void:
 	if novo == ativo:
 		return
 	ativo = novo
+	Audio.tocar_sfx(&"botao", 0.0)
+	if ativo:
+		Particulas.brilho(get_parent(), global_position + Vector2(0, -12))
 	queue_redraw()
 	Eventos.botao_mudou.emit(id, ativo, self)
 

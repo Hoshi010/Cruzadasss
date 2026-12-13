@@ -27,3 +27,6 @@ export/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Quadros soltos do Blender (o empacotador gera as folhas em personagens/)
+arte/blender/saida/

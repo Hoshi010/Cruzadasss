@@ -20,17 +20,20 @@ func _ready() -> void:
 	Eventos.jogador_morreu.connect(func(j: Node) -> void: _mortos.append(j))
 	_fase = FASE.instantiate()
 	add_child(_fase)
-	_cab = _fase.get_node("Caboclo")
+	_cab = _fase.get_node("Matuto")
 	_capi = _fase.get_node("Capivara")
 	_cam = _fase.get_node("CameraDupla")
 	await _rodar()
 	print("\n%s (%d falha(s))" % ["TUDO OK" if _falhas == 0 else "FALHOU", _falhas])
+	# Som tocando na hora de fechar deixa aviso de vazamento: para tudo e espera um pouco.
+	Audio.parar_tudo()
+	await get_tree().create_timer(0.1, true).timeout
 	get_tree().quit(1 if _falhas > 0 else 0)
 
 
 func _rodar() -> void:
 	await _ticks(40)
-	_checar(_cab.is_on_floor(), "caboclo pousa no chão")
+	_checar(_cab.is_on_floor(), "matuto pousa no chão")
 	_checar(_capi.is_on_floor(), "capivara pousa no chão")
 
 	await _testar_pulo(_cab, &"p1_cima", 4.0)
@@ -41,6 +44,8 @@ func _rodar() -> void:
 	await _testar_costas()
 	await _testar_puxo()
 	await _testar_bordas()
+	await _testar_abaixar()
+	await _testar_abaixar_capivara()
 	await _testar_queda()
 
 
@@ -84,9 +89,9 @@ func _testar_corrida() -> void:
 	await _ticks(30)
 	var vx := _cab.velocity.x
 	Input.action_release(&"p1_direita")
-	_checar(absf(vx - 384.0) < 5.0, "caboclo corre a 6 tiles/s (%.0f px/s)" % vx)
+	_checar(absf(vx - 384.0) < 5.0, "matuto corre a 6 tiles/s (%.0f px/s)" % vx)
 	await _ticks(15)
-	_checar(absf(_cab.velocity.x) < 1.0, "caboclo para ao soltar a tecla")
+	_checar(absf(_cab.velocity.x) < 1.0, "matuto para ao soltar a tecla")
 
 
 func _testar_atravessar() -> void:
@@ -97,7 +102,7 @@ func _testar_atravessar() -> void:
 	await _ticks(50)
 	Input.action_release(&"p1_direita")
 	_checar(_cab.global_position.x > _capi.global_position.x + 50.0,
-		"caboclo atravessa a capivara de lado")
+		"matuto atravessa a capivara de lado")
 
 
 func _testar_costas() -> void:
@@ -108,13 +113,13 @@ func _testar_costas() -> void:
 	await _ticks(40)
 	var dy := _capi.global_position.y - _cab.global_position.y
 	_checar(_cab.is_on_floor() and dy > 50.0 and dy < 70.0,
-		"caboclo pousa nas costas da capivara (%.0f px acima dos pés dela)" % dy)
+		"matuto pousa nas costas da capivara (%.0f px acima dos pés dela)" % dy)
 	var x0 := _cab.global_position.x
 	Input.action_press(&"p2_direita")
 	await _ticks(40)
 	Input.action_release(&"p2_direita")
 	_checar(_cab.global_position.x - x0 > 100.0,
-		"caboclo é levado quando a capivara anda (%.0f px)" % (_cab.global_position.x - x0))
+		"matuto é levado quando a capivara anda (%.0f px)" % (_cab.global_position.x - x0))
 
 
 func _testar_puxo() -> void:
@@ -136,7 +141,7 @@ func _testar_puxo() -> void:
 
 
 func _testar_bordas() -> void:
-	# Capivara parada no começo do chão do meio; caboclo corre no trecho plano do fim.
+	# Capivara parada no começo do chão do meio; matuto corre no trecho plano do fim.
 	# Puxo desligado para medir só a parede.
 	var forca := _cam.forca_puxo
 	_cam.forca_puxo = 0.0
@@ -152,7 +157,58 @@ func _testar_bordas() -> void:
 	_checar(dist > maximo - 120.0 and dist <= maximo + 30.0,
 		"borda segura a distância máxima (%.0f px; limite %.0f)" % [dist, maximo])
 	var centro := _cam.get_screen_center_position()
-	_checar(absf(_cab.global_position.x - centro.x) < 960.0, "caboclo continua dentro da tela")
+	_checar(absf(_cab.global_position.x - centro.x) < 960.0, "matuto continua dentro da tela")
+
+
+func _testar_abaixar() -> void:
+	_colocar(_cab, 400.0)
+	_colocar(_capi, 300.0)  # perto: sem puxo da câmera
+	await _ticks(30)
+	var altura_em_pe := _cab.altura_corpo()
+	var x0 := _cab.global_position.x
+	Input.action_press(&"p1_baixo")
+	await _ticks(4)
+	_checar(_cab.abaixado and _cab.estado == BaseJogador.ESTADO_ABAIXADO, "segurar baixo abaixa")
+	_checar(_cab.altura_corpo() < altura_em_pe * 0.7, "abaixado a colisão encolhe")
+	Input.action_press(&"p1_direita")
+	Input.action_press(&"p1_cima")
+	await _ticks(20)
+	Input.action_release(&"p1_direita")
+	Input.action_release(&"p1_cima")
+	_checar(absf(_cab.global_position.x - x0) < 4.0 and _cab.is_on_floor(),
+		"abaixado não anda nem pula")
+	# Teto baixo logo acima: soltar baixo não levanta.
+	var teto := StaticBody2D.new()
+	var forma := CollisionShape2D.new()
+	var retangulo := RectangleShape2D.new()
+	retangulo.size = Vector2(200, 20)
+	forma.shape = retangulo
+	teto.add_child(forma)
+	_fase.add_child(teto)
+	teto.global_position = Vector2(_cab.global_position.x, _cab.global_position.y - altura_em_pe * 0.75)
+	await _ticks(2)
+	Input.action_release(&"p1_baixo")
+	await _ticks(4)
+	_checar(_cab.abaixado, "debaixo do teto continua abaixado")
+	teto.queue_free()
+	await _ticks(4)
+	_checar(not _cab.abaixado and is_equal_approx(_cab.altura_corpo(), altura_em_pe),
+		"sem teto levanta")
+
+
+func _testar_abaixar_capivara() -> void:
+	_colocar(_capi, 600.0)
+	_colocar(_cab, 400.0)
+	await _ticks(30)
+	var y0 := _capi.global_position.y
+	var altura := _capi.altura_corpo()
+	Input.action_press(&"p2_baixo")
+	await _ticks(20)
+	_checar(_capi.abaixado and _capi.altura_corpo() < altura * 0.75, "capivara abaixa e a colisão fica mais baixa")
+	_checar(absf(_capi.global_position.y - y0) < 1.0 and _capi.is_on_floor(),
+		"capivara abaixada continua no chão (não flutua)")
+	Input.action_release(&"p2_baixo")
+	await _ticks(10)
 
 
 func _testar_queda() -> void:

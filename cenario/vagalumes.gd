@@ -19,7 +19,10 @@ func configurar(quantos: int, largura: float, y_min: float, y_max: float, sement
 			rng.randf() * TAU, rng.randf_range(0.6, 1.4)])
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
+	var delta := Lapis.passo(self)  # anima a 12 quadros/s, como o lápis
+	if delta <= 0.0:
+		return
 	_t += delta
 	queue_redraw()
 

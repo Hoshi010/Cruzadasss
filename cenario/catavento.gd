@@ -13,7 +13,10 @@ var _angulo: float = 0.0
 var _t: float = 0.0
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
+	var delta := Lapis.passo(self)  # anima a 12 quadros/s, como o lápis
+	if delta <= 0.0:
+		return
 	_t += delta
 	_angulo += velocidade * (0.75 + 0.25 * sin(_t * 0.5)) * delta
 	queue_redraw()

@@ -1,0 +1,64 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://arte/terceiros/fontes/gochi_hand/GochiHand-Regular.ttf" id="1_fonte"]
+[ext_resource type="Texture2D" path="res://ui/arte/ponto.svg" id="2_ponto"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_botao"]
+content_margin_left = 28.0
+content_margin_top = 4.0
+content_margin_right = 28.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_vazio"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_painel"]
+content_margin_left = 40.0
+content_margin_top = 12.0
+content_margin_right = 40.0
+content_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_trilho"]
+color = Color(0.17, 0.16, 0.15, 0.45)
+thickness = 3
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_cheio"]
+color = Color(0.17, 0.16, 0.15, 1)
+thickness = 5
+
+[resource]
+default_font = ExtResource("1_fonte")
+default_font_size = 34
+Button/colors/font_color = Color(0.36, 0.34, 0.31, 1)
+Button/colors/font_disabled_color = Color(0.36, 0.34, 0.31, 0.5)
+Button/colors/font_focus_color = Color(0.09, 0.08, 0.08, 1)
+Button/colors/font_hover_color = Color(0.09, 0.08, 0.08, 1)
+Button/colors/font_hover_pressed_color = Color(0.09, 0.08, 0.08, 1)
+Button/colors/font_outline_color = Color(0.93, 0.9, 0.84, 0.85)
+Button/colors/font_pressed_color = Color(0.09, 0.08, 0.08, 1)
+Button/constants/outline_size = 12
+Button/font_sizes/font_size = 46
+Button/styles/disabled = SubResource("StyleBoxEmpty_botao")
+Button/styles/focus = SubResource("StyleBoxEmpty_vazio")
+Button/styles/hover = SubResource("StyleBoxEmpty_botao")
+Button/styles/hover_pressed = SubResource("StyleBoxEmpty_botao")
+Button/styles/normal = SubResource("StyleBoxEmpty_botao")
+Button/styles/pressed = SubResource("StyleBoxEmpty_botao")
+Faixa/base_type = &"PanelContainer"
+Faixa/styles/panel = SubResource("StyleBoxEmpty_vazio")
+GridContainer/constants/h_separation = 48
+GridContainer/constants/v_separation = 6
+HSlider/icons/grabber = ExtResource("2_ponto")
+HSlider/icons/grabber_highlight = ExtResource("2_ponto")
+HSlider/styles/focus = SubResource("StyleBoxEmpty_vazio")
+HSlider/styles/grabber_area = SubResource("StyleBoxLine_cheio")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxLine_cheio")
+HSlider/styles/slider = SubResource("StyleBoxLine_trilho")
+Label/colors/font_color = Color(0.17, 0.16, 0.15, 1)
+Label/colors/font_outline_color = Color(0.93, 0.9, 0.84, 0.85)
+Label/constants/outline_size = 10
+PanelContainer/styles/panel = SubResource("StyleBoxEmpty_painel")
+TituloFaixa/base_type = &"Label"
+TituloFaixa/colors/font_color = Color(0.09, 0.08, 0.08, 1)
+TituloFaixa/constants/outline_size = 14
+TituloFaixa/font_sizes/font_size = 66
+VBoxContainer/constants/separation = 6

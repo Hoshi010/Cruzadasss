@@ -1,7 +1,7 @@
 @tool
 class_name CeuCenario
 extends Node2D
-## Céu parado na tela: degradê, sol ou lua, estrelas piscando e estrela cadente.
+## Céu parado na tela: degradê, sol ou lua, raios de luz, estrelas piscando e estrela cadente.
 ## Coordenadas de TELA (0..1920, 0..1080); o horizonte fica em y = HORIZONTE.
 
 enum Astro { NENHUM, SOL, SOL_POENTE, LUA }
@@ -19,6 +19,9 @@ var astro_cor: Color = Color.WHITE
 var halo_cor: Color = Color(1, 1, 1, 0.3)
 var cor_estrela: Color = Color.WHITE
 var estrelas: bool = false
+## Raios de luz saindo do astro (cenario/raios.gdshader): força de 0 a 1 e cor.
+var raios: float = 0.0
+var cor_raios: Color = Color(1.0, 0.94, 0.78)
 ## Quanto o sol do poente desce (px) e em quantos segundos.
 var descida_poente: float = 130.0
 var tempo_poente: float = 240.0
@@ -32,6 +35,7 @@ var _proxima_cadente: float = 3.0
 var _cadente_de: Vector2
 var _cadente_dir: Vector2
 var _rng := RandomNumberGenerator.new()
+var _raios: Node2D
 
 
 func configurar(semente: int) -> void:
@@ -43,6 +47,7 @@ func configurar(semente: int) -> void:
 	_textura_degrade.width = 4
 	_textura_degrade.height = 256
 	_brilho = Fumaca.textura_bolinha()
+	_montar_raios()
 	_estrelas.clear()
 	if estrelas:
 		for i in 190:
@@ -51,7 +56,10 @@ func configurar(semente: int) -> void:
 	queue_redraw()
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
+	var delta := Lapis.passo(self)  # anima a 12 quadros/s, como o lápis
+	if delta <= 0.0:
+		return
 	_t += delta
 	if estrelas:
 		_atualizar_cadente(delta)
@@ -95,6 +103,7 @@ func _draw() -> void:
 			draw_circle(astro_pos, astro_raio, astro_cor)
 		Astro.SOL_POENTE:
 			var pos := astro_pos + Vector2(0, descida_poente * minf(_t / tempo_poente, 1.0))
+			_atualizar_raios(pos)  # os raios descem junto com o sol
 			_halo(pos, astro_raio * 3.6)
 			draw_circle(pos, astro_raio, astro_cor)
 		Astro.LUA:
@@ -104,6 +113,33 @@ func _draw() -> void:
 			draw_circle(astro_pos + Vector2(-12, -8), astro_raio * 0.22, cratera)
 			draw_circle(astro_pos + Vector2(14, 10), astro_raio * 0.16, cratera)
 			draw_circle(astro_pos + Vector2(4, -18), astro_raio * 0.1, cratera)
+
+
+## Os raios ficam num filho com shader próprio, desenhado logo acima do céu e do astro
+## (e atrás das camadas de montanhas, que têm z maior).
+func _montar_raios() -> void:
+	if _raios:
+		_raios.queue_free()
+		_raios = null
+	if raios <= 0.0 or astro == Astro.NENHUM:
+		return
+	_raios = Node2D.new()
+	_raios.name = "Raios"
+	_raios.set_meta(&"sem_lapis", true)
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://cenario/raios.gdshader")
+	material.set_shader_parameter(&"forca", raios)
+	material.set_shader_parameter(&"cor", cor_raios)
+	_raios.material = material
+	_raios.draw.connect(func() -> void:
+		_raios.draw_rect(Rect2(X0, -1200.0, LARGURA, HORIZONTE + 1300.0), Color.WHITE))
+	add_child(_raios)
+	_atualizar_raios(astro_pos)
+
+
+func _atualizar_raios(centro: Vector2) -> void:
+	if _raios:
+		(_raios.material as ShaderMaterial).set_shader_parameter(&"origem", centro)
 
 
 func _halo(centro: Vector2, raio: float) -> void:

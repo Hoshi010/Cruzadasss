@@ -1,0 +1,63 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://personagens/matuto/matuto.gd" id="1_cab"]
+[ext_resource type="Script" path="res://personagens/matuto/boneco_matuto.gd" id="2_boneco"]
+[ext_resource type="SpriteFrames" path="res://personagens/matuto/matuto_quadros.tres" id="9_quadros"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cab"]
+radius = 20.0
+height = 124.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pegar"]
+size = Vector2(72, 170)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_facao"]
+size = Vector2(84, 112)
+
+[node name="Matuto" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 3601
+floor_snap_length = 8.0
+script = ExtResource("1_cab")
+prefixo = &"p1"
+velocidade_pulo = -1137.78
+gravidade_subida = 2528.4
+gravidade_queda = 3286.91
+quadros_pouso = 2
+
+[node name="Colisao" type="CollisionShape2D" parent="."]
+position = Vector2(0, -62)
+shape = SubResource("CapsuleShape2D_cab")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Boneco" type="Node2D" parent="Visual"]
+script = ExtResource("2_boneco")
+
+[node name="Animacao" type="AnimatedSprite2D" parent="Visual"]
+scale = Vector2(0.5000, 0.5000)
+sprite_frames = ExtResource("9_quadros")
+animation = &"parado"
+autoplay = "parado"
+offset = Vector2(0, -180.0)
+metadata/sem_lapis = true
+
+[node name="AlcancePegar" type="Area2D" parent="."]
+position = Vector2(34, 0)
+collision_layer = 0
+collision_mask = 20
+monitorable = false
+
+[node name="Colisao" type="CollisionShape2D" parent="AlcancePegar"]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_pegar")
+
+[node name="Facao" type="Area2D" parent="."]
+position = Vector2(50, 0)
+collision_layer = 0
+collision_mask = 9
+monitorable = false
+
+[node name="Colisao" type="CollisionShape2D" parent="Facao"]
+position = Vector2(0, -60)
+shape = SubResource("RectangleShape2D_facao")

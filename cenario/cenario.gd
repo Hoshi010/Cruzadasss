@@ -10,6 +10,8 @@ extends Node2D
 ## Cada camada é um Parallax2D que se repete a cada LARGURA px: serve para fase de qualquer tamanho.
 ## Para trocar pela arte da artista: substitua o conteúdo de uma camada por um Sprite2D
 ## com a imagem (largura = LARGURA) e mantenha a escala da camada.
+## Tudo sai a lápis: cada camada tem seu material (LAPIS_CAMADAS), mais claro quanto
+## mais longe, com traços em curva que ondulam devagar como mato ao vento.
 
 enum Tema { MANHA, POR_DO_SOL, NOITE }
 
@@ -17,6 +19,51 @@ enum Tema { MANHA, POR_DO_SOL, NOITE }
 const LARGURA := 2560.0
 ## Y do chão das fases (o terreno cobre o que fica abaixo).
 const CHAO := 900.0
+
+## Valores do material de lápis por camada (ver efeitos/lapis.gdshader).
+const LAPIS_CAMADAS := {
+	"Ceu": {"clarear": 0.22, "mancha": 0.35, "espacamento": 7.0, "grossura": 1.0, "fluxo": 140.0, "ondular": 0.5},
+	"Nuvens": {"clarear": 0.25, "mancha": 0.3, "espacamento": 6.0, "grossura": 1.0, "fluxo": 60.0},
+	"SerraLonge": {"clarear": 0.12, "mancha": 0.45, "espacamento": 5.0, "grossura": 1.1},
+	"Bichos": {"clarear": 0.0, "fluxo": 0.0},
+	"Morros": {"clarear": 0.02, "mancha": 0.5, "espacamento": 4.5},
+	"Vegetacao": {"clarear": -0.06, "contraste": 1.15, "balanco": 2.0},
+	"Frente": {"clarear": -0.15, "contraste": 1.2, "balanco": 3.0},
+}
+
+## Papel, tinta e lápis de cor de cada horário. "clarear" soma em todas as camadas
+## (menos hachura cruzada no escuro); "cor_pecas" é o lápis de cor das peças e do
+## chão (à noite pouco, senão o marrom da terra briga com o azul); "personagens"
+## tinge o Matuto e a capivara.
+const LAPIS_TEMA := {
+	Tema.MANHA: {"papel": Color(0.91, 0.89, 0.85), "grafite": Color(0.13, 0.12, 0.12),
+		"cor_original": 0.35, "cor_pecas": 0.35, "clarear": 0.0, "personagens": Color(1, 1, 1)},
+	Tema.POR_DO_SOL: {"papel": Color(1.0, 0.86, 0.72), "grafite": Color(0.26, 0.09, 0.16),
+		"cor_original": 0.75, "cor_pecas": 0.6, "clarear": 0.08, "personagens": Color(1.0, 0.86, 0.8)},
+	Tema.NOITE: {"papel": Color(0.6, 0.67, 0.88), "grafite": Color(0.05, 0.06, 0.17),
+		"cor_original": 0.65, "cor_pecas": 0.12, "clarear": 0.28, "personagens": Color(0.74, 0.8, 1.0)},
+}
+
+## Raios de luz saindo do sol ou da lua (cenario/raios.gdshader): força e cor por horário.
+## Ficam na camada do céu, atrás das montanhas e das casas.
+const RAIOS_TEMA := {
+	Tema.MANHA: [0.45, Color(1.0, 0.94, 0.76)],
+	Tema.POR_DO_SOL: [0.85, Color(1.0, 0.66, 0.38)],
+	Tema.NOITE: [0.32, Color(0.72, 0.8, 1.0)],
+}
+
+## Pós-processamento de cada horário (efeitos/pos_processo.gdshader).
+const POS_TEMA := {
+	Tema.MANHA: {"vinheta": 0.34,
+		"cor_vinheta": Color(0.26, 0.17, 0.09), "luz_quente": Color(1.04, 0.99, 0.9),
+		"sombra_fria": Color(0.1, 0.07, 0.14), "saturacao": 1.05},
+	Tema.POR_DO_SOL: {"vinheta": 0.46,
+		"cor_vinheta": Color(0.3, 0.06, 0.15), "luz_quente": Color(1.08, 0.96, 0.86),
+		"sombra_fria": Color(0.16, 0.05, 0.2), "saturacao": 1.15},
+	Tema.NOITE: {"vinheta": 0.55,
+		"cor_vinheta": Color(0.03, 0.05, 0.17), "luz_quente": Color(0.96, 0.99, 1.06),
+		"sombra_fria": Color(0.04, 0.08, 0.22), "saturacao": 1.0},
+}
 
 const PALETAS := {
 	Tema.MANHA: {
@@ -65,7 +112,7 @@ const PALETAS := {
 		tema = valor
 		_reconstruir()
 ## Tinge a fase toda (terreno, personagens) com a luz do horário. O fundo já sai na cor certa.
-@export var tingir_fase: bool = true:
+@export var tingir_fase: bool = false:
 	set(valor):
 		tingir_fase = valor
 		_reconstruir()
@@ -101,11 +148,43 @@ func _reconstruir() -> void:
 	_montar_morros(p)
 	_montar_vegetacao(p)
 	_montar_frente(p)
+	var lt: Dictionary = LAPIS_TEMA[tema]
+	for camada in get_children():
+		var valores: Dictionary = (LAPIS_CAMADAS.get(String(camada.name), {}) as Dictionary).duplicate()
+		valores["realce_vermelho"] = 0.0
+		valores["papel"] = lt["papel"]
+		valores["grafite"] = lt["grafite"]
+		valores["cor_original"] = lt["cor_original"]
+		valores["clarear"] = float(valores.get("clarear", 0.0)) + float(lt["clarear"])
+		Lapis.aplicar_em(camada, Lapis.fundo(valores))
+	if not Engine.is_editor_hint():
+		Lapis.usar_paleta(lt["papel"], lt["grafite"], lt["cor_pecas"])
+		_tingir_personagens.call_deferred(lt["personagens"])
+		var pos: Dictionary = (POS_TEMA[tema] as Dictionary).duplicate()
+		_ajustar_pos_processo.call_deferred(pos)
 	if tingir:
 		var luz := CanvasModulate.new()
 		luz.name = "Luz"
 		luz.color = p["tinta"]
 		add_child(luz)
+
+
+## Os quadros do Matuto e da capivara já vêm desenhados: só ganham a luz do horário.
+func _tingir_personagens(cor: Color) -> void:
+	if not is_inside_tree():
+		return
+	for j in get_tree().get_nodes_in_group(&"jogadores"):
+		var visual := j.get_node_or_null(^"Visual") as CanvasItem
+		if visual:
+			visual.modulate = cor
+
+
+## A fase põe o PosProcesso depois do cenário: por isso vem adiado.
+func _ajustar_pos_processo(valores: Dictionary) -> void:
+	if not is_inside_tree():
+		return
+	for pos in get_tree().get_nodes_in_group(&"pos_processo"):
+		pos.usar_horario(valores)
 
 
 ## Cor final desejada, compensando a tinta da fase (o CanvasModulate multiplica tudo).
@@ -147,6 +226,8 @@ func _montar_ceu(p: Dictionary) -> void:
 	ceu.halo_cor = _c(p["halo"])
 	ceu.cor_estrela = _c(Color.WHITE)
 	ceu.estrelas = p["estrelas"]
+	ceu.raios = RAIOS_TEMA[tema][0]
+	ceu.cor_raios = _c(RAIOS_TEMA[tema][1])
 	camada.add_child(ceu)
 	ceu.configurar(_s)
 
@@ -155,7 +236,6 @@ func _montar_nuvens(p: Dictionary) -> void:
 	if p["nuvens"] <= 0:
 		return
 	var camada := _camada("Nuvens", 0.04, -96)
-	camada.autoscroll = Vector2(10.0, 0.0)
 	var nuvens := NuvensCenario.new()
 	nuvens.cor = _c(p["nuvem"])
 	nuvens.cor_sombra = _c(p["nuvem_sombra"])
