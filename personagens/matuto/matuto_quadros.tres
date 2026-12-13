@@ -12,6 +12,8 @@
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/afundando.png" id="tex_afundando"]
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/morto.png" id="tex_morto"]
 
+[ext_resource type="Texture2D" path="res://personagens/matuto/quadros/pegar_jogar.png" id="tex_pegar_jogar"]
+
 [sub_resource type="AtlasTexture" id="q_andando_0"]
 atlas = ExtResource("tex_andando")
 region = Rect2(0, 0, 335, 368)
@@ -68,14 +70,6 @@ region = Rect2(2880, 0, 480, 700)
 [sub_resource type="AtlasTexture" id="q_abaixado_0"]
 atlas = ExtResource("tex_abaixado")
 region = Rect2(0, 0, 335, 368)
-
-[sub_resource type="AtlasTexture" id="q_arremesso_0"]
-atlas = ExtResource("tex_arremesso")
-region = Rect2(0, 0, 335, 368)
-
-[sub_resource type="AtlasTexture" id="q_arremesso_1"]
-atlas = ExtResource("tex_arremesso")
-region = Rect2(335, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_segurando_0"]
 atlas = ExtResource("tex_segurando")
@@ -161,8 +155,76 @@ region = Rect2(960, 0, 480, 700)
 atlas = ExtResource("tex_parado")
 region = Rect2(1440, 0, 480, 700)
 
+[sub_resource type="AtlasTexture" id="q_pegar_0"]
+atlas = ExtResource("tex_pegar_jogar")
+region = Rect2(0, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_pegar_1"]
+atlas = ExtResource("tex_pegar_jogar")
+region = Rect2(480, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_pegar_2"]
+atlas = ExtResource("tex_pegar_jogar")
+region = Rect2(960, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_pegar_3"]
+atlas = ExtResource("tex_pegar_jogar")
+region = Rect2(1440, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_pegar_4"]
+atlas = ExtResource("tex_pegar_jogar")
+region = Rect2(1920, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_pegar_5"]
+atlas = ExtResource("tex_pegar_jogar")
+region = Rect2(2400, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_arremesso_0"]
+atlas = ExtResource("tex_pegar_jogar")
+region = Rect2(2880, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_arremesso_1"]
+atlas = ExtResource("tex_pegar_jogar")
+region = Rect2(3360, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_arremesso_2"]
+atlas = ExtResource("tex_pegar_jogar")
+region = Rect2(3840, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_arremesso_3"]
+atlas = ExtResource("tex_pegar_jogar")
+region = Rect2(4320, 0, 480, 700)
+
 [resource]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("q_pegar_0")
+},{
+
+"duration": 1.0,
+"texture": SubResource("q_pegar_1")
+},{
+
+"duration": 1.0,
+"texture": SubResource("q_pegar_2")
+},{
+
+"duration": 1.0,
+"texture": SubResource("q_pegar_3")
+},{
+
+"duration": 1.0,
+"texture": SubResource("q_pegar_4")
+},{
+
+"duration": 1.0,
+"texture": SubResource("q_pegar_5")
+}],
+"loop": false,
+"name": &"pegar",
+"speed": 12.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("q_parado_0")
@@ -313,13 +375,22 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("q_arremesso_0")
-}, {
+},{
+
 "duration": 1.0,
 "texture": SubResource("q_arremesso_1")
+},{
+
+"duration": 1.0,
+"texture": SubResource("q_arremesso_2")
+},{
+
+"duration": 1.0,
+"texture": SubResource("q_arremesso_3")
 }],
 "loop": false,
 "name": &"arremesso",
-"speed": 10.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,

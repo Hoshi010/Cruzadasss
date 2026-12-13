@@ -18,10 +18,10 @@ extends BaseJogador
 @export var velocidade_arremesso: Vector2 = Vector2(430.0, -980.0)
 ## Multiplica a velocidade x quando o arremesso sai no ar (alcance maior pulando).
 @export var bonus_arremesso_no_ar: float = 1.05
-## Espera até as mãos alcançarem a carga (quadro 4 da animação de pegar, a 14 quadros/s).
-@export var atraso_pegar: float = 0.22
+## Espera até as mãos alcançarem a carga (quadro 3 da animação de pegar, a 12 quadros/s).
+@export var atraso_pegar: float = 0.17
 ## Espera até os braços soltarem a carga (quadro 2 da animação de arremesso).
-@export var atraso_arremesso: float = 0.1
+@export var atraso_arremesso: float = 0.08
 
 @export_group("Facão")
 ## Tempo em que o golpe acerta (s).
