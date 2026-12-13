@@ -264,6 +264,11 @@ func _apertar(acao: StringName) -> void:
 	await _ticks(2)
 	Input.action_release(acao)
 	await _ticks(1)
+	# pegar, arremessar e o facão esperam o quadro da animação em que a mão chega
+	if acao.ends_with("_acao"):
+		await _ticks(14)
+	elif acao.ends_with("_ataque"):
+		await _ticks(28)
 
 
 func _ticks(n: int) -> void:

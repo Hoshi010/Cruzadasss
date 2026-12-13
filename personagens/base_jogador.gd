@@ -70,6 +70,9 @@ const NUNCA := -1_000_000
 @export var tempo_coyote: float = 0.10
 ## Tempo antes de tocar o chão em que o aperto do pulo fica guardado.
 @export var tempo_buffer: float = 0.12
+## Quadros finais da animação de pulo/queda tocados só no pouso. No ar, a animação
+## para no quadro (total - quadros_pouso - 1) e segura até o chão.
+@export var quadros_pouso: int = 1
 ## Altura da colisão abaixado, em fração da altura em pé.
 @export_range(0.3, 1.0) var fator_abaixado: float = 0.55
 
@@ -102,6 +105,11 @@ var _acao_acao: StringName
 var animacao: AnimatedSprite2D
 ## Animação de ação curta tocando (ex.: facão); a do estado volta quando ela acabar.
 var _acao_tocando: bool = false
+## Quadro do pouso em curso (-1 = fora do pouso), o último deste pouso e os ticks até o próximo.
+var _quadro_pouso: int = -1
+var _ultimo_quadro_pouso: int = -1
+var _ticks_pouso: int = 0
+var _ticks_por_quadro_pouso: int = 1
 ## Abaixado (colisão encolhida).
 var abaixado: bool = false
 var _forma_corpo: CollisionShape2D
@@ -123,6 +131,7 @@ func _ready() -> void:
 	animacao = Animacao.preparar(visual)
 	if animacao:
 		animacao.animation_finished.connect(_ao_acabar_animacao)
+		animacao.frame_changed.connect(_ao_mudar_quadro)
 		Animacao.tocar(animacao, estado)
 	_preparar_abaixar()
 
@@ -237,7 +246,22 @@ func mudar_estado(novo: StringName) -> void:
 	var anterior := estado
 	estado = novo
 	estado_mudou.emit(anterior, novo)
-	if not _acao_tocando:
+	if _acao_tocando:
+		return
+	if novo == ESTADO_PULANDO:
+		_quadro_pouso = -1  # pulou de novo: cancela o pouso
+		Animacao.tocar(animacao, _nome_animacao(), true)
+	elif novo == ESTADO_CAINDO:
+		_quadro_pouso = -1
+		if not _anim_do_ar_tocando():  # caiu sem pular: começa no quadro segurado
+			Animacao.tocar(animacao, _nome_animacao(), true)
+			_segurar_no_ar()
+	elif _estado_de_chao(novo) and _quadro_pouso >= 0:
+		return  # pousando: os quadros de pouso seguem até acabar
+	elif _estado_de_chao(novo) and _anim_do_ar_tocando():
+		if not _iniciar_pouso():
+			Animacao.tocar(animacao, _nome_animacao())
+	else:
 		Animacao.tocar(animacao, _nome_animacao())
 
 
@@ -259,12 +283,82 @@ func _ao_acabar_animacao() -> void:
 func _atualizar_animacao() -> void:
 	if animacao == null:
 		return
-	if not _acao_tocando:
-		Animacao.tocar(animacao, _nome_animacao())
+	if _quadro_pouso >= 0:
+		_avancar_pouso()
+	if _quadro_pouso >= 0:
+		animacao.speed_scale = 1.0
+		return  # pousando: os quadros de pouso seguem até acabar
+	var nome := _nome_animacao()
+	var no_ar := (nome == ESTADO_PULANDO or nome == ESTADO_CAINDO) and _anim_do_ar_tocando()
+	if not _acao_tocando and not no_ar:  # no ar, a sequência do pulo não recomeça
+		Animacao.tocar(animacao, nome)
 	if estado == ESTADO_ANDANDO:
 		animacao.speed_scale = clampf(absf(velocity.x) / velocidade_max, 0.35, 1.3)
 	else:
 		animacao.speed_scale = 1.0
+
+
+## No ar, o pulo/queda para no quadro segurado; os quadros de pouso só aparecem no pouso.
+func _ao_mudar_quadro() -> void:
+	if _quadro_pouso >= 0 or not _anim_do_ar_tocando():
+		return
+	var segurado := _quadro_segurado()
+	if animacao.frame < segurado:
+		return
+	animacao.pause()
+	if animacao.frame != segurado:
+		animacao.frame = segurado
+
+
+## Último quadro do ar: os `quadros_pouso` seguintes são tocados só no pouso.
+func _quadro_segurado() -> int:
+	return maxi(0, animacao.sprite_frames.get_frame_count(animacao.animation) - quadros_pouso - 1)
+
+
+## Caiu sem pular: mostra o quadro segurado do ar, sem tocar a sequência do início.
+func _segurar_no_ar() -> void:
+	if animacao == null or not _anim_do_ar_tocando():
+		return
+	animacao.frame = _quadro_segurado()
+	animacao.pause()
+
+
+func _anim_do_ar_tocando() -> bool:
+	return animacao != null and (animacao.animation == ESTADO_PULANDO or animacao.animation == ESTADO_CAINDO)
+
+
+func _estado_de_chao(novo: StringName) -> bool:
+	return novo == ESTADO_PARADO or novo == ESTADO_ANDANDO or novo == ESTADO_ABAIXADO
+
+
+## Pousou: toca os `quadros_pouso` quadros depois do segurado. Sem quadros sobrando, retorna false.
+func _iniciar_pouso() -> bool:
+	var nome := animacao.animation
+	var total := animacao.sprite_frames.get_frame_count(nome)
+	var primeiro := _quadro_segurado() + 1
+	if quadros_pouso <= 0 or primeiro >= total:
+		return false
+	var fps := maxf(animacao.sprite_frames.get_animation_speed(nome), 1.0)
+	_ticks_por_quadro_pouso = maxi(1, roundi(float(Engine.physics_ticks_per_second) / fps))
+	_ultimo_quadro_pouso = mini(total - 1, primeiro + quadros_pouso - 1)
+	_quadro_pouso = primeiro
+	_ticks_pouso = _ticks_por_quadro_pouso
+	animacao.pause()
+	animacao.frame = _quadro_pouso
+	return true
+
+
+## Passa ao próximo quadro de pouso quando o tempo do atual acaba.
+func _avancar_pouso() -> void:
+	_ticks_pouso -= 1
+	if _ticks_pouso > 0:
+		return
+	_quadro_pouso += 1
+	if _quadro_pouso > _ultimo_quadro_pouso:
+		_quadro_pouso = -1  # acabou o pouso: volta à animação normal
+		return
+	animacao.frame = _quadro_pouso
+	_ticks_pouso = _ticks_por_quadro_pouso
 
 
 # --- Abaixar ----------------------------------------------------------------------
@@ -330,6 +424,7 @@ func morrer() -> void:
 	velocity = Vector2.ZERO
 	collision_layer = 0  # morto não segura nem empurra ninguém
 	_acao_tocando = false
+	_quadro_pouso = -1
 	Animacao.tocar(animacao, ESTADO_MORTO)
 	Audio.tocar_sfx(&"morte", 0.0)
 	Impacto.golpe(1.0)

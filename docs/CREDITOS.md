@@ -3,7 +3,7 @@
 ## Equipe
 - **Colossos125**: Dev
 - **Tupinambá Melo**: Level Designer
-- **Jarvis (João Francisco)**: Arte
+- **Jarvas (João Francisco)**: Arte
 
 ## Assets de terceiros
 

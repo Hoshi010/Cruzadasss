@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/parado.png" id="tex_parado"]
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/andando.png" id="tex_andando"]
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/pulando.png" id="tex_pulando"]
-[ext_resource type="Texture2D" path="res://personagens/matuto/quadros/caindo.png" id="tex_caindo"]
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/abaixado.png" id="tex_abaixado"]
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/facao.png" id="tex_facao"]
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/arremesso.png" id="tex_arremesso"]
@@ -12,10 +11,6 @@
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/montado.png" id="tex_montado"]
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/afundando.png" id="tex_afundando"]
 [ext_resource type="Texture2D" path="res://personagens/matuto/quadros/morto.png" id="tex_morto"]
-
-[sub_resource type="AtlasTexture" id="q_parado_0"]
-atlas = ExtResource("tex_parado")
-region = Rect2(0, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_andando_0"]
 atlas = ExtResource("tex_andando")
@@ -43,27 +38,36 @@ region = Rect2(1675, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_pulando_0"]
 atlas = ExtResource("tex_pulando")
-region = Rect2(0, 0, 335, 368)
+region = Rect2(0, 0, 480, 700)
 
-[sub_resource type="AtlasTexture" id="q_caindo_0"]
-atlas = ExtResource("tex_caindo")
-region = Rect2(0, 0, 335, 368)
+[sub_resource type="AtlasTexture" id="q_pulando_1"]
+atlas = ExtResource("tex_pulando")
+region = Rect2(480, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_pulando_2"]
+atlas = ExtResource("tex_pulando")
+region = Rect2(960, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_pulando_3"]
+atlas = ExtResource("tex_pulando")
+region = Rect2(1440, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_pulando_4"]
+atlas = ExtResource("tex_pulando")
+region = Rect2(1920, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_pulando_5"]
+atlas = ExtResource("tex_pulando")
+region = Rect2(2400, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_pulando_6"]
+atlas = ExtResource("tex_pulando")
+region = Rect2(2880, 0, 480, 700)
+
 
 [sub_resource type="AtlasTexture" id="q_abaixado_0"]
 atlas = ExtResource("tex_abaixado")
 region = Rect2(0, 0, 335, 368)
-
-[sub_resource type="AtlasTexture" id="q_facao_0"]
-atlas = ExtResource("tex_facao")
-region = Rect2(0, 0, 335, 368)
-
-[sub_resource type="AtlasTexture" id="q_facao_1"]
-atlas = ExtResource("tex_facao")
-region = Rect2(335, 0, 335, 368)
-
-[sub_resource type="AtlasTexture" id="q_facao_2"]
-atlas = ExtResource("tex_facao")
-region = Rect2(670, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_arremesso_0"]
 atlas = ExtResource("tex_arremesso")
@@ -113,15 +117,71 @@ region = Rect2(0, 0, 335, 368)
 atlas = ExtResource("tex_morto")
 region = Rect2(0, 0, 335, 368)
 
+[sub_resource type="AtlasTexture" id="q_facao_0"]
+atlas = ExtResource("tex_facao")
+region = Rect2(0, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_facao_1"]
+atlas = ExtResource("tex_facao")
+region = Rect2(480, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_facao_2"]
+atlas = ExtResource("tex_facao")
+region = Rect2(960, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_facao_3"]
+atlas = ExtResource("tex_facao")
+region = Rect2(1440, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_facao_4"]
+atlas = ExtResource("tex_facao")
+region = Rect2(1920, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_facao_5"]
+atlas = ExtResource("tex_facao")
+region = Rect2(2400, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_facao_6"]
+atlas = ExtResource("tex_facao")
+region = Rect2(2880, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_parado_0"]
+atlas = ExtResource("tex_parado")
+region = Rect2(0, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_parado_1"]
+atlas = ExtResource("tex_parado")
+region = Rect2(480, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_parado_2"]
+atlas = ExtResource("tex_parado")
+region = Rect2(960, 0, 480, 700)
+
+[sub_resource type="AtlasTexture" id="q_parado_3"]
+atlas = ExtResource("tex_parado")
+region = Rect2(1440, 0, 480, 700)
+
 [resource]
 animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("q_parado_0")
+},{
+
+"duration": 1.0,
+"texture": SubResource("q_parado_1")
+},{
+
+"duration": 1.0,
+"texture": SubResource("q_parado_2")
+},{
+
+"duration": 1.0,
+"texture": SubResource("q_parado_3")
 }],
 "loop": true,
 "name": &"parado",
-"speed": 6.0
+"speed": 5.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -149,18 +209,66 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("q_pulando_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("q_pulando_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("q_pulando_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("q_pulando_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("q_pulando_4")
+},
+{
+"duration": 1.0,
+"texture": SubResource("q_pulando_5")
+},
+{
+"duration": 1.0,
+"texture": SubResource("q_pulando_6")
 }],
 "loop": false,
 "name": &"pulando",
-"speed": 8.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("q_caindo_0")
+"texture": SubResource("q_pulando_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("q_pulando_1")
+},
+{
+"duration": 1.0,
+"texture": SubResource("q_pulando_2")
+},
+{
+"duration": 1.0,
+"texture": SubResource("q_pulando_3")
+},
+{
+"duration": 1.0,
+"texture": SubResource("q_pulando_4")
+},
+{
+"duration": 1.0,
+"texture": SubResource("q_pulando_5")
+},
+{
+"duration": 1.0,
+"texture": SubResource("q_pulando_6")
 }],
 "loop": false,
 "name": &"caindo",
-"speed": 8.0
+"speed": 12.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -173,12 +281,30 @@ animations = [{
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("q_facao_0")
-}, {
+},{
+
 "duration": 1.0,
 "texture": SubResource("q_facao_1")
-}, {
+},{
+
 "duration": 1.0,
 "texture": SubResource("q_facao_2")
+},{
+
+"duration": 1.0,
+"texture": SubResource("q_facao_3")
+},{
+
+"duration": 1.0,
+"texture": SubResource("q_facao_4")
+},{
+
+"duration": 1.0,
+"texture": SubResource("q_facao_5")
+},{
+
+"duration": 1.0,
+"texture": SubResource("q_facao_6")
 }],
 "loop": false,
 "name": &"facao",

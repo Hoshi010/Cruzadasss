@@ -12,8 +12,10 @@ config_version=5
 
 config/name="CapyQuest"
 config/description="Puzzle-plataforma co-op: capivara + matuto cruzando a distância. Piauí Indie Game Jam."
-run/main_scene="res://ui/menu_principal.tscn"
+run/main_scene="res://ui/intro/intro.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+config/icon="res://icone.png"
+config/windows_native_icon="res://icone.ico"
 
 [autoload]
 

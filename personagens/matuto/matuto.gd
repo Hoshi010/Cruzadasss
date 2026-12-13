@@ -18,12 +18,18 @@ extends BaseJogador
 @export var velocidade_arremesso: Vector2 = Vector2(430.0, -980.0)
 ## Multiplica a velocidade x quando o arremesso sai no ar (alcance maior pulando).
 @export var bonus_arremesso_no_ar: float = 1.05
+## Espera até as mãos alcançarem a carga (quadro 4 da animação de pegar, a 14 quadros/s).
+@export var atraso_pegar: float = 0.22
+## Espera até os braços soltarem a carga (quadro 2 da animação de arremesso).
+@export var atraso_arremesso: float = 0.1
 
 @export_group("Facão")
 ## Tempo em que o golpe acerta (s).
 @export var duracao_golpe: float = 0.15
+## Espera até a lâmina descer (quadro 5 da animação do facão, a 14 quadros/s).
+@export var atraso_golpe: float = 0.28
 ## Tempo mínimo entre dois golpes (s).
-@export var recarga_golpe: float = 0.35
+@export var recarga_golpe: float = 0.5
 
 @export_group("Fraquezas")
 ## Quanto os pés podem passar da superfície da água antes de morrer (px).
@@ -41,6 +47,10 @@ var _na_agua: AguaFunda = null
 var _afundando: bool = false
 var _tick_fim_afundar: int = 0
 var _tick_fim_golpe: int = NUNCA
+var _tick_inicio_golpe: int = NUNCA
+var _carga_a_pegar: Node2D = null
+var _tick_pegar: int = NUNCA
+var _tick_soltar: int = NUNCA
 var _tick_proximo_golpe: int = 0
 var _ja_golpeados: Array[Node] = []
 
@@ -71,15 +81,19 @@ func _ler_direcao() -> float:
 func _antes_do_movimento(_delta: float) -> void:
 	_posicionar_areas()
 	if controle_ativo:
-		if Input.is_action_just_pressed(_acao_acao):
+		if Input.is_action_just_pressed(_acao_acao) and _carga_a_pegar == null and _tick_soltar == NUNCA:
 			if segurando != null:
 				_arremessar()
 			else:
 				_tentar_pegar()
 		if Input.is_action_just_pressed(acao(&"ataque")) and segurando == null:
 			_golpear()  # com algo na mão, o facão fica na bainha
-	if _tick <= _tick_fim_golpe:
+	if _tick_inicio_golpe <= _tick and _tick <= _tick_fim_golpe:
 		_aplicar_golpe()
+	if _carga_a_pegar != null and _tick >= _tick_pegar:
+		_concluir_pegar()
+	if _tick_soltar != NUNCA and _tick >= _tick_soltar:
+		_soltar_carga()
 
 
 func _depois_do_movimento(_delta: float) -> void:
@@ -138,14 +152,32 @@ func _tentar_pegar() -> void:
 			menor_distancia = distancia
 			melhor = corpo
 	if melhor != null:
-		Audio.tocar_sfx(&"pegar")
-		segurando = melhor
-		melhor.ser_pego(self)
-		_posicionar_carga()
+		tocar_acao(&"pegar")
+		_carga_a_pegar = melhor
+		_tick_pegar = _tick + roundi(atraso_pegar * Engine.physics_ticks_per_second)
+
+
+func _concluir_pegar() -> void:
+	var carga := _carga_a_pegar
+	_carga_a_pegar = null
+	_tick_pegar = NUNCA
+	if not is_instance_valid(carga) or not carga.pode_ser_pego(self):
+		return
+	Audio.tocar_sfx(&"pegar")
+	segurando = carga
+	carga.ser_pego(self)
+	_posicionar_carga()
 
 
 func _arremessar() -> void:
 	tocar_acao(&"arremesso")
+	_tick_soltar = _tick + roundi(atraso_arremesso * Engine.physics_ticks_per_second)
+
+
+func _soltar_carga() -> void:
+	_tick_soltar = NUNCA
+	if segurando == null:
+		return
 	Audio.tocar_sfx(&"arremesso")
 	var velocidade := velocidade_arremesso
 	velocidade.x *= direcao_olhar
@@ -169,7 +201,8 @@ func _golpear() -> void:
 	tocar_acao(&"facao")
 	Audio.tocar_sfx(&"facao", 0.12)
 	var taxa := float(Engine.physics_ticks_per_second)
-	_tick_fim_golpe = _tick + roundi(duracao_golpe * taxa)
+	_tick_inicio_golpe = _tick + roundi(atraso_golpe * taxa)
+	_tick_fim_golpe = _tick_inicio_golpe + roundi(duracao_golpe * taxa)
 	_tick_proximo_golpe = _tick + roundi(recarga_golpe * taxa)
 	_ja_golpeados.clear()
 
