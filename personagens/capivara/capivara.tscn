@@ -47,7 +47,7 @@ scale = Vector2(0.5000, 0.5000)
 sprite_frames = ExtResource("9_quadros")
 animation = &"parado"
 autoplay = "parado"
-offset = Vector2(3.0, -88.5)
+offset = Vector2(0.0, -88.5)
 metadata/sem_lapis = true
 
 [node name="BarraFolego" type="Node2D" parent="."]

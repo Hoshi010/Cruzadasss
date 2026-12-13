@@ -15,103 +15,103 @@
 
 [sub_resource type="AtlasTexture" id="q_parado_0"]
 atlas = ExtResource("tex_parado")
-region = Rect2(0, 0, 349, 406)
+region = Rect2(0, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_andando_0"]
 atlas = ExtResource("tex_andando")
-region = Rect2(0, 0, 349, 406)
+region = Rect2(0, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_andando_1"]
 atlas = ExtResource("tex_andando")
-region = Rect2(349, 0, 349, 406)
+region = Rect2(335, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_andando_2"]
 atlas = ExtResource("tex_andando")
-region = Rect2(698, 0, 349, 406)
+region = Rect2(670, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_andando_3"]
 atlas = ExtResource("tex_andando")
-region = Rect2(1047, 0, 349, 406)
+region = Rect2(1005, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_andando_4"]
 atlas = ExtResource("tex_andando")
-region = Rect2(1396, 0, 349, 406)
+region = Rect2(1340, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_andando_5"]
 atlas = ExtResource("tex_andando")
-region = Rect2(1745, 0, 349, 406)
+region = Rect2(1675, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_pulando_0"]
 atlas = ExtResource("tex_pulando")
-region = Rect2(0, 0, 349, 406)
+region = Rect2(0, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_caindo_0"]
 atlas = ExtResource("tex_caindo")
-region = Rect2(0, 0, 349, 406)
+region = Rect2(0, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_abaixado_0"]
 atlas = ExtResource("tex_abaixado")
-region = Rect2(0, 0, 349, 406)
+region = Rect2(0, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_facao_0"]
 atlas = ExtResource("tex_facao")
-region = Rect2(0, 0, 349, 406)
+region = Rect2(0, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_facao_1"]
 atlas = ExtResource("tex_facao")
-region = Rect2(349, 0, 349, 406)
+region = Rect2(335, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_facao_2"]
 atlas = ExtResource("tex_facao")
-region = Rect2(698, 0, 349, 406)
+region = Rect2(670, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_arremesso_0"]
 atlas = ExtResource("tex_arremesso")
-region = Rect2(0, 0, 349, 406)
+region = Rect2(0, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_arremesso_1"]
 atlas = ExtResource("tex_arremesso")
-region = Rect2(349, 0, 349, 406)
+region = Rect2(335, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_segurando_0"]
 atlas = ExtResource("tex_segurando")
-region = Rect2(0, 0, 349, 406)
+region = Rect2(0, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_andando_segurando_0"]
 atlas = ExtResource("tex_andando_segurando")
-region = Rect2(0, 0, 349, 406)
+region = Rect2(0, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_andando_segurando_1"]
 atlas = ExtResource("tex_andando_segurando")
-region = Rect2(349, 0, 349, 406)
+region = Rect2(335, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_andando_segurando_2"]
 atlas = ExtResource("tex_andando_segurando")
-region = Rect2(698, 0, 349, 406)
+region = Rect2(670, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_andando_segurando_3"]
 atlas = ExtResource("tex_andando_segurando")
-region = Rect2(1047, 0, 349, 406)
+region = Rect2(1005, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_andando_segurando_4"]
 atlas = ExtResource("tex_andando_segurando")
-region = Rect2(1396, 0, 349, 406)
+region = Rect2(1340, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_andando_segurando_5"]
 atlas = ExtResource("tex_andando_segurando")
-region = Rect2(1745, 0, 349, 406)
+region = Rect2(1675, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_montado_0"]
 atlas = ExtResource("tex_montado")
-region = Rect2(0, 0, 349, 406)
+region = Rect2(0, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_afundando_0"]
 atlas = ExtResource("tex_afundando")
-region = Rect2(0, 0, 349, 406)
+region = Rect2(0, 0, 335, 368)
 
 [sub_resource type="AtlasTexture" id="q_morto_0"]
 atlas = ExtResource("tex_morto")
-region = Rect2(0, 0, 349, 406)
+region = Rect2(0, 0, 335, 368)
 
 [resource]
 animations = [{

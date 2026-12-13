@@ -13,143 +13,143 @@
 
 [sub_resource type="AtlasTexture" id="q_parado_0"]
 atlas = ExtResource("tex_parado")
-region = Rect2(0, 0, 235, 185)
+region = Rect2(0, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_andando_0"]
 atlas = ExtResource("tex_andando")
-region = Rect2(0, 0, 235, 185)
+region = Rect2(0, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_andando_1"]
 atlas = ExtResource("tex_andando")
-region = Rect2(235, 0, 235, 185)
+region = Rect2(234, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_andando_2"]
 atlas = ExtResource("tex_andando")
-region = Rect2(470, 0, 235, 185)
+region = Rect2(468, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_andando_3"]
 atlas = ExtResource("tex_andando")
-region = Rect2(705, 0, 235, 185)
+region = Rect2(702, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_andando_4"]
 atlas = ExtResource("tex_andando")
-region = Rect2(940, 0, 235, 185)
+region = Rect2(936, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_andando_5"]
 atlas = ExtResource("tex_andando")
-region = Rect2(1175, 0, 235, 185)
+region = Rect2(1170, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_andando_6"]
 atlas = ExtResource("tex_andando")
-region = Rect2(1410, 0, 235, 185)
+region = Rect2(1404, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_nadando_0"]
 atlas = ExtResource("tex_nadando")
-region = Rect2(0, 0, 235, 185)
+region = Rect2(0, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_nadando_1"]
 atlas = ExtResource("tex_nadando")
-region = Rect2(235, 0, 235, 185)
+region = Rect2(234, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_nadando_2"]
 atlas = ExtResource("tex_nadando")
-region = Rect2(470, 0, 235, 185)
+region = Rect2(468, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_nadando_3"]
 atlas = ExtResource("tex_nadando")
-region = Rect2(705, 0, 235, 185)
+region = Rect2(702, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_nadando_4"]
 atlas = ExtResource("tex_nadando")
-region = Rect2(940, 0, 235, 185)
+region = Rect2(936, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_nadando_5"]
 atlas = ExtResource("tex_nadando")
-region = Rect2(1175, 0, 235, 185)
+region = Rect2(1170, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_nadando_6"]
 atlas = ExtResource("tex_nadando")
-region = Rect2(1410, 0, 235, 185)
+region = Rect2(1404, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_abaixado_0"]
 atlas = ExtResource("tex_abaixado")
-region = Rect2(0, 0, 235, 185)
+region = Rect2(0, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_abaixado_1"]
 atlas = ExtResource("tex_abaixado")
-region = Rect2(235, 0, 235, 185)
+region = Rect2(234, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_abaixado_2"]
 atlas = ExtResource("tex_abaixado")
-region = Rect2(470, 0, 235, 185)
+region = Rect2(468, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_abaixado_3"]
 atlas = ExtResource("tex_abaixado")
-region = Rect2(705, 0, 235, 185)
+region = Rect2(702, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_abaixado_4"]
 atlas = ExtResource("tex_abaixado")
-region = Rect2(940, 0, 235, 185)
+region = Rect2(936, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_pulando_0"]
 atlas = ExtResource("tex_pulando")
-region = Rect2(0, 0, 235, 185)
+region = Rect2(0, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_pulando_1"]
 atlas = ExtResource("tex_pulando")
-region = Rect2(235, 0, 235, 185)
+region = Rect2(234, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_pulando_2"]
 atlas = ExtResource("tex_pulando")
-region = Rect2(470, 0, 235, 185)
+region = Rect2(468, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_caindo_0"]
 atlas = ExtResource("tex_caindo")
-region = Rect2(0, 0, 235, 185)
+region = Rect2(0, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_caindo_1"]
 atlas = ExtResource("tex_caindo")
-region = Rect2(235, 0, 235, 185)
+region = Rect2(234, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_carregada_0"]
 atlas = ExtResource("tex_carregada")
-region = Rect2(0, 0, 235, 185)
+region = Rect2(0, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_arremessada_0"]
 atlas = ExtResource("tex_arremessada")
-region = Rect2(0, 0, 235, 185)
+region = Rect2(0, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_empurrando_0"]
 atlas = ExtResource("tex_empurrando")
-region = Rect2(0, 0, 235, 185)
+region = Rect2(0, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_empurrando_1"]
 atlas = ExtResource("tex_empurrando")
-region = Rect2(235, 0, 235, 185)
+region = Rect2(234, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_empurrando_2"]
 atlas = ExtResource("tex_empurrando")
-region = Rect2(470, 0, 235, 185)
+region = Rect2(468, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_empurrando_3"]
 atlas = ExtResource("tex_empurrando")
-region = Rect2(705, 0, 235, 185)
+region = Rect2(702, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_empurrando_4"]
 atlas = ExtResource("tex_empurrando")
-region = Rect2(940, 0, 235, 185)
+region = Rect2(936, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_empurrando_5"]
 atlas = ExtResource("tex_empurrando")
-region = Rect2(1175, 0, 235, 185)
+region = Rect2(1170, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_empurrando_6"]
 atlas = ExtResource("tex_empurrando")
-region = Rect2(1410, 0, 235, 185)
+region = Rect2(1404, 0, 234, 185)
 
 [sub_resource type="AtlasTexture" id="q_morto_0"]
 atlas = ExtResource("tex_morto")
-region = Rect2(0, 0, 235, 185)
+region = Rect2(0, 0, 234, 185)
 
 [resource]
 animations = [{
